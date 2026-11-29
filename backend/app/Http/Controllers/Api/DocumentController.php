@@ -85,6 +85,8 @@ class DocumentController extends Controller
         } catch (\Illuminate\Validation\ValidationException $e) {
             Log::warning('[Document] Validation error', ['errors' => $e->errors()]);
             return response()->json(['success' => false, 'errors' => $e->errors()], 422);
+        } catch (\Symfony\Component\HttpKernel\Exception\HttpException $e) {
+            throw $e;
         } catch (\Throwable $e) {
             Log::error('[Document] Index error', [
                 'error' => $e->getMessage(),
@@ -164,6 +166,8 @@ class DocumentController extends Controller
         } catch (\Illuminate\Validation\ValidationException $e) {
             Log::warning('[Document] Validation error on upload', ['errors' => $e->errors()]);
             return response()->json(['success' => false, 'errors' => $e->errors()], 422);
+        } catch (\Symfony\Component\HttpKernel\Exception\HttpException $e) {
+            throw $e;
         } catch (\Throwable $e) {
             Log::error('[Document] Store error', [
                 'error' => $e->getMessage(),
@@ -240,6 +244,8 @@ class DocumentController extends Controller
         } catch (\Illuminate\Validation\ValidationException $e) {
             Log::warning('[Document] Validation error on update', ['errors' => $e->errors()]);
             return response()->json(['success' => false, 'errors' => $e->errors()], 422);
+        } catch (\Symfony\Component\HttpKernel\Exception\HttpException $e) {
+            throw $e;
         } catch (\Throwable $e) {
             Log::error('[Document] Update error', [
                 'error' => $e->getMessage(),
@@ -288,6 +294,8 @@ class DocumentController extends Controller
                 'message' => 'Document supprimé',
                 'document_id' => $documentId,
             ]);
+        } catch (\Symfony\Component\HttpKernel\Exception\HttpException $e) {
+            throw $e;
         } catch (\Throwable $e) {
             Log::error('[Document] Delete error', [
                 'error' => $e->getMessage(),
@@ -319,6 +327,8 @@ class DocumentController extends Controller
             ]);
 
             return Storage::disk('local')->download($document->file_path, $document->name);
+        } catch (\Symfony\Component\HttpKernel\Exception\HttpException $e) {
+            throw $e;
         } catch (\Throwable $e) {
             Log::error('[Document] Download error', [
                 'error' => $e->getMessage(),

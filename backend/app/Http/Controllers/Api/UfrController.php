@@ -191,7 +191,7 @@ class UfrController extends Controller
 
             return response()->json([
                 'success' => true,
-                'message' => 'Département créé',
+                'message' => 'UFR créée',
                 'data' => $ufr,
             ], 201);
         } catch (\Illuminate\Validation\ValidationException $e) {
@@ -256,7 +256,7 @@ class UfrController extends Controller
 
             return response()->json([
                 'success' => true,
-                'message' => 'Département mis à jour',
+                'message' => 'UFR mise à jour',
                 'data' => $ufr->fresh(),
             ]);
         } catch (\Illuminate\Validation\ValidationException $e) {
@@ -293,7 +293,7 @@ class UfrController extends Controller
                 ]);
                 return response()->json([
                     'success' => false,
-                    'message' => 'Impossible de supprimer ce Département : ' . $teacherCount . ' enseignant(s) y sont rattaché(s).',
+                    'message' => 'Impossible de supprimer cette UFR : ' . $teacherCount . ' enseignant(s) y sont rattaché(s).',
                 ], 422);
             }
 
@@ -317,7 +317,7 @@ class UfrController extends Controller
 
             return response()->json([
                 'success' => true,
-                'message' => 'Département supprimé',
+                'message' => 'UFR supprimée',
                 'ufr_id' => $ufr_id,
             ]);
         } catch (\Throwable $e) {

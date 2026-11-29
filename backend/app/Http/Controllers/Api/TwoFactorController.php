@@ -27,7 +27,6 @@ class TwoFactorController extends Controller
     {
         $this->google2fa = new Google2FA();
         $this->smsService = $smsService;
-        $this->middleware('auth:sanctum')->except(['verifyLogin', 'verifyWithRecoveryCode']);
     }
 
     public function getSecret(Request $request): JsonResponse

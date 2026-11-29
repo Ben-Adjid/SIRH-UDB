@@ -1214,7 +1214,7 @@ class AttendanceController extends Controller {
             "Expires" => "0",
         ];
 
-        $columns = ['Enseignant', 'Matricule', 'Département', 'Date', 'Entrée', 'Sortie', 'Durée (h)', 'Statut', 'Justification', 'Motif signalé', 'Note validation', 'Validé par', 'Date validation'];
+        $columns = ['Enseignant', 'Matricule', 'UFR', 'Date', 'Entrée', 'Sortie', 'Durée (h)', 'Statut', 'Justification', 'Motif signalé', 'Note validation', 'Validé par', 'Date validation'];
 
         $callback = function () use ($attendances, $columns) {
             $file = fopen('php://output', 'w');
