@@ -335,6 +335,25 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::middleware('role:admin|executive')->get('/compliance/absenteeism-alerts', [App\Http\Controllers\Api\ComplianceController::class, 'absenteeismAlerts'])->middleware('throttle:30,1');
     Route::middleware('role:admin')->get('/compliance/audit-export', [App\Http\Controllers\Api\ComplianceController::class, 'auditExport'])->middleware('throttle:5,1');
 
+    // ── DOSSIER D'INSCRIPTION, PAIEMENTS, RENDEZ-VOUS ──
+    Route::middleware('role:student')->group(function () {
+        Route::get('/student/dossier', [App\Http\Controllers\Api\RegistrationController::class, 'myDossier'])->middleware('throttle:60,1');
+        Route::post('/student/dossier/documents', [App\Http\Controllers\Api\RegistrationController::class, 'uploadDocument'])->middleware('throttle:20,1');
+        Route::get('/student/payments', [App\Http\Controllers\Api\RegistrationController::class, 'myPayments'])->middleware('throttle:60,1');
+        Route::get('/student/appointments', [App\Http\Controllers\Api\RegistrationController::class, 'myAppointments'])->middleware('throttle:60,1');
+        Route::post('/student/appointments', [App\Http\Controllers\Api\RegistrationController::class, 'requestAppointment'])->middleware('throttle:5,1');
+    });
+    Route::middleware('role:admin|hr_manager|academic_manager|accountant')->group(function () {
+        Route::get('/students/{student}/dossier', [App\Http\Controllers\Api\RegistrationController::class, 'dossier'])->middleware('throttle:60,1');
+        Route::get('/student-documents/{document}/file', [App\Http\Controllers\Api\RegistrationController::class, 'documentFile'])->middleware('throttle:30,1');
+        Route::get('/appointments', [App\Http\Controllers\Api\RegistrationController::class, 'appointments'])->middleware('throttle:60,1');
+        Route::get('/finance/fees', [App\Http\Controllers\Api\RegistrationController::class, 'fees'])->middleware('throttle:60,1');
+    });
+    Route::middleware('role:admin|hr_manager|academic_manager')->patch('/student-documents/{document}/review', [App\Http\Controllers\Api\RegistrationController::class, 'reviewDocument'])->middleware('throttle:60,1');
+    Route::middleware('role:admin|hr_manager|accountant')->post('/students/{student}/payments', [App\Http\Controllers\Api\RegistrationController::class, 'recordPayment'])->middleware('throttle:60,1');
+    Route::middleware('role:admin|hr_manager|accountant')->put('/finance/fees', [App\Http\Controllers\Api\RegistrationController::class, 'updateFees'])->middleware('throttle:20,1');
+    Route::middleware('role:admin|hr_manager|academic_manager|accountant')->patch('/appointments/{appointment}', [App\Http\Controllers\Api\RegistrationController::class, 'updateAppointment'])->middleware('throttle:60,1');
+
     // ── PLATEFORME (super-administrateur) ──
     Route::middleware('role:super_admin')->prefix('platform')->group(function () {
         Route::get('/overview', [App\Http\Controllers\Api\PlatformController::class, 'overview'])->middleware('throttle:30,1');

@@ -18,7 +18,7 @@ use Tests\TestCase;
  */
 class EmailNotificationsTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshDatabase, \Tests\Concerns\CompletesDossier;
 
     private array $adminHeaders;
     private User $studentUser;
@@ -39,6 +39,7 @@ class EmailNotificationsTest extends TestCase
             'user_id' => $this->studentUser->id, 'matricule' => 'MAIL-001', 'level' => 'L1', 'status' => 'active',
             'financial_status' => 'non_renseigne',
         ]);
+        $this->completeDossier($this->student);
         ReenrollmentRequest::create([
             'student_id' => $this->student->id, 'academic_year_id' => AcademicYear::where('is_active', true)->value('id'),
             'level' => 'L1', 'status' => 'submitted', 'submitted_at' => now(),

@@ -101,9 +101,11 @@ const NotificationBell = () => {
                 className="relative p-2 rounded-full text-gray-400 hover:text-teal-600 hover:bg-teal-50 transition-all duration-300 focus:outline-none"
             >
                 <Bell size={20} />
+                {unreadCount > 0 && (
                 <span className="absolute top-1.5 right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white ring-2 ring-white" style={{ opacity: unreadCount > 0 ? 1 : 0, transform: unreadCount > 0 ? 'scale(1)' : 'scale(0)', transition: 'opacity 0.2s, transform 0.2s' }}>
                     {unreadCount > 9 ? '9+' : unreadCount}
                 </span>
+                )}
             </button>
 
             <div

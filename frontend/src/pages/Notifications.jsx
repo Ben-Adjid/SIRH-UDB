@@ -29,12 +29,12 @@ const Notifications = () => {
         if (showLoading) setLoading(true);
         try {
             const response = await api.get('/notifications', {
-                params: { unread_only: filter === 'unread' ? 1 : 0, limit: 200 }
+                params: { unread_only: filter === 'unread' ? 1 : 0, limit: 100 }
             });
             setNotifications(response.data.notifications || []);
             setUnreadCount(response.data.unread_count || 0);
-        } catch {
-            toast.error('Erreur de chargement');
+        } catch (error) {
+            toast.error(error.response?.data?.errors ? Object.values(error.response.data.errors)[0][0] : 'Erreur de chargement des notifications');
         } finally {
             if (showLoading) setLoading(false);
         }

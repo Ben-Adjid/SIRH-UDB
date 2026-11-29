@@ -31,8 +31,14 @@ class StudentController extends Controller
             'level' => $student->level,
             'ufr_name' => $student->ufr?->name,
             'status' => $student->status,
-            'financial_status' => $student->financial_status,
-            'financial_label' => Student::FINANCIAL_STATUSES[$student->financial_status] ?? $student->financial_status,
+            'financial_status' => $student->effectiveFinancialStatus(),
+            'financial_label' => Student::FINANCIAL_STATUSES[$student->effectiveFinancialStatus()] ?? $student->effectiveFinancialStatus(),
+            'tuition' => [
+                'fee' => $student->feeForLevel(),
+                'paid' => $student->totalPaid(),
+                'balance' => $student->feeForLevel() !== null ? max(0, $student->feeForLevel() - $student->totalPaid()) : null,
+            ],
+            'dossier' => $student->dossierStatus(),
             'financial_note' => $student->financial_note,
             'financial_updated_at' => $student->financial_updated_at?->toDateTimeString(),
             'administrative_status' => $student->administrativeStatus(),
@@ -240,6 +246,10 @@ class StudentController extends Controller
     /** Mise à jour de la situation financière (saisie manuelle, sans paiement en ligne). */
     public function updateFinancialStatus(Request $request, Student $student): JsonResponse
     {
+        if ($student->feeForLevel() !== null) {
+            return response()->json(['message' => 'La situation financière est calculée à partir des paiements enregistrés au guichet.'], 422);
+        }
+
         $validated = $request->validate([
             'financial_status' => 'required|string|in:' . implode(',', array_keys(Student::FINANCIAL_STATUSES)),
             'financial_note' => 'nullable|string|max:500',

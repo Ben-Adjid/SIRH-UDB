@@ -3,6 +3,7 @@ import api from '../services/api';
 import useAuthStore from '../store/authStore';
 import toast from '../utils/toast';
 import { hasAnyRole } from '../utils/roles';
+import { StudentDossierPanel, AppointmentsQueue, FeesPanel } from './ScolaritePanels';
 import { CheckCircle2, XCircle, Plus } from 'lucide-react';
 
 const LEVELS = ['L1', 'L2', 'L3', 'M1', 'M2'];
@@ -36,7 +37,7 @@ const Scolarite = () => {
     return (
         <div className="max-w-6xl mx-auto space-y-6 animate-fade-in pb-20">
             <div className="inline-flex p-1 rounded-xl bg-slate-100">
-                {[['reenrollments', 'Réinscriptions'], ['students', 'Étudiants']].map(([key, label]) => (
+                {[['reenrollments', 'Réinscriptions'], ['students', 'Étudiants'], ['rendezvous', 'Rendez-vous'], ['frais', 'Frais']].map(([key, label]) => (
                     <button
                         key={key}
                         type="button"
@@ -48,9 +49,10 @@ const Scolarite = () => {
                 ))}
             </div>
 
-            {tab === 'reenrollments'
-                ? <ReenrollmentsPanel />
-                : <StudentsPanel canCreate={canCreate} canEditFinance={canEditFinance} />}
+            {tab === 'reenrollments' && <ReenrollmentsPanel />}
+            {tab === 'students' && <StudentsPanel canCreate={canCreate} canEditFinance={canEditFinance} />}
+            {tab === 'rendezvous' && <AppointmentsQueue />}
+            {tab === 'frais' && <FeesPanel />}
         </div>
     );
 };
@@ -174,6 +176,7 @@ const StudentsPanel = ({ canCreate, canEditFinance }) => {
     const [loading, setLoading] = useState(true);
     const [form, setForm] = useState(EMPTY_FORM);
     const [saving, setSaving] = useState(false);
+    const [openId, setOpenId] = useState(null);
 
     const load = useCallback(async () => {
         setLoading(true);
@@ -236,6 +239,15 @@ const StudentsPanel = ({ canCreate, canEditFinance }) => {
                 </form>
             )}
 
+            {openId && (
+                <div className="bg-white rounded-2xl border border-teal-100 shadow-sm p-6">
+                    <div className="flex justify-between items-center mb-4">
+                        <h3 className="font-black text-slate-800">Dossier de l'étudiant</h3>
+                        <button type="button" onClick={() => setOpenId(null)} className="text-xs font-bold text-slate-500">Fermer</button>
+                    </div>
+                    <StudentDossierPanel key={openId} studentId={openId} onChanged={load} />
+                </div>
+            )}
             <div className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
                 <div className="px-6 py-4 border-b border-slate-100">
                     <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Rechercher par nom ou matricule" className="w-full sm:w-80 px-3 py-2 rounded-xl border border-slate-200 text-sm" />
@@ -259,7 +271,7 @@ const StudentsPanel = ({ canCreate, canEditFinance }) => {
                                 {students.map((s) => (
                                     <tr key={s.id}>
                                         <td className="px-5 py-3">
-                                            <p className="font-semibold text-slate-800">{s.name}</p>
+                                            <button type="button" onClick={() => setOpenId(openId === s.id ? null : s.id)} className="font-semibold text-teal-700 hover:underline text-left">{s.name}</button>
                                             <p className="font-mono text-xs text-slate-400">{s.matricule}</p>
                                         </td>
                                         <td className="px-5 py-3 font-semibold">{s.level}</td>

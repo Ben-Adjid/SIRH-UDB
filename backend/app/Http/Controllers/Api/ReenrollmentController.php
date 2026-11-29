@@ -94,6 +94,18 @@ class ReenrollmentController extends Controller
             'review_note' => 'required_if:decision,reject|nullable|string|max:500',
         ]);
 
+        // Validation : dossier complet, puis paiement enregistré au guichet quand les frais sont configurés
+        if ($validated['decision'] === 'approve') {
+            $student = $reenrollment->student()->first();
+            $dossier = $student->dossierStatus();
+            if (!$dossier['complete']) {
+                $labels = array_map(fn($t) => \App\Models\StudentDocument::TYPES[$t] ?? $t, array_merge($dossier['missing'], $dossier['pending']));
+                return response()->json(['message' => 'Dossier incomplet : ' . implode(', ', $labels) . '.'], 422);
+            }
+            if ($student->feeForLevel() !== null && $student->totalPaid() <= 0) {
+                return response()->json(['message' => 'Aucun paiement enregistré : le paiement doit être fait au guichet avant la validation.'], 422);
+            }
+        }
         $approved = $validated['decision'] === 'approve';
         $reenrollment->update([
             'status' => $approved ? 'approved' : 'rejected',

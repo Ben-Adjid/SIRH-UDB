@@ -12,7 +12,7 @@ use Tests\TestCase;
  */
 class StudentAdministrationTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshDatabase, \Tests\Concerns\CompletesDossier;
 
     private array $studentHeaders;
     private array $adminHeaders;
@@ -35,6 +35,7 @@ class StudentAdministrationTest extends TestCase
             'financial_status' => 'non_renseigne',
         ]);
         $this->studentHeaders = $this->headersFor($studentUser);
+        $this->completeDossier($this->student);
 
         $this->adminHeaders = $this->headersFor(User::where('email', 'admin@sirh.local')->firstOrFail());
         $this->accountantHeaders = $this->headersFor(User::where('email', 'compta@sirh.local')->firstOrFail());

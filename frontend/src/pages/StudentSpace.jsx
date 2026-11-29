@@ -3,6 +3,7 @@ import api from '../services/api';
 import toast from '../utils/toast';
 import { openPrintWindow, printConvention } from '../utils/print';
 import { escapeHtml } from '../utils/escape';
+import StudentRegistration from './StudentRegistration';
 import { CheckCircle2, AlertTriangle, GraduationCap, Send } from 'lucide-react';
 
 const LEVELS = ['L1', 'L2', 'L3', 'M1', 'M2'];
@@ -23,7 +24,7 @@ const Absences = () => {
             const res = await api.get('/student/absences');
             setState(res.data);
         } catch {
-            setState({ summary: null, records: [] });
+            setState({ error: true });
         }
     }, []);
 
@@ -44,7 +45,8 @@ const Absences = () => {
         }
     };
 
-    if (!state || !state.summary) return null;
+    if (!state) return null;
+    if (state.error) return <LoadError title="Mes absences" onRetry={load} />;
 
     const JUSTIFICATION = {
         none: null,
@@ -99,7 +101,7 @@ const Timetable = () => {
             const res = await api.get('/student/timetable');
             setState(res.data);
         } catch {
-            setState({ days: [], data: [], academic_year: null });
+            setState({ error: true });
         }
     }, []);
 
@@ -108,6 +110,7 @@ const Timetable = () => {
     useEffect(() => { load(); }, [load]);
 
     if (!state) return null;
+    if (state.error) return <LoadError title="Emploi du temps" onRetry={load} />;
 
     return (
         <div className="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm">
@@ -144,7 +147,7 @@ const Agreements = () => {
             const res = await api.get('/student/agreements');
             setItems(res.data.data);
         } catch {
-            setItems([]);
+            setItems({ error: true });
         }
     }, []);
 
@@ -161,7 +164,9 @@ const Agreements = () => {
         }
     };
 
-    if (!items || items.length === 0) return null;
+    if (!items) return null;
+    if (items.error) return <LoadError title="Mes conventions de stage" onRetry={load} />;
+    if (items.length === 0) return null;
 
     return (
         <div className="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm">
@@ -189,7 +194,7 @@ const Internships = () => {
             const res = await api.get('/student/internships');
             setState(res.data);
         } catch {
-            setState({ in_good_standing: false, data: [] });
+            setState({ error: true });
         }
     }, []);
 
@@ -208,6 +213,7 @@ const Internships = () => {
     };
 
     if (!state) return null;
+    if (state.error) return <LoadError title="Stages" onRetry={load} />;
 
     return (
         <div className="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm">
@@ -243,10 +249,11 @@ const Convocations = () => {
     useEffect(() => {
         api.get('/student/convocations')
             .then((res) => setState(res.data))
-            .catch(() => setState({ in_good_standing: false, reasons: ['Impossible de charger les convocations'], data: [] }));
+            .catch(() => setState({ error: true }));
     }, []);
 
     if (!state) return null;
+    if (state.error) return <LoadError title="Mes convocations d'examen" onRetry={() => window.location.reload()} />;
 
     return (
         <div className="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm">
@@ -268,6 +275,15 @@ const Convocations = () => {
         </div>
     );
 };
+
+// Affiché quand une section ne charge pas : on ne montre jamais un faux « aucun » ou « 0 »
+const LoadError = ({ title, onRetry }) => (
+    <div className="bg-red-50 border border-red-100 rounded-2xl p-6">
+        <p className="font-black text-red-800">{title} : chargement impossible</p>
+        <p className="mt-1 text-sm text-red-700">Vérifiez votre connexion puis réessayez.</p>
+        <button type="button" onClick={onRetry} className="mt-3 px-3 py-1.5 rounded-lg bg-red-600 text-white text-xs font-bold">Réessayer</button>
+    </div>
+);
 
 const StudentSpace = () => {
     const [data, setData] = useState(null);
@@ -417,6 +433,8 @@ const StudentSpace = () => {
             <Timetable />
 
             <Absences />
+
+            <StudentRegistration />
 
             <Convocations />
 
