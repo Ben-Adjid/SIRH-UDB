@@ -30,6 +30,7 @@ const Sidebar = ({ sidebarOpen, onToggle }) => {
                 { icon: <Shield size={18} />, label: 'Console plateforme', path: '/plateforme', roles: ['super_admin'] },
                 { icon: <Users size={18} />, label: 'Recrutement', path: '/recrutement', roles: ['admin', 'hr_manager'] },
                 { icon: <GraduationCap size={18} />, label: 'Stages & partenaires', path: '/stages', roles: ['admin', 'hr_manager', 'academic_manager'] },
+                { icon: <Clock size={18} />, label: 'Appel des étudiants', path: '/appel', roles: ['admin', 'academic_manager', 'teacher'] },
                 { icon: <Shield size={18} />, label: 'Surveillance', path: '/surveillance', roles: ['admin', 'hr_manager', 'academic_manager', 'accountant', 'teacher', 'surveillant'] },
                 { icon: <LayoutDashboard size={18} />, label: 'Direction (décisionnel)', path: '/direction', roles: ['admin', 'executive'] },
             ]

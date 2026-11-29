@@ -13,6 +13,84 @@ const REENROLL_STATUS = {
     rejected: { label: 'Refusée', badge: 'bg-red-50 text-red-700 border-red-200' },
 };
 
+const Absences = () => {
+    const [state, setState] = useState(null);
+    const [justifying, setJustifying] = useState(null);
+    const [note, setNote] = useState('');
+
+    const load = useCallback(async () => {
+        try {
+            const res = await api.get('/student/absences');
+            setState(res.data);
+        } catch {
+            setState({ summary: null, records: [] });
+        }
+    }, []);
+
+    // Chargement initial : les données arrivent après un await
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    useEffect(() => { load(); }, [load]);
+
+    const submitJustification = async (id) => {
+        try {
+            await api.post(`/student/absences/${id}/justify`, { note });
+            toast.success('Justificatif transmis à la scolarité');
+            setJustifying(null);
+            setNote('');
+            load();
+        } catch (err) {
+            const errors = err.response?.data?.errors;
+            toast.error(errors ? Object.values(errors)[0][0] : (err.response?.data?.message || 'Envoi impossible'));
+        }
+    };
+
+    if (!state || !state.summary) return null;
+
+    const JUSTIFICATION = {
+        none: null,
+        pending: { label: 'Justificatif en attente', cls: 'text-amber-700' },
+        accepted: { label: 'Justifiée', cls: 'text-emerald-700' },
+        rejected: { label: 'Justificatif refusé', cls: 'text-red-700' },
+    };
+
+    return (
+        <div className="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm">
+            <h2 className="text-lg font-black text-slate-800">Mes absences</h2>
+            <p className="mt-1 text-sm text-slate-600">
+                {state.summary.absent} absence(s) sur {state.summary.sessions} séance(s) · taux {state.summary.rate} % · non justifiées : <span className="font-bold">{state.summary.unjustified_absent}</span>
+            </p>
+            {state.records.filter((r) => r.status === 'absent').length === 0 ? (
+                <p className="mt-3 text-sm text-slate-400">Aucune absence enregistrée.</p>
+            ) : (
+                <ul className="mt-3 divide-y divide-slate-100">
+                    {state.records.filter((r) => r.status === 'absent').map((r) => (
+                        <li key={r.id} className="py-3 text-sm">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                                <span><span className="font-semibold text-slate-800">{r.subject}</span> <span className="text-xs text-slate-400">{r.date}</span></span>
+                                {r.justification_status === 'none' || r.justification_status === 'rejected' ? (
+                                    <button type="button" onClick={() => { setJustifying(r.id); setNote(''); }} className="px-3 py-1.5 rounded-lg border border-teal-200 text-teal-700 text-xs font-bold">Justifier</button>
+                                ) : (
+                                    <span className={`text-xs font-bold ${JUSTIFICATION[r.justification_status]?.cls}`}>{JUSTIFICATION[r.justification_status]?.label}</span>
+                                )}
+                            </div>
+                            {r.justification_status === 'rejected' && r.review_note && <p className="mt-1 text-xs text-red-700">Motif du refus : {r.review_note}</p>}
+                            {justifying === r.id && (
+                                <div className="mt-3 space-y-2">
+                                    <textarea rows={2} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Expliquez l'absence et joignez les éléments utiles au secrétariat" className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+                                    <div className="flex gap-2">
+                                        <button type="button" onClick={() => submitJustification(r.id)} className="px-3 py-1.5 rounded-lg bg-teal-600 text-white text-xs font-bold">Envoyer</button>
+                                        <button type="button" onClick={() => setJustifying(null)} className="px-3 py-1.5 text-xs font-bold text-slate-500">Annuler</button>
+                                    </div>
+                                </div>
+                            )}
+                        </li>
+                    ))}
+                </ul>
+            )}
+        </div>
+    );
+};
+
 const Timetable = () => {
     const [state, setState] = useState(null);
 
@@ -292,6 +370,8 @@ const StudentSpace = () => {
             </div>
 
             <Timetable />
+
+            <Absences />
 
             <Convocations />
 

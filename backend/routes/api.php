@@ -314,6 +314,18 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::put('/platform/attendance-window', [App\Http\Controllers\Api\PlatformController::class, 'updateAttendanceWindow'])->middleware('throttle:10,1');
     });
 
+    // ── APPEL ET ABSENCES DES ÉTUDIANTS ──
+    Route::middleware('role:admin|academic_manager|teacher')->group(function () {
+        Route::get('/attendance-calls/courses', [App\Http\Controllers\Api\StudentAbsenceController::class, 'courses'])->middleware('throttle:60,1');
+        Route::get('/attendance-calls/{course}', [App\Http\Controllers\Api\StudentAbsenceController::class, 'roster'])->middleware('throttle:60,1');
+        Route::put('/attendance-calls/{course}', [App\Http\Controllers\Api\StudentAbsenceController::class, 'record'])->middleware('throttle:30,1');
+    });
+    Route::middleware('role:student')->group(function () {
+        Route::get('/student/absences', [App\Http\Controllers\Api\StudentAbsenceController::class, 'mine'])->middleware('throttle:60,1');
+        Route::post('/student/absences/{absence}/justify', [App\Http\Controllers\Api\StudentAbsenceController::class, 'justify'])->middleware('throttle:10,1');
+    });
+    Route::middleware('role:admin|academic_manager|hr_manager')->patch('/student-absences/{absence}/justification', [App\Http\Controllers\Api\StudentAbsenceController::class, 'reviewJustification'])->middleware('throttle:60,1');
+
     // ── CONFORMITÉ ET PILOTAGE ──
     Route::match(['get', 'put'], '/me/notification-preferences', [App\Http\Controllers\Api\ComplianceController::class, 'notificationPreferences'])->middleware('throttle:30,1');
     Route::get('/me/personal-data', [App\Http\Controllers\Api\ComplianceController::class, 'personalData'])->middleware('throttle:10,1');

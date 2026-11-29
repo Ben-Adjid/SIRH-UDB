@@ -23,6 +23,7 @@ const ROUTE_META = {
     '/recrutement': { title: 'Recrutement',           sub: 'Offres, candidatures et embauches' },
     '/stages':     { title: 'Stages & partenaires',  sub: 'Entreprises, offres et conventions' },
     '/surveillance': { title: 'Surveillance',        sub: 'Pointage sur site et incidents' },
+    '/appel':      { title: 'Appel',                 sub: 'Présences des étudiants par séance' },
     '/examens':    { title: 'Examens',               sub: 'Plan de salle et surveillance' },
     '/notes':      { title: 'Notes des matières',    sub: 'Saisie et publication' },
     '/direction':  { title: 'Direction',             sub: 'Tableau de bord décisionnel' },
