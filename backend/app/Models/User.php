@@ -19,6 +19,7 @@ class User extends Authenticatable
     use HasApiTokens, HasFactory, Notifiable, HasRoles, SoftDeletes;
 
     protected $fillable = [
+        'email_notifications',
         'name',
         'email',
         'password',
@@ -48,6 +49,7 @@ class User extends Authenticatable
     protected function casts(): array
     {
         return [
+            'email_notifications' => 'boolean',
             'email_verified_at' => 'datetime',
             'phone_verified_at' => 'datetime',
             'two_factor_enabled_at' => 'datetime',

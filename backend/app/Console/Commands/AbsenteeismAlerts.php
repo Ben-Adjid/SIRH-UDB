@@ -2,6 +2,9 @@
 
 namespace App\Console\Commands;
 
+use App\Services\EmailNotifier;
+use AppServicesmailNotifier;
+
 use App\Models\User;
 use App\Services\AbsenteeismAlertService;
 use App\Services\NotificationService;
@@ -43,6 +46,7 @@ class AbsenteeismAlerts extends Command
                     "{$alert['name']} : {$alert['rate']} % d'absences sur les {$days} derniers jours.",
                     'warning'
                 );
+                User::whereIn('id', $recipients)->get()->each(fn($u) => EmailNotifier::toUser($u, 'Alerte d\'absentéisme', "{$alert['name']} : {$alert['rate']} % d'absences sur les {$days} derniers jours."));
                 $notified++;
             }
         }

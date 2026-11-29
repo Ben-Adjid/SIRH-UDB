@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Services\EmailNotifier;
 use App\Models\AuditLog;
 use App\Models\InternshipAgreement;
 use App\Models\InternshipApplication;
@@ -160,6 +161,8 @@ class InternshipController extends Controller
             $validated['decision'] === 'accepted' ? 'success' : 'info'
         );
 
+        EmailNotifier::toUser($application->student->user, $validated['decision'] === 'accepted' ? 'Stage accepté' : 'Candidature de stage refusée', $validated['decision'] === 'accepted' ? 'Votre candidature de stage a été acceptée.' : 'Votre candidature de stage n\'a pas été retenue.');
+
         return response()->json(['message' => 'Décision enregistrée']);
     }
 
@@ -200,6 +203,11 @@ class InternshipController extends Controller
             'ip_address' => $request->ip(),
             'user_agent' => substr((string) $request->userAgent(), 0, 255),
         ]);
+
+        $student = $agreement->application?->student;
+        if ($student?->user) {
+            EmailNotifier::toUser($student->user, 'Convention de stage signée', 'Votre convention de stage (' . $agreement->reference . ') a été signée par l\'établissement.');
+        }
 
         return response()->json(['message' => 'Convention signée', 'status' => 'signed']);
     }

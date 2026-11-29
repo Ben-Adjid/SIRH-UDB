@@ -7,6 +7,42 @@ import api from '../services/api';
 import FormModal from '../components/FormModal';
 import { getUserRoles, getRoleLabel } from '../utils/roles';
 
+// Préférence d'envoi des notifications par e-mail (désactivable à tout moment)
+const NotificationPreference = () => {
+    const [enabled, setEnabled] = useState(null);
+    const [saving, setSaving] = useState(false);
+
+    useEffect(() => {
+        api.get('/me/notification-preferences')
+            .then((res) => setEnabled(res.data.email_notifications))
+            .catch(() => setEnabled(null));
+    }, []);
+
+    const toggle = async (value) => {
+        setSaving(true);
+        try {
+            const res = await api.put('/me/notification-preferences', { email_notifications: value });
+            setEnabled(res.data.email_notifications);
+            toast.success(value ? 'Notifications par e-mail activées' : 'Notifications par e-mail désactivées');
+        } catch {
+            toast.error('Préférence non enregistrée');
+        } finally {
+            setSaving(false);
+        }
+    };
+
+    if (enabled === null) return null;
+
+    return (
+        <label className="flex items-center justify-between gap-4 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+            <span>
+                <span className="block font-bold text-gray-800">Notifications par e-mail</span>
+                <span className="block text-xs text-gray-500">Décisions de réinscription, notes publiées, convocations, candidatures.</span>
+            </span>
+            <input type="checkbox" checked={enabled} disabled={saving} onChange={(e) => toggle(e.target.checked)} className="h-5 w-5 accent-teal-600" />
+        </label>
+    );
+};
 const Profile = () => {
     const user = useAuthStore((state) => state.user);
     const updateProfile = useAuthStore((state) => state.updateProfile);
@@ -110,6 +146,7 @@ const Profile = () => {
 
     return (
         <div className="max-w-2xl mx-auto space-y-8 animate-fade-in">
+            <NotificationPreference />
             <div className="flex items-center space-x-4">
                 <button type="button" onClick={() => navigate(-1)} className="p-3 rounded-xl hover:bg-gray-100 transition-colors">
                     <ArrowLeft size={20} />

@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Services\EmailNotifier;
+
 use App\Http\Controllers\Controller;
 use App\Models\AcademicYear;
 use App\Models\ReenrollmentRequest;
@@ -109,6 +111,8 @@ class ReenrollmentController extends Controller
                 : 'Votre demande de réinscription a été refusée. Motif : ' . ($validated['review_note'] ?? '—'),
             $approved ? 'success' : 'warning'
         );
+
+        EmailNotifier::toUser($student->user, $approved ? 'Réinscription validée' : 'Réinscription refusée', $approved ? 'Votre réinscription pour ' . $reenrollment->academicYear?->name . ' a été validée.' : 'Votre demande de réinscription a été refusée. Motif : ' . ($validated['review_note'] ?? '—'));
 
         return response()->json(['message' => $approved ? 'Demande validée' : 'Demande refusée']);
     }

@@ -74,6 +74,16 @@ class ComplianceController extends Controller
         }, $filename, ['Content-Type' => 'text/csv; charset=UTF-8']);
     }
 
+    /** Préférence d'envoi des e-mails de notification (désactivable à tout moment). */
+    public function notificationPreferences(Request $request): JsonResponse
+    {
+        if ($request->isMethod('put') || $request->isMethod('patch')) {
+            $validated = $request->validate(['email_notifications' => 'required|boolean']);
+            $request->user()->update(['email_notifications' => $validated['email_notifications']]);
+        }
+
+        return response()->json(['email_notifications' => (bool) $request->user()->fresh()->email_notifications]);
+    }
     /** Données personnelles de l'utilisateur connecté (accès et portabilité). */
     public function personalData(Request $request): JsonResponse
     {

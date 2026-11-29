@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Services\EmailNotifier;
+
 use App\Http\Controllers\Controller;
 use App\Models\AcademicYear;
 use App\Models\CourseGrade;
@@ -211,6 +213,9 @@ class CourseGradeController extends Controller
 
         foreach ($pending as $grade) {
             $grade->update(['status' => 'published', 'published_at' => now()]);
+            if ($grade->student?->user) {
+                EmailNotifier::toUser($grade->student->user, 'Note publiée', 'Votre note de ' . $subject->name . ' (' . $validated['semester'] . ') est disponible sur votre espace.');
+            }
             if ($grade->student?->user_id) {
                 NotificationService::send(
                     $grade->student->user_id,

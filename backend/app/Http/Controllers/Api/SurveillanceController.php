@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Services\EmailNotifier;
+use AppServicesmailNotifier;
+
 use App\Http\Controllers\Controller;
 use App\Models\ExamIncident;
 use App\Models\ExamInvigilator;
@@ -151,6 +154,7 @@ class SurveillanceController extends Controller
             if ($headId) {
                 $recipients[] = $headId;
             }
+            User::whereIn('id', $recipients)->get()->each(fn($admin) => EmailNotifier::toUser($admin, 'Incident critique pendant un examen', $exam->subject?->name . ' : ' . mb_substr($validated['description'], 0, 300)));
             NotificationService::sendBulk(
                 array_values(array_unique($recipients)),
                 'Incident critique pendant un examen',

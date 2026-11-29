@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Services\EmailNotifier;
+use AppServicesmailNotifier;
+
 use App\Http\Controllers\Controller;
 use App\Models\AcademicYear;
 use App\Models\Classroom;
@@ -206,6 +209,17 @@ class ExamPlanningController extends Controller
                     ]);
                     $index++;
                 }
+            }
+        });
+
+        // Convocation par e-mail à chaque étudiant placé
+        ExamSeat::with(['student.user', 'classroom'])->where('schedule_id', $exam->id)->get()->each(function (ExamSeat $seat) use ($exam) {
+            if ($seat->student?->user) {
+                EmailNotifier::toUser($seat->student->user, 'Votre convocation : ' . $exam->subject?->name,
+                    'Examen : ' . $exam->subject?->name . ' (' . $exam->start_date?->toDateString() . ')' . PHP_EOL
+                    . 'Horaire : ' . substr((string) $exam->start_time, 0, 5) . ' – ' . substr((string) $exam->end_time, 0, 5) . PHP_EOL
+                    . 'Salle : ' . $seat->classroom?->name . ' · Place : ' . $seat->seat_number . PHP_EOL
+                    . 'Consultez votre espace étudiant pour la convocation.');
             }
         });
 

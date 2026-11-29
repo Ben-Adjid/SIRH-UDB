@@ -315,6 +315,7 @@ Route::middleware('auth:sanctum')->group(function () {
     });
 
     // ── CONFORMITÉ ET PILOTAGE ──
+    Route::match(['get', 'put'], '/me/notification-preferences', [App\Http\Controllers\Api\ComplianceController::class, 'notificationPreferences'])->middleware('throttle:30,1');
     Route::get('/me/personal-data', [App\Http\Controllers\Api\ComplianceController::class, 'personalData'])->middleware('throttle:10,1');
     Route::middleware('role:admin|executive')->get('/compliance/absenteeism-alerts', [App\Http\Controllers\Api\ComplianceController::class, 'absenteeismAlerts'])->middleware('throttle:30,1');
     Route::middleware('role:admin')->get('/compliance/audit-export', [App\Http\Controllers\Api\ComplianceController::class, 'auditExport'])->middleware('throttle:5,1');

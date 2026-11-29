@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Services\EmailNotifier;
 use App\Models\ApplicationScore;
 use App\Models\AuditLog;
 use App\Models\JobApplication;
@@ -265,6 +266,10 @@ class RecruitmentController extends Controller
         }
 
         $application->update(['status' => $validated['status'], 'decided_at' => now()]);
+
+        if (in_array($validated['status'], ['interview', 'rejected'], true)) {
+            EmailNotifier::toAddress($application->email, $validated['status'] === 'interview' ? 'Votre candidature : invitation à un entretien' : 'Votre candidature', $validated['status'] === 'interview' ? 'Votre candidature (référence ' . $application->reference . ') retient notre attention : nous vous invitons à un entretien.' : 'Nous vous remercions pour votre candidature (référence ' . $application->reference . '). Elle n\'a pas été retenue.');
+        }
 
         return response()->json(['message' => 'Statut mis à jour', 'status' => $application->status]);
     }
