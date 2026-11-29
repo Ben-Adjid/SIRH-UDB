@@ -28,7 +28,7 @@ const Leaves = () => {
     const canRequest = hasAnyRole(user, ELIGIBLE_ROLES);
     const [leaves, setLeaves] = useState([]);
     const [types, setTypes] = useState([]);
-    const [teachers, setTeachers] = useState([]);
+    const [, setTeachers] = useState([]);
     const [search, setSearch] = useState('');
     const [loading, setLoading] = useState(true);
     const [showForm, setShowForm] = useState(false);
@@ -169,12 +169,12 @@ const Leaves = () => {
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pt-2">
                     <div>
                         <div className="flex items-center gap-3 mb-1">
-                            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-violet-600 flex items-center justify-center shadow-lg shadow-purple-500/25"><Calendar size={20} className="text-white" /></div>
+                            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-cyan-600 flex items-center justify-center shadow-lg shadow-cyan-500/25"><Calendar size={20} className="text-white" /></div>
                             <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Conges & Absences</h1>
                         </div>
                         <p className="text-slate-400 text-sm ml-[52px]">Suivi des demandes et de leur validation</p>
                     </div>
-                    {canRequest && <button onClick={() => setShowForm(true)} className="flex items-center gap-2 px-5 py-2.5 bg-purple-600 text-white rounded-xl font-semibold text-sm shadow-lg shadow-purple-500/25"><Plus size={18} /> Demander un conge</button>}
+                    {canRequest && <button onClick={() => setShowForm(true)} className="flex items-center gap-2 px-5 py-2.5 bg-cyan-600 text-white rounded-xl font-semibold text-sm shadow-lg shadow-cyan-500/25"><Plus size={18} /> Demander un conge</button>}
                 </div>
 
                 <div className="bg-white rounded-2xl border border-slate-100 p-3 relative">
@@ -182,7 +182,7 @@ const Leaves = () => {
                     <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Rechercher une demande..." className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-100 rounded-xl text-sm focus:outline-none" />
                 </div>
 
-                {loading ? <div className="flex justify-center py-20"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-600" /></div> : leaves.length === 0 ? <div className="text-center py-20 text-slate-400">Aucune demande de conge</div> : (
+                {loading ? <div className="flex justify-center py-20"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-cyan-600" /></div> : leaves.length === 0 ? <div className="text-center py-20 text-slate-400">Aucune demande de conge</div> : (
                     <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
                         {leaves.map((leave) => {
                             const status = STATUS_CONFIG[leave.status] || STATUS_CONFIG.pending;

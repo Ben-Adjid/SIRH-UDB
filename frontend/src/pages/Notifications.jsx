@@ -8,7 +8,7 @@ import echo from '../services/echo';
 import useAuthStore from '../store/authStore';
 
 const TYPE_CONFIG = {
-    info: { bg: 'bg-blue-50', text: 'text-blue-600', border: 'border-blue-200', icon: Info, label: 'Info' },
+    info: { bg: 'bg-teal-50', text: 'text-teal-600', border: 'border-teal-200', icon: Info, label: 'Info' },
     success: { bg: 'bg-emerald-50', text: 'text-emerald-600', border: 'border-emerald-200', icon: CheckCheck, label: 'Succès' },
     warning: { bg: 'bg-amber-50', text: 'text-amber-600', border: 'border-amber-200', icon: AlertCircle, label: 'Attention' },
     danger: { bg: 'bg-red-50', text: 'text-red-600', border: 'border-red-200', icon: XCircle, label: 'Alerte' },
@@ -124,7 +124,7 @@ const Notifications = () => {
                 <h1 className="text-4xl font-black text-gray-900 tracking-tighter">Notifications</h1>
                 <p className="text-sm font-bold text-gray-500 mt-2 uppercase tracking-widest">
                     Centre d'alertes et de messages
-                    <span className="ml-2 text-blue-600">| {unreadCount} non lue{unreadCount > 1 ? 's' : ''}</span>
+                    <span className="ml-2 text-teal-600">| {unreadCount} non lue{unreadCount > 1 ? 's' : ''}</span>
                 </p>
             </div>
 
@@ -140,7 +140,7 @@ const Notifications = () => {
                     </button>
                     <button
                         onClick={() => setFilter('unread')}
-                        className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all ${filter === 'unread' ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-500 hover:bg-gray-200'}`}
+                        className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all ${filter === 'unread' ? 'bg-teal-600 text-white' : 'bg-gray-100 text-gray-500 hover:bg-gray-200'}`}
                     >
                         Non lues ({unreadCount})
                     </button>
@@ -184,10 +184,10 @@ const Notifications = () => {
                             return (
                                 <div
                                     key={n.id}
-                                    className={`glass rounded-2xl border transition-all overflow-hidden ${isUnread ? 'border-blue-200 shadow-lg shadow-blue-100/30 hover:shadow-blue-200/40' : 'border-white/60 shadow-xl hover:shadow-2xl'} ${n.link ? 'cursor-pointer' : ''}`}
+                                    className={`glass rounded-2xl border transition-all overflow-hidden ${isUnread ? 'border-teal-200 shadow-lg shadow-teal-100/30 hover:shadow-teal-200/40' : 'border-white/60 shadow-xl hover:shadow-2xl'} ${n.link ? 'cursor-pointer' : ''}`}
                                     onClick={() => handleNotificationClick(n)}
                                 >
-                                    <div className={`flex items-start gap-4 p-5 ${isUnread ? 'bg-blue-50/30' : ''}`}>
+                                    <div className={`flex items-start gap-4 p-5 ${isUnread ? 'bg-teal-50/30' : ''}`}>
                                         <div className={`flex-shrink-0 p-2.5 rounded-xl border ${tc.bg} ${tc.border}`}>
                                             <Icon size={18} className={tc.text} />
                                         </div>
@@ -195,7 +195,7 @@ const Notifications = () => {
                                             <div className="flex items-start justify-between gap-3">
                                                 <div>
                                                     <p className={`text-sm font-black ${isUnread ? 'text-gray-900' : 'text-gray-600'}`}>
-                                                        {isUnread && <span className="inline-block w-2 h-2 rounded-full bg-blue-500 mr-2 animate-pulse" />}
+                                                        {isUnread && <span className="inline-block w-2 h-2 rounded-full bg-teal-500 mr-2 animate-pulse" />}
                                                         {n.title}
                                                     </p>
                                                     <p className="text-xs text-gray-500 mt-1 leading-relaxed">{n.message}</p>
@@ -209,7 +209,7 @@ const Notifications = () => {
                                                     {tc.label}
                                                 </span>
                                                 {n.link && (
-                                                    <span className="text-[10px] font-bold text-blue-500 uppercase">Voir →</span>
+                                                    <span className="text-[10px] font-bold text-teal-500 uppercase">Voir →</span>
                                                 )}
                                                 <div className="flex-1" />
                                                 {!n.read_at && (

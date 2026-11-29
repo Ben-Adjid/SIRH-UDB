@@ -5,7 +5,6 @@ import NotificationBell from './NotificationBell';
 import Breadcrumb from './Breadcrumb';
 import { Search, Plus, MoreHorizontal, User, Settings, HelpCircle, LogOut, Menu, X } from 'lucide-react';
 import useAuthStore from '../store/authStore';
-import api from '../services/api';
 import toast from '../utils/toast';
 import { getUserRoles, getRoleLabel } from '../utils/roles';
 
@@ -20,6 +19,11 @@ const ROUTE_META = {
     '/schedules':  { title: 'Planning UFR',          sub: 'Emplois du temps' },
     '/homeworks':  { title: 'Cours & Devoirs',       sub: 'Ressources pédagogiques' },
     '/attendance': { title: 'Pointage',              sub: 'Suivi des présences' },
+    '/notes':      { title: 'Notes des matières',    sub: 'Saisie et publication' },
+    '/direction':  { title: 'Direction',             sub: 'Tableau de bord décisionnel' },
+    '/student':    { title: 'Mon espace',            sub: 'Dossier et réinscription' },
+    '/scolarite':  { title: 'Scolarité',             sub: 'Réinscriptions et situation des étudiants' },
+    '/ufr-today': { title: 'Présences du jour',     sub: 'Statut des cours du jour' },
     '/leaves':     { title: 'Congés & Absences',     sub: 'Demandes & suivi' },
     '/payroll':    { title: 'Honoraires',            sub: "États d'honoraire" },
     '/users':      { title: 'Comptes & Rôles',       sub: 'Gestion des accès' },
@@ -85,7 +89,7 @@ const Layout = () => {
 
     const handleLogout = async () => {
         await logout();
-        navigate('/login');
+        navigate('/');
     };
 
     const handleQuickAction = () => {
@@ -97,7 +101,7 @@ const Layout = () => {
     };
 
     return (
-        <div className="relative min-h-screen font-['Outfit'] select-none bg-gradient-to-br from-slate-50 via-blue-50/30 to-indigo-50/20">
+        <div className="relative min-h-screen font-['Outfit'] select-none bg-gradient-to-br from-slate-50 via-teal-50/30 to-teal-50/20">
 
             <Sidebar sidebarOpen={sidebarOpen} onToggle={setSidebarOpen} />
 
@@ -117,23 +121,23 @@ const Layout = () => {
                         </button>
                         <div className="flex flex-col">
                             <h2 className="text-sm font-black text-slate-800 leading-none tracking-tight">{meta.title}</h2>
-                            <p className="text-[10px] font-semibold text-indigo-500 uppercase tracking-[0.15em] mt-0.5">{meta.sub}</p>
+                            <p className="text-[10px] font-semibold text-teal-500 uppercase tracking-[0.15em] mt-0.5">{meta.sub}</p>
                         </div>
                     </div>
 
                     {/* Desktop title */}
                     <div className="hidden lg:flex flex-col justify-center">
                         <h2 className="text-[15px] font-black text-slate-800 leading-none tracking-tight">{meta.title}</h2>
-                        <p className="text-[10px] font-semibold text-indigo-500 uppercase tracking-[0.15em] mt-1">{meta.sub}</p>
+                        <p className="text-[10px] font-semibold text-teal-500 uppercase tracking-[0.15em] mt-1">{meta.sub}</p>
                     </div>
 
                     {/* Search */}
                     <div className="flex-1 max-w-sm mx-6 hidden md:block relative group">
-                        <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-indigo-500 transition-colors" size={15} />
+                        <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-teal-500 transition-colors" size={15} />
                         <input
                             type="text"
                             placeholder="Recherche rapide..."
-                            className="w-full bg-slate-50 border border-slate-200 rounded-xl py-2.5 pl-10 pr-16 text-[13px] font-medium text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-300 focus:bg-white transition-all"
+                            className="w-full bg-slate-50 border border-slate-200 rounded-xl py-2.5 pl-10 pr-16 text-[13px] font-medium text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-300 focus:bg-white transition-all"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             onKeyDown={(e) => { if (e.key === 'Enter' && searchQuery.trim()) {
@@ -155,7 +159,7 @@ const Layout = () => {
 
                     {/* Right actions */}
                     <div className="flex items-center space-x-2">
-                        <button type="button" onClick={handleQuickAction} className="p-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl transition-all shadow-sm shadow-indigo-200">
+                        <button type="button" onClick={handleQuickAction} className="p-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl transition-all shadow-sm shadow-teal-200">
                             <Plus size={18} />
                         </button>
 
@@ -169,7 +173,7 @@ const Layout = () => {
                                 onClick={() => setShowMenu(!showMenu)}
                                 className="flex items-center space-x-2.5 px-3 py-2 rounded-xl hover:bg-slate-100 transition-all group"
                             >
-                                <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center font-black text-white text-sm shadow-md">
+                                <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-teal-500 to-cyan-600 flex items-center justify-center font-black text-white text-sm shadow-md">
                                     {user?.name?.charAt(0) || 'U'}
                                 </div>
                                 <div className="hidden sm:block text-left">
@@ -196,13 +200,13 @@ const Layout = () => {
                                     <p className="text-[10px] text-slate-400 mt-0.5">{user?.email}</p>
                                 </div>
                                 <div className="p-2">
-                                    <button type="button" onClick={() => { navigate('/profile'); setShowMenu(false); }} className="w-full flex items-center space-x-3 px-3 py-2.5 text-xs font-semibold text-slate-600 hover:bg-indigo-50 hover:text-indigo-600 rounded-xl transition-colors">
+                                    <button type="button" onClick={() => { navigate('/profile'); setShowMenu(false); }} className="w-full flex items-center space-x-3 px-3 py-2.5 text-xs font-semibold text-slate-600 hover:bg-teal-50 hover:text-teal-600 rounded-xl transition-colors">
                                         <User size={14} /> <span>Mon Profil</span>
                                     </button>
-                                    <button type="button" onClick={() => { navigate(['admin', 'hr_manager'].some(r => userRoles.includes(r)) ? '/users' : '/profile'); setShowMenu(false); }} className="w-full flex items-center space-x-3 px-3 py-2.5 text-xs font-semibold text-slate-600 hover:bg-indigo-50 hover:text-indigo-600 rounded-xl transition-colors">
+                                    <button type="button" onClick={() => { navigate(['admin', 'hr_manager'].some(r => userRoles.includes(r)) ? '/users' : '/profile'); setShowMenu(false); }} className="w-full flex items-center space-x-3 px-3 py-2.5 text-xs font-semibold text-slate-600 hover:bg-teal-50 hover:text-teal-600 rounded-xl transition-colors">
                                         <Settings size={14} /> <span>Paramètres</span>
                                     </button>
-                                    <button type="button" onClick={() => { toast.success(`Contact support : ${SUPPORT_EMAIL}`); setShowMenu(false); }} className="w-full flex items-center space-x-3 px-3 py-2.5 text-xs font-semibold text-slate-600 hover:bg-indigo-50 hover:text-indigo-600 rounded-xl transition-colors">
+                                    <button type="button" onClick={() => { toast.success(`Contact support : ${SUPPORT_EMAIL}`); setShowMenu(false); }} className="w-full flex items-center space-x-3 px-3 py-2.5 text-xs font-semibold text-slate-600 hover:bg-teal-50 hover:text-teal-600 rounded-xl transition-colors">
                                         <HelpCircle size={14} /> <span>Support</span>
                                     </button>
                                 </div>

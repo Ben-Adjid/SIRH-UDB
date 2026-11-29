@@ -9,7 +9,7 @@ import useAuthStore from '../store/authStore';
 import { hasAnyRole } from '../utils/roles';
 
 const TYPE_CONFIGS = {
-    lab: { icon: Monitor, label: 'Laboratoire', gradient: 'from-purple-500 to-violet-600', bg: 'bg-purple-50', text: 'text-purple-600', border: 'border-purple-200', badge: 'badge-purple' },
+    lab: { icon: Monitor, label: 'Laboratoire', gradient: 'from-cyan-500 to-cyan-600', bg: 'bg-cyan-50', text: 'text-cyan-600', border: 'border-cyan-200', badge: 'badge-cyan' },
     amphitheater: { icon: MapPin, label: 'Amphitheatre', gradient: 'from-amber-500 to-orange-600', bg: 'bg-amber-50', text: 'text-amber-600', border: 'border-amber-200', badge: 'badge-amber' },
     classroom: { icon: MapPin, label: 'Salle de Classe', gradient: 'from-emerald-500 to-teal-600', bg: 'bg-emerald-50', text: 'text-emerald-600', border: 'border-emerald-200', badge: 'badge-blue' },
 };
@@ -211,7 +211,7 @@ const Classrooms = () => {
                                         <div className="bg-slate-50 p-3 rounded-xl text-center">
                                             <p className="text-[10px] font-bold text-slate-400 uppercase mb-1">Equipement</p>
                                             <div className="flex items-center justify-center gap-1.5">
-                                                <Monitor size={14} className="text-blue-500" />
+                                                <Monitor size={14} className="text-teal-500" />
                                                 <p className="text-[10px] font-bold text-slate-900 uppercase">
                                                     {room.type === 'lab' ? 'Scientifique' : room.type === 'amphitheater' ? 'Audio/Vidéo' : 'Standard'}
                                                 </p>

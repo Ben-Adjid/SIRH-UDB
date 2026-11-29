@@ -31,7 +31,7 @@ class DataRefreshManager {
     }
 
     // Notifier tous les subscribers d'une clé
-    async notify(key, options = {}) {
+    async notify(key) {
         if (!this.subscribers[key]) {
             return;
         }
@@ -47,7 +47,8 @@ class DataRefreshManager {
                     }
                 })
             );
-        } catch (e) {
+        } catch {
+            // Un abonné en erreur ne doit pas bloquer les autres
         }
     }
 

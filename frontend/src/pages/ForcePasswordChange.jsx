@@ -16,7 +16,7 @@ const ForcePasswordChange = () => {
         localStorage.removeItem('temp_force_pw_token');
         localStorage.removeItem('temp_force_pw_user');
         await logout();
-        navigate('/login');
+        navigate('/');
     };
 
     const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&#])[A-Za-z\d@$!%*?&#]{12,}$/;

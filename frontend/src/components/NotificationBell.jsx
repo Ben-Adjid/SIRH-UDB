@@ -78,7 +78,7 @@ const NotificationBell = () => {
             case 'error':
             case 'danger': return 'bg-red-50 text-red-600 border-red-100';
             case 'warning': return 'bg-amber-50 text-amber-600 border-amber-100';
-            default: return 'bg-blue-50 text-blue-600 border-blue-100';
+            default: return 'bg-teal-50 text-teal-600 border-teal-100';
         }
     };
 
@@ -98,7 +98,7 @@ const NotificationBell = () => {
             <button 
                 type="button"
                 onClick={() => setIsOpen(!isOpen)}
-                className="relative p-2 rounded-full text-gray-400 hover:text-blue-600 hover:bg-blue-50 transition-all duration-300 focus:outline-none"
+                className="relative p-2 rounded-full text-gray-400 hover:text-teal-600 hover:bg-teal-50 transition-all duration-300 focus:outline-none"
             >
                 <Bell size={20} />
                 <span className="absolute top-1.5 right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white ring-2 ring-white" style={{ opacity: unreadCount > 0 ? 1 : 0, transform: unreadCount > 0 ? 'scale(1)' : 'scale(0)', transition: 'opacity 0.2s, transform 0.2s' }}>
@@ -116,7 +116,7 @@ const NotificationBell = () => {
                             <button 
                                 type="button"
                                 onClick={markAllRead}
-                                className="text-[10px] font-black text-blue-600 hover:text-blue-700 uppercase"
+                                className="text-[10px] font-black text-teal-600 hover:text-teal-700 uppercase"
                             >
                                 Tout lire
                             </button>
@@ -129,7 +129,7 @@ const NotificationBell = () => {
                                  <div 
                                      key={n.id} 
                                      onClick={() => handleNotificationClick(n)}
-                                     className={`p-4 border-b border-gray-50 hover:bg-gray-50 transition-colors relative group cursor-pointer ${!n.read_at ? 'bg-blue-50/30' : ''}`}
+                                     className={`p-4 border-b border-gray-50 hover:bg-gray-50 transition-colors relative group cursor-pointer ${!n.read_at ? 'bg-teal-50/30' : ''}`}
                                  >
                                     <div className="flex items-start space-x-3">
                                         <div className={`p-2 rounded-lg border ${getTypeStyles(n.type)}`}>

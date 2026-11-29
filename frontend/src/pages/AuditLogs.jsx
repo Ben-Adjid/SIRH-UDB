@@ -10,8 +10,8 @@ const getActionColor = (action) => {
     const a = action.toUpperCase();
     if (a.includes('CREATED') || a.includes('ADDED')) return 'bg-emerald-50 text-emerald-600 border-emerald-100';
     if (a.includes('DELETED') || a.includes('REMOVED')) return 'bg-red-50 text-red-500 border-red-100';
-    if (a.includes('UPDATED') || a.includes('MODIFIED')) return 'bg-blue-50 text-blue-600 border-blue-100';
-    if (a.includes('LOGIN') || a.includes('AUTH')) return 'bg-purple-50 text-purple-600 border-purple-100';
+    if (a.includes('UPDATED') || a.includes('MODIFIED')) return 'bg-teal-50 text-teal-600 border-teal-100';
+    if (a.includes('LOGIN') || a.includes('AUTH')) return 'bg-cyan-50 text-cyan-600 border-cyan-100';
     return 'bg-gray-50 text-gray-600 border-gray-100';
 };
 
@@ -20,12 +20,12 @@ const getActionIcon = (action) => {
     const a = action.toUpperCase();
     if (a.includes('CREATED') || a.includes('ADDED')) return 'bg-emerald-500';
     if (a.includes('DELETED') || a.includes('REMOVED')) return 'bg-red-500';
-    if (a.includes('UPDATED') || a.includes('MODIFIED')) return 'bg-blue-500';
+    if (a.includes('UPDATED') || a.includes('MODIFIED')) return 'bg-teal-500';
     return 'bg-slate-500';
 };
 
 const AVATAR_GRADIENTS = [
-    'from-gray-700 to-gray-900', 'from-blue-500 to-indigo-600', 'from-purple-500 to-pink-600',
+    'from-gray-700 to-gray-900', 'from-teal-500 to-teal-600', 'from-cyan-500 to-pink-600',
     'from-emerald-500 to-teal-600', 'from-amber-500 to-orange-600'
 ];
 

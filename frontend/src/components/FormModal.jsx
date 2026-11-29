@@ -57,7 +57,7 @@ const FormModal = ({
                 onClick={onClose}
             />
             <div className={`relative w-full ${maxW} max-h-[calc(100vh-4rem)] flex flex-col overflow-hidden bg-white rounded-3xl shadow-xl border border-slate-100 animate-scale-in`}>
-                <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 rounded-t-3xl" />
+                <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-teal-500 via-cyan-500 to-pink-500 rounded-t-3xl" />
                 <form onSubmit={onSubmit} className="flex flex-col flex-1 overflow-hidden">
                     {title && (
                         <div className="px-6 pt-6 pb-2">
@@ -73,7 +73,7 @@ const FormModal = ({
                             {cancelText}
                         </button>
                         {footerExtra}
-                        <button type="submit" className={submitClassName || 'px-5 py-2.5 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-sm shadow-indigo-200 transition-all'} disabled={disableSubmit}>
+                        <button type="submit" className={submitClassName || 'px-5 py-2.5 text-sm font-semibold text-white bg-teal-600 hover:bg-teal-700 rounded-xl shadow-sm shadow-teal-200 transition-all'} disabled={disableSubmit}>
                             {submitText}
                         </button>
                     </div>

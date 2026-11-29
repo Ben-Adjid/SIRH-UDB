@@ -19,10 +19,10 @@ const configs = {
     },
     info: {
         icon: Info,
-        btnClass: 'bg-blue-500 hover:bg-blue-600 shadow-blue-200 text-white',
-        iconClass: 'text-blue-500 bg-blue-50',
-        ringClass: 'ring-blue-100',
-        gradient: 'from-blue-500 to-cyan-500',
+        btnClass: 'bg-teal-500 hover:bg-teal-600 shadow-teal-200 text-white',
+        iconClass: 'text-teal-500 bg-teal-50',
+        ringClass: 'ring-teal-100',
+        gradient: 'from-teal-500 to-cyan-500',
     },
 };
 
@@ -73,7 +73,7 @@ const ConfirmModal = ({ isOpen, onClose, onConfirm, title, message, confirmText 
                 onClick={onClose}
             />
             <div className="relative z-10 w-full max-w-md p-8 bg-white rounded-3xl shadow-xl border border-slate-100 animate-scale-in">
-                <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 rounded-t-3xl" />
+                <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-teal-500 via-cyan-500 to-pink-500 rounded-t-3xl" />
                 <div className="flex flex-col items-center text-center">
                     <div className={`p-4 rounded-2xl mb-5 ${cfg.iconClass} ring-1 ${cfg.ringClass}`}>
                         <Icon size={32} />

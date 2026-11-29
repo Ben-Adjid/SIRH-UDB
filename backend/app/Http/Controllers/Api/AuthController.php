@@ -97,6 +97,10 @@ class AuthController extends Controller
                     ]);
                 }
 
+                if ($user && !$user->is_activated) {
+                    return response()->json(['success' => false, 'message' => 'Votre compte n\'a pas encore été activé. Consultez votre e-mail pour l\'activer.'], 403);
+                }
+
                 return response()->json(['success' => false, 'message' => 'Identifiants invalides'], 401);
             }
 

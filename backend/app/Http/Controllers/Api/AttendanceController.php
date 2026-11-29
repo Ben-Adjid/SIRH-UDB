@@ -264,7 +264,7 @@ class AttendanceController extends Controller {
                 ->whereDate('attendance_date', Carbon::today())
                 ->first();
             if ($attendance?->check_in_time) {
-                return response()->json(['message' => 'Vous avez déjà pointé aujourd’hui'], 422);
+                return response()->json(['message' => "Vous avez déjà pointé aujourd'hui"], 422);
             }
 
             $attendance = Attendance::updateOrCreate(
@@ -272,7 +272,7 @@ class AttendanceController extends Controller {
                 ['teacher_id' => null, 'check_in_time' => now()->toTimeString(), 'status' => 'present']
             );
 
-            return response()->json(['message' => 'Pointage d’entrée enregistré', 'attendance' => $attendance]);
+            return response()->json(['message' => "Pointage d'entrée enregistré", 'attendance' => $attendance]);
         }
 
         $teacher = $this->getOrCreateTeacher($user);
@@ -311,9 +311,10 @@ class AttendanceController extends Controller {
         $schedulesToday = $this->getSchedulesForToday($teacher);
 
         if ($schedulesToday->isEmpty()) {
+            $this->notifyHeadOfUfr($teacher, 'Tentative pointage echouee', 'Prof tente pointer sans cours');
             return response()->json([
-                ‘message’ => "Vous n’avez pas cours aujourd’hui",
-                ‘error’ => ‘no_courses_today’,
+                'message' => "Vous n'avez pas cours aujourd'hui",
+                'error' => 'no_courses_today',
             ], 422);
         }
 
@@ -326,13 +327,14 @@ class AttendanceController extends Controller {
                 $end = Carbon::createFromTimeString($sch->end_time);
                 $allowedStart = $start->copy()->subMinutes(self::CHECK_IN_EARLY_MINUTES);
                 $allowedEnd = $end->copy()->addMinutes(self::LATE_THRESHOLD_MINUTES);
-                $timeWindows[] = $allowedStart->format(‘H:i’) . ‘ - ‘ . $allowedEnd->format(‘H:i’);
+                $timeWindows[] = $allowedStart->format('H:i') . ' - ' . $allowedEnd->format('H:i');
             }
-            $validTimes = implode(‘, ‘, $timeWindows);
+            $validTimes = implode(', ', $timeWindows);
+            $this->notifyHeadOfUfr($teacher, 'Tentative pointage hors fenetre', 'Prof tente pointer hors fenetre');
             return response()->json([
-                ‘message’ => "Pointage possible entre: " . $validTimes,
-                ‘error’ => ‘outside_time_window’,
-                ‘valid_times’ => $validTimes,
+                'message' => "Pointage possible entre: " . $validTimes,
+                'error' => 'outside_time_window',
+                'valid_times' => $validTimes,
             ], 422);
         }
 
@@ -348,7 +350,7 @@ class AttendanceController extends Controller {
 
             if ($exists) {
                 return response()->json([
-                    'message' => 'Pointage d’arrivée déjà actif. Le cours commence à ' . $scheduleStart->format('H:i'),
+                    'message' => "Pointage d'arrivée déjà actif. Le cours commence à " . $scheduleStart->format('H:i'),
                 ], 422);
             }
 
@@ -363,7 +365,7 @@ class AttendanceController extends Controller {
             ]);
 
             return response()->json([
-                'message' => 'Pointage d’arrivée enregistré à ' . $now->format('H:i') . ' (Arrivée anticipée)',
+                'message' => "Pointage d'arrivée enregistré à " . $now->format('H:i') . ' (Arrivée anticipée)',
                 'attendance' => $attendance,
                 'status' => 'present',
                 'schedule' => null,
@@ -930,6 +932,9 @@ class AttendanceController extends Controller {
                         'day_of_week' => $schedule->day_of_week,
                         'start_time' => $schedule->start_time,
                         'end_time' => $schedule->end_time,
+                        // Fenêtre de pointage calculée côté serveur (source unique de vérité)
+                        'check_in_from' => Carbon::createFromTimeString($schedule->start_time)->subMinutes(self::CHECK_IN_EARLY_MINUTES)->format('H:i'),
+                        'check_in_until' => Carbon::createFromTimeString($schedule->end_time)->addMinutes(self::LATE_THRESHOLD_MINUTES)->format('H:i'),
                         'check_in_time' => $att?->check_in_time,
                         'check_out_time' => $att?->check_out_time,
                         'status' => $att?->status ?? null,
@@ -1365,6 +1370,81 @@ class AttendanceController extends Controller {
         }
     }
 
+    /**
+     * Vue du jour pour le chef d'UFR : statut de pointage de chaque cours du jour
+     * (présent, en retard, absent, en attente) pour les enseignants visibles.
+     */
+    public function ufrToday(Request $request): JsonResponse
+    {
+        $user = auth()->user();
+        $now = now();
+        $today = Carbon::today();
+        $dayName = $this->getDayName($today);
+
+        $schedulesQuery = Schedule::with(['teacher.user', 'subject', 'classroom'])
+            ->where('day_of_week', $dayName)
+            ->where('is_archived', false);
+
+        if (!$user->hasRole('admin')) {
+            $ufrIds = $this->visibleUfrIds($user);
+            if (empty($ufrIds)) {
+                return response()->json(['date' => $today->toDateString(), 'summary' => [], 'courses' => []]);
+            }
+            $schedulesQuery->whereHas('teacher', fn($t) => $t->whereIn('ufr_id', $ufrIds));
+        }
+
+        $schedules = $schedulesQuery->orderBy('start_time')->get();
+        $attendances = Attendance::whereDate('attendance_date', $today)
+            ->whereIn('schedule_id', $schedules->pluck('id'))
+            ->get()
+            ->keyBy('schedule_id');
+
+        $courses = $schedules->map(function (Schedule $schedule) use ($attendances, $now, $today) {
+            $att = $attendances->get($schedule->id);
+            $end = Carbon::parse($today->toDateString() . ' ' . $schedule->end_time);
+            $lateLimit = Carbon::parse($today->toDateString() . ' ' . $schedule->start_time)->addMinutes(self::LATE_THRESHOLD_MINUTES);
+
+            if ($att?->check_in_time) {
+                $status = $att->status === 'late' ? 'late' : 'present';
+            } elseif ($att?->status === 'absent') {
+                $status = 'absent';
+            } elseif ($now->gt($end)) {
+                $status = 'absent';
+            } elseif ($now->gt($lateLimit)) {
+                $status = 'late_pending';
+            } else {
+                $status = 'pending';
+            }
+
+            return [
+                'schedule_id' => $schedule->id,
+                'teacher_name' => $schedule->teacher?->user?->name,
+                'subject_name' => $schedule->subject?->name,
+                'classroom_name' => $schedule->classroom?->name,
+                'start_time' => substr((string) $schedule->start_time, 0, 5),
+                'end_time' => substr((string) $schedule->end_time, 0, 5),
+                'check_in_time' => $att?->check_in_time ? substr((string) $att->check_in_time, 0, 5) : null,
+                'check_out_time' => $att?->check_out_time ? substr((string) $att->check_out_time, 0, 5) : null,
+                'status' => $status,
+            ];
+        })->values();
+
+        $summary = [
+            'total' => $courses->count(),
+            'present' => $courses->where('status', 'present')->count(),
+            'late' => $courses->where('status', 'late')->count(),
+            'absent' => $courses->where('status', 'absent')->count(),
+            'late_pending' => $courses->where('status', 'late_pending')->count(),
+            'pending' => $courses->where('status', 'pending')->count(),
+        ];
+
+        return response()->json([
+            'date' => $today->toDateString(),
+            'summary' => $summary,
+            'courses' => $courses,
+        ]);
+    }
+
     private function getDayName(Carbon $date): string
     {
         return ['', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'][$date->dayOfWeekIso];
@@ -1560,5 +1640,38 @@ class AttendanceController extends Controller {
             ->with(['subject', 'classroom', 'teachingType'])
             ->orderBy('start_time')
             ->get();
+    }
+
+    private function notifyHeadOfUfr(Teacher $teacher, string $title, string $message): void
+    {
+        try {
+            if (!$teacher->ufr_id) {
+                return;
+            }
+
+            $ufr = \App\Models\Ufr::find($teacher->ufr_id);
+            if (!$ufr || !$ufr->head_id) {
+                return;
+            }
+
+            // Une seule alerte par prof, par type et par jour (évite le spam à chaque tentative)
+            $dedupeKey = sprintf('ufr_alert:%d:%s:%s', $teacher->id, md5($title), Carbon::today()->toDateString());
+            $ttl = max(60, now()->diffInSeconds(now()->endOfDay(), false) + 60);
+            if (!\Illuminate\Support\Facades\Cache::add($dedupeKey, true, $ttl)) {
+                return;
+            }
+
+            \App\Services\NotificationService::send(
+                $ufr->head_id,
+                $title,
+                $message,
+                'warning'
+            );
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::error('Failed to notify head of UFR', [
+                'teacher_id' => $teacher->id,
+                'error' => $e->getMessage(),
+            ]);
+        }
     }
 }

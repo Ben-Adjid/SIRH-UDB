@@ -31,7 +31,7 @@ const toast = {
 const COLORS = {
     success: { bg: 'bg-emerald-50', border: 'border-emerald-400', text: 'text-emerald-700', icon: '\u2713' },
     error:   { bg: 'bg-red-50',     border: 'border-red-400',     text: 'text-red-700',     icon: '\u2715' },
-    info:    { bg: 'bg-blue-50',    border: 'border-blue-400',    text: 'text-blue-700',    icon: '\u2139' },
+    info:    { bg: 'bg-teal-50',    border: 'border-teal-400',    text: 'text-teal-700',    icon: '\u2139' },
     warning: { bg: 'bg-amber-50',   border: 'border-amber-400',   text: 'text-amber-700',   icon: '\u26A0' },
 };
 

@@ -38,13 +38,13 @@ html, body, #root {
 }
 .aurora-bg .orb:nth-child(1) {
   width: 600px; height: 600px;
-  background: radial-gradient(circle, #3b82f6, transparent);
+  background: radial-gradient(circle, #2dd4bf, transparent);
   top: -10%; left: -10%;
   animation-duration: 22s;
 }
 .aurora-bg .orb:nth-child(2) {
   width: 500px; height: 500px;
-  background: radial-gradient(circle, #8b5cf6, transparent);
+  background: radial-gradient(circle, #14b8a6, transparent);
   top: 50%; right: -5%;
   animation-duration: 18s;
   animation-delay: -5s;
@@ -64,7 +64,7 @@ html, body, #root {
 }
 
 ::selection {
-  background: #2563eb;
+  background: #0d9488;
   color: white;
 }
 
@@ -105,8 +105,8 @@ html, body, #root {
   to   { opacity: 1; transform: translateY(0); }
 }
 @keyframes pulseGlow {
-  0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.1); }
-  50%      { box-shadow: 0 0 30px rgba(59, 130, 246, 0.2); }
+  0%, 100% { box-shadow: 0 0 20px rgba(45, 212, 191, 0.1); }
+  50%      { box-shadow: 0 0 30px rgba(45, 212, 191, 0.2); }
 }
 @keyframes countUp {
   from { opacity: 0; transform: translateY(8px); }
@@ -158,8 +158,8 @@ html, body, #root {
 }
 
 .sidebar-active-item {
-  background: linear-gradient(90deg, #2563eb, #3b82f6);
-  box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.45);
+  background: linear-gradient(90deg, #0d9488, #2dd4bf);
+  box-shadow: 0 8px 20px -4px rgba(13, 148, 136, 0.45);
 }
 
 .glass {
@@ -183,7 +183,7 @@ html, body, #root {
 /* ── FORM ELEMENTS ── */
 .input-field {
   @apply w-full px-4 py-3 bg-white border border-slate-200 rounded-2xl outline-none transition-all duration-200 text-sm text-slate-900 shadow-sm;
-  @apply focus:border-blue-500 focus:ring-[4px] focus:ring-blue-500/10 focus:bg-white;
+  @apply focus:border-teal-500 focus:ring-[4px] focus:ring-teal-500/10 focus:bg-white;
   @apply placeholder:text-slate-400;
   @apply hover:border-slate-300;
 }
@@ -198,7 +198,7 @@ html, body, #root {
 
 .select-field {
   @apply w-full px-4 py-3 bg-white border border-slate-200 rounded-2xl outline-none transition-all duration-200 text-sm text-slate-900 appearance-none cursor-pointer shadow-sm;
-  @apply focus:border-blue-500 focus:ring-[4px] focus:ring-blue-500/10 focus:bg-white;
+  @apply focus:border-teal-500 focus:ring-[4px] focus:ring-teal-500/10 focus:bg-white;
   @apply hover:border-slate-300;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%94a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
   background-repeat: no-repeat;
@@ -208,7 +208,7 @@ html, body, #root {
 
 .textarea-field {
   @apply w-full px-4 py-3 bg-white border border-slate-200 rounded-2xl outline-none transition-all duration-200 text-sm text-slate-900 resize-none shadow-sm;
-  @apply focus:border-blue-500 focus:ring-[4px] focus:ring-blue-500/10 focus:bg-white;
+  @apply focus:border-teal-500 focus:ring-[4px] focus:ring-teal-500/10 focus:bg-white;
   @apply placeholder:text-slate-400;
   @apply hover:border-slate-300;
 }
@@ -239,8 +239,8 @@ html, body, #root {
 }
 
 .btn-primary {
-  @apply btn px-5 py-2.5 bg-blue-600 text-white shadow-sm;
-  @apply hover:bg-blue-700;
+  @apply btn px-5 py-2.5 bg-teal-600 text-white shadow-sm;
+  @apply hover:bg-teal-700;
 }
 
 .btn-secondary {
@@ -365,11 +365,11 @@ html, body, #root {
   @apply inline-flex items-center px-3 py-1.5 text-[9px] font-black uppercase tracking-[0.15em] rounded-full border;
 }
 
-.badge-blue { @apply badge bg-blue-50 text-blue-600 border-blue-100; }
+.badge-blue { @apply badge bg-teal-50 text-teal-600 border-teal-100; }
 .badge-emerald { @apply badge bg-emerald-50 text-emerald-600 border-emerald-100; }
 .badge-amber { @apply badge bg-amber-50 text-amber-600 border-amber-100; }
 .badge-red { @apply badge bg-red-50 text-red-600 border-red-100; }
-.badge-purple { @apply badge bg-purple-50 text-purple-600 border-purple-100; }
+.badge-cyan { @apply badge bg-cyan-50 text-cyan-600 border-cyan-100; }
 .badge-gray { @apply badge bg-gray-100 text-gray-500 border-gray-200; }
 
 /* ── TABLE PREMIUM ── */

@@ -2,17 +2,15 @@ import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import useAuthStore from '../store/authStore';
 import toast from '../utils/toast';
-import { Shield, Lock, Mail, ArrowRight, Zap, Eye, EyeOff } from 'lucide-react';
+import { Lock, Mail, ArrowRight, ArrowLeft, Eye, EyeOff, ShieldCheck, Clock, Calendar } from 'lucide-react';
 
 const IS_DEMO_MODE = import.meta.env.VITE_DEMO_MODE === 'true';
 
-const QUICK_ACCOUNTS = IS_DEMO_MODE ? [
-    { label: 'Admin', email: 'admin@sirh.local', color: 'from-red-500 to-rose-600' },
-    { label: 'Responsable RH', email: 'rh@sirh.local', color: 'from-blue-500 to-indigo-600' },
-    { label: 'Comptable', email: 'compta@sirh.local', color: 'from-amber-500 to-orange-600' },
-    { label: 'Chef d\'UFR', email: 'academic@sirh.local', color: 'from-violet-500 to-purple-600' },
-    { label: 'Enseignant', email: 'prof@sirh.local', color: 'from-emerald-500 to-teal-600' },
-] : [];
+const HIGHLIGHTS = [
+    { icon: Clock, text: 'Pointage sécurisé par code PIN' },
+    { icon: Calendar, text: 'Emplois du temps et devoirs en un seul endroit' },
+    { icon: ShieldCheck, text: 'Accès par rôle et double authentification' },
+];
 
 const Login = () => {
     const [email, setEmail] = useState('');
@@ -26,7 +24,7 @@ const Login = () => {
         e.preventDefault();
         setLoading(true);
         try {
-            const result = await login(email, password);
+            const result = await login(email.trim(), password);
             if (result?.success) {
                 if (result.requires_2fa) {
                     navigate('/2fa-verify');
@@ -53,54 +51,87 @@ const Login = () => {
         }
     };
 
-    return (
-        <div className="min-h-screen flex items-center justify-center bg-slate-950 relative overflow-hidden font-['Outfit'] px-4 py-8 sm:px-6 md:px-8">
-            <div className="absolute inset-x-0 top-0 h-64 sm:h-80 bg-gradient-to-b from-sky-500/20 to-transparent pointer-events-none" />
-            <div className="absolute inset-y-0 right-0 w-64 sm:w-80 md:w-96 bg-gradient-to-l from-indigo-600/20 to-transparent pointer-events-none" />
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(59,130,246,0.14),_transparent_18%),_radial-gradient(circle_at_bottom_right,_rgba(99,102,241,0.12),_transparent_20%)] pointer-events-none" />
+    const inputClass = 'w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 placeholder:text-slate-400 outline-none focus:bg-white focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 transition-all font-medium disabled:opacity-60';
 
-            <div className="w-full max-w-xs sm:max-w-sm md:max-w-lg relative z-10 animate-fade-in">
-                <div className="glass p-6 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl md:rounded-[2.5rem] shadow-[0_32px_80px_-32px_rgba(15,23,42,0.45)] border border-white/10 backdrop-blur-xl">
-                    <div className="text-center mb-6 sm:mb-8">
-                        <div className="w-16 sm:w-20 h-16 sm:h-20 rounded-2xl sm:rounded-3xl mx-auto overflow-hidden shadow-2xl shadow-blue-500/25 mb-4 sm:mb-5 transform transition-transform duration-500 hover:-translate-y-1">
-                            <img src="/logo.jpg" alt="UDB Logo" className="w-full h-full object-cover" />
+    return (
+        <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-teal-50 via-white to-cyan-50 px-4 py-10 font-['Outfit']">
+            <div className="w-full max-w-5xl grid md:grid-cols-2 bg-white rounded-3xl shadow-[0_24px_80px_-24px_rgba(15,118,110,0.25)] overflow-hidden border border-teal-100 animate-fade-in">
+
+                {/* Panneau d'information */}
+                <div className="hidden md:flex flex-col justify-between p-10 bg-gradient-to-br from-teal-600 to-cyan-600 text-white">
+                    <div>
+                        <div className="w-16 h-16 rounded-2xl overflow-hidden bg-white shadow-lg mb-6">
+                            <img src="/logo.jpg" alt="Logo UDB" className="w-full h-full object-cover" />
                         </div>
-                        <h1 className="text-xl sm:text-2xl md:text-3xl font-black text-white tracking-tighter uppercase italic">SIRH</h1>
-                        <p className="text-gray-400 text-[9px] sm:text-[10px] font-bold mt-2 uppercase tracking-[0.2em] sm:tracking-[0.3em]">Système d'Information des Ressources Humaines</p>
+                        <h2 className="text-3xl font-black leading-tight">Bienvenue sur le SIRH de l'UDB</h2>
+                        <p className="mt-3 text-teal-50/90 text-sm leading-relaxed">
+                            Le système d'information des ressources humaines de l'Université Dakar Bourguiba.
+                        </p>
+                    </div>
+                    <ul className="space-y-4">
+                        {HIGHLIGHTS.map((item) => (
+                            <li key={item.text} className="flex items-center gap-3 text-sm font-semibold">
+                                <span className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center">
+                                    <item.icon size={17} />
+                                </span>
+                                {item.text}
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+
+                {/* Formulaire */}
+                <div className="p-8 sm:p-10 flex flex-col justify-center">
+                    <div className="md:hidden flex items-center gap-3 mb-6">
+                        <img src="/logo.jpg" alt="Logo UDB" className="w-12 h-12 rounded-xl object-cover" />
+                        <span className="text-lg font-black text-slate-800">SIRH UDB</span>
                     </div>
 
-                    <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
-                        <div className="space-y-2">
-                            <label className="text-[9px] sm:text-[10px] font-black text-gray-500 uppercase tracking-widest ml-1">Email</label>
-                            <div className="relative group">
-                                <Mail className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-blue-500 transition-colors" size={16} />
+                    <h1 className="text-2xl sm:text-3xl font-black text-slate-800">Connexion</h1>
+                    <p className="text-slate-500 text-sm mt-1 mb-8">Renseignez vos identifiants pour accéder à votre espace.</p>
+
+                    <form onSubmit={handleSubmit} className="space-y-5">
+                        <div>
+                            <label htmlFor="login-email" className="block text-sm font-semibold text-slate-700 mb-1.5">Adresse e-mail</label>
+                            <div className="relative">
+                                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={17} />
                                 <input
+                                    id="login-email"
                                     type="email"
+                                    autoComplete="username"
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
-                                    placeholder="admin@sirh.local"
-                                    className="w-full pl-10 sm:pl-12 pr-4 py-3 sm:py-3.5 bg-white/5 border border-white/10 rounded-lg sm:rounded-2xl text-white text-sm sm:text-base placeholder:text-gray-600 outline-none focus:border-blue-500 focus:bg-white/[0.08] transition-all font-medium"
+                                    placeholder="vous@exemple.com"
+                                    className={inputClass}
+                                    disabled={loading}
                                     required
                                 />
                             </div>
                         </div>
 
-                        <div className="space-y-2">
-                            <label className="text-[9px] sm:text-[10px] font-black text-gray-500 uppercase tracking-widest ml-1">Mot de passe</label>
-                            <div className="relative group">
-                                <Lock className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-blue-500 transition-colors" size={16} />
+                        <div>
+                            <div className="flex items-center justify-between mb-1.5">
+                                <label htmlFor="login-password" className="block text-sm font-semibold text-slate-700">Mot de passe</label>
+                                <Link to="/forgot-password" className="text-sm font-semibold text-teal-600 hover:text-teal-700">Mot de passe oublié ?</Link>
+                            </div>
+                            <div className="relative">
+                                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={17} />
                                 <input
+                                    id="login-password"
                                     type={showPassword ? 'text' : 'password'}
+                                    autoComplete="current-password"
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
-                                    placeholder={IS_DEMO_MODE ? "password" : "••••••••"}
-                                    className="w-full pl-10 sm:pl-12 pr-10 sm:pr-12 py-3 sm:py-3.5 bg-white/5 border border-white/10 rounded-lg sm:rounded-2xl text-white text-sm sm:text-base placeholder:text-gray-600 outline-none focus:border-blue-500 focus:bg-white/[0.08] transition-all font-medium"
+                                    placeholder={IS_DEMO_MODE ? 'password' : '••••••••'}
+                                    className={`${inputClass} pr-12`}
+                                    disabled={loading}
                                     required
                                 />
                                 <button
                                     type="button"
                                     onClick={() => setShowPassword(!showPassword)}
-                                    className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300 transition-colors"
+                                    className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors"
+                                    aria-label={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
                                 >
                                     {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                                 </button>
@@ -110,31 +141,27 @@ const Login = () => {
                         <button
                             type="submit"
                             disabled={loading}
-                            className="w-full group bg-blue-600 hover:bg-white text-white hover:text-gray-900 py-3 sm:py-3.5 rounded-lg sm:rounded-2xl font-black text-xs sm:text-sm uppercase tracking-[0.15em] sm:tracking-[0.2em] transition-all duration-300 shadow-xl shadow-blue-500/10 flex items-center justify-center active:scale-95 disabled:opacity-50 h-12 sm:h-auto"
+                            className="w-full flex items-center justify-center gap-2 bg-teal-600 hover:bg-teal-700 text-white py-3.5 rounded-xl font-bold shadow-lg shadow-teal-600/25 transition-all active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed"
                         >
                             {loading ? (
-                                <div className="w-5 h-5 border-2 border-current border-t-transparent rounded-full animate-spin"></div>
+                                <span className="w-5 h-5 border-2 border-white/40 border-t-white rounded-full animate-spin" />
                             ) : (
-                                <span className="flex items-center">
-                                    Accéder au portail
-                                    <ArrowRight size={14} className="ml-2 group-hover:translate-x-1 transition-transform" />
-                                </span>
+                                <>
+                                    Se connecter
+                                    <ArrowRight size={17} />
+                                </>
                             )}
                         </button>
                     </form>
 
-                    <div className="mt-4 sm:mt-5 text-center">
-                        <Link to="/forgot-password" className="text-amber-400 hover:text-white font-bold transition-colors text-xs sm:text-sm">
-                            Mot de passe oublié ?
-                        </Link>
-                    </div>
+                    <Link to="/" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-teal-600 transition-colors">
+                        <ArrowLeft size={15} />
+                        Retour à l'accueil
+                    </Link>
 
-
-                    <div className="mt-5 text-center">
-                        <p className="text-[10px] font-black text-gray-500 uppercase tracking-widest">
-                            &copy; {new Date().getFullYear()} Université Dakar Bourguiba
-                        </p>
-                    </div>
+                    <p className="mt-8 text-xs text-slate-400">
+                        &copy; {new Date().getFullYear()} Université Dakar Bourguiba
+                    </p>
                 </div>
             </div>
         </div>

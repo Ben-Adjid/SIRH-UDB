@@ -40,7 +40,7 @@ export default function AccessDenied() {
                     </button>
                     <Link
                         to="/dashboard"
-                        className="px-5 py-2.5 bg-indigo-600 text-white rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-indigo-700 transition-all"
+                        className="px-5 py-2.5 bg-teal-600 text-white rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-teal-700 transition-all"
                     >
                         Tableau de bord
                     </Link>

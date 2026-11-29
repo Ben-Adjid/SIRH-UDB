@@ -28,7 +28,7 @@ class ErrorBoundary extends React.Component {
                         </p>
                         <button
                             onClick={() => { window.location.reload(); }}
-                            className="bg-indigo-600 text-white px-6 py-3 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-indigo-700 transition-all inline-flex items-center gap-2"
+                            className="bg-teal-600 text-white px-6 py-3 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-teal-700 transition-all inline-flex items-center gap-2"
                         >
                             <RefreshCw size={14} />
                             Recharger la page

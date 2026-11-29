@@ -4,6 +4,8 @@ export const ROLE_LABELS = {
     academic_manager: 'Chef d\'UFR',
     accountant: 'Comptable',
     teacher: 'Enseignant',
+    student: 'Étudiant',
+    executive: 'Direction',
 };
 
 export const getRoleLabel = (role) => ROLE_LABELS[role] || 'Collaborateur';

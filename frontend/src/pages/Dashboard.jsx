@@ -21,35 +21,30 @@ import { SkeletonCard, SkeletonChart } from '../components/Skeleton';
 
 const quickActions = {
     admin: [
-        { label: 'Nouveau compte', icon: Users, path: '/users', color: 'from-indigo-500 to-purple-600' },
+        { label: 'Nouveau compte', icon: Users, path: '/users', color: 'from-teal-500 to-cyan-600' },
         { label: 'Gérer enseignants', icon: Users, path: '/teachers', color: 'from-emerald-500 to-teal-600' },
         { label: 'Voir pointages', icon: Calendar, path: '/attendance', color: 'from-amber-500 to-orange-600' },
     ],
     hr_manager: [
-        { label: 'Nouveau compte', icon: Users, path: '/users', color: 'from-indigo-500 to-purple-600' },
+        { label: 'Nouveau compte', icon: Users, path: '/users', color: 'from-teal-500 to-cyan-600' },
         { label: 'Gérer enseignants', icon: Users, path: '/teachers', color: 'from-emerald-500 to-teal-600' },
-        { label: 'Gérer absences', icon: Calendar, path: '/leaves', color: 'from-blue-500 to-indigo-600' },
+        { label: 'Gérer absences', icon: Calendar, path: '/leaves', color: 'from-teal-500 to-teal-600' },
     ],
     academic_manager: [
-        { label: 'Planifier cours', icon: Calendar, path: '/schedules', color: 'from-purple-500 to-pink-600' },
-        { label: 'Gérer salles', icon: MapPin, path: '/classrooms', color: 'from-blue-500 to-cyan-600' },
+        { label: 'Planifier cours', icon: Calendar, path: '/schedules', color: 'from-cyan-500 to-teal-600' },
+        { label: 'Gérer salles', icon: MapPin, path: '/classrooms', color: 'from-teal-500 to-cyan-600' },
         { label: 'Nouveau devoir', icon: BookOpen, path: '/homeworks', color: 'from-amber-500 to-orange-600' },
     ],
     accountant: [
         { label: 'Nouvel honoraire', icon: Wallet, path: '/payroll', color: 'from-emerald-500 to-teal-600' },
-        { label: 'Export données', icon: FileText, path: '/payroll', color: 'from-blue-500 to-indigo-600' },
+        { label: 'Export données', icon: FileText, path: '/payroll', color: 'from-teal-500 to-teal-600' },
         { label: 'Voir paiements', icon: TrendingUp, path: '/payroll', color: 'from-amber-500 to-orange-600' },
-    ],
-    academic_manager: [
-        { label: 'Planifier cours', icon: Calendar, path: '/schedules', color: 'from-purple-500 to-pink-600' },
-        { label: 'Gérer salles', icon: MapPin, path: '/classrooms', color: 'from-blue-500 to-cyan-600' },
-        { label: 'Nouveau devoir', icon: BookOpen, path: '/homeworks', color: 'from-amber-500 to-orange-600' },
     ],
     teacher: [
         { label: 'Mon pointage', icon: Clock, path: '/attendance', color: 'from-emerald-500 to-teal-600' },
-        { label: 'Emploi du temps', icon: Calendar, path: '/schedules', color: 'from-blue-500 to-indigo-600' },
+        { label: 'Emploi du temps', icon: Calendar, path: '/schedules', color: 'from-teal-500 to-teal-600' },
         { label: 'Mes honoraires', icon: Wallet, path: '/payroll', color: 'from-amber-500 to-orange-600' },
-        { label: 'Mes documents', icon: FileText, path: '/documents', color: 'from-purple-500 to-pink-600' },
+        { label: 'Mes documents', icon: FileText, path: '/documents', color: 'from-cyan-500 to-teal-600' },
     ],
 };
 
@@ -123,12 +118,12 @@ const WelcomeHero = memo(({ user, userRole, onRefresh, loading }) => {
     const today = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     return (
         <section className="relative overflow-hidden bg-white rounded-3xl p-8 md:p-10 border border-slate-100 shadow-sm">
-            <div className="absolute top-0 right-0 -mr-24 -mt-24 w-64 h-64 bg-indigo-100 rounded-full blur-[80px] opacity-60"></div>
-            <div className="absolute bottom-0 left-1/3 w-48 h-48 bg-blue-100 rounded-full blur-[60px] opacity-40"></div>
+            <div className="absolute top-0 right-0 -mr-24 -mt-24 w-64 h-64 bg-teal-100 rounded-full blur-[80px] opacity-60"></div>
+            <div className="absolute bottom-0 left-1/3 w-48 h-48 bg-teal-100 rounded-full blur-[60px] opacity-40"></div>
             <div className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
                 <div className="flex items-center gap-5">
                     <div className="relative">
-                        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white text-2xl font-black shadow-lg shadow-indigo-200">
+                        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-teal-500 to-cyan-600 flex items-center justify-center text-white text-2xl font-black shadow-lg shadow-teal-200">
                             {user?.name?.charAt(0)?.toUpperCase() || 'U'}
                         </div>
                         <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-emerald-500 rounded-full border-2 border-white flex items-center justify-center">
@@ -142,7 +137,7 @@ const WelcomeHero = memo(({ user, userRole, onRefresh, loading }) => {
                             </h1>
                         </div>
                         <div className="flex items-center gap-3">
-                            <span className="text-xs font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
+                            <span className="text-xs font-bold text-teal-600 bg-teal-50 px-3 py-1 rounded-full border border-teal-100">
                                 {ROLE_LABELS[userRole] || userRole}
                             </span>
                             <span className="text-xs text-slate-400 capitalize">{today}</span>
@@ -165,33 +160,33 @@ const AnimatedStatValue = ({ value, duration = 800 }) => {
 };
 
 const ACCENT_COLORS = {
-    indigo: 'from-indigo-500 to-purple-600',
+    teal: 'from-teal-500 to-cyan-600',
     emerald: 'from-emerald-500 to-teal-600',
-    blue: 'from-blue-500 to-cyan-600',
+    blue: 'from-teal-500 to-cyan-600',
     amber: 'from-amber-500 to-orange-500',
     rose: 'from-rose-500 to-pink-600',
-    purple: 'from-purple-500 to-pink-600',
+    cyan: 'from-cyan-500 to-teal-600',
 };
 
 const ICON_BG = {
-    indigo: 'bg-indigo-50',
+    teal: 'bg-teal-50',
     emerald: 'bg-emerald-50',
-    blue: 'bg-blue-50',
+    blue: 'bg-teal-50',
     amber: 'bg-amber-50',
     rose: 'bg-rose-50',
-    purple: 'bg-purple-50',
+    cyan: 'bg-cyan-50',
 };
 
 const ICON_TEXT = {
-    indigo: 'text-indigo-600',
+    teal: 'text-teal-600',
     emerald: 'text-emerald-600',
-    blue: 'text-blue-600',
+    blue: 'text-teal-600',
     amber: 'text-amber-500',
     rose: 'text-rose-600',
-    purple: 'text-purple-600',
+    cyan: 'text-cyan-600',
 };
 
-const StatCard = memo(({ title, value, icon, accent = 'indigo', subValue }) => {
+const StatCard = memo(({ title, value, icon, accent = 'teal', subValue }) => {
     const tiltRef = useTilt(3);
     return (
         <div ref={tiltRef}
@@ -351,9 +346,9 @@ const Dashboard = () => {
             const esc = escapeHtml;
             const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Honoraire ${esc(monthNames[data.month])}/${esc(String(data.year))}</title>
             <style>@media print{body{margin:0;}@page{size:A4;margin:15mm;}}body{font-family:system-ui,sans-serif;padding:40px;max-width:700px;margin:0 auto;}
-            .h{border-bottom:3px solid #4f46e5;padding-bottom:16px;margin-bottom:20px;}.h h1{font-size:20px;color:#4f46e5;}
+            .h{border-bottom:3px solid #0d9488;padding-bottom:16px;margin-bottom:20px;}.h h1{font-size:20px;color:#0d9488;}
             table{width:100%;border-collapse:collapse;margin:12px 0;}th{background:#f1f5f9;padding:8px;text-align:left;font-size:12px;}
-            td{padding:8px;border-bottom:1px solid #e2e8f0;font-size:13px;}.r{text-align:right;}.net{font-size:18px;font-weight:800;color:#4f46e5;text-align:right;margin-top:16px;}
+            td{padding:8px;border-bottom:1px solid #e2e8f0;font-size:13px;}.r{text-align:right;}.net{font-size:18px;font-weight:800;color:#0d9488;text-align:right;margin-top:16px;}
             .btn{margin-top:24px;text-align:center;}button{padding:10px 24px;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;}
             @media print{.btn{display:none;}}</style></head><body>
             <div class="h"><h1>Université Dakar Bourguiba</h1><p style="color:#64748b;font-size:12px;">État d'Honoraire - ${esc(monthNames[data.month])}/${esc(String(data.year))}</p></div>
@@ -391,7 +386,7 @@ const Dashboard = () => {
                 <p className="text-sm text-slate-500">Une erreur s'est produite lors du chargement de vos statistiques.</p>
                 <button
                     onClick={handleRefresh}
-                    className="px-6 py-2 bg-indigo-500 text-white rounded-lg hover:bg-indigo-600 transition-all font-semibold"
+                    className="px-6 py-2 bg-teal-500 text-white rounded-lg hover:bg-teal-600 transition-all font-semibold"
                 >
                     Réessayer
                 </button>
@@ -406,7 +401,7 @@ const Dashboard = () => {
                 <WelcomeHero user={user} userRole={userRole} onRefresh={handleRefresh} loading={loading} />
                 <QuickActions role={userRole} />
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
-                    <StatCard title="Utilisateurs" value={stats.total_users ?? 0} icon={Users} accent="indigo" subValue={`${stats.active_users ?? 0} actifs`} />
+                    <StatCard title="Utilisateurs" value={stats.total_users ?? 0} icon={Users} accent="teal" subValue={`${stats.active_users ?? 0} actifs`} />
                     <StatCard title="Enseignants" value={stats.total_teachers ?? 0} icon={GraduationCap} accent="emerald" subValue={`${stats.active_teachers ?? 0} actifs`} />
                     <StatCard title="Présents" value={stats.today_present ?? 0} icon={UserCheck} accent="blue" subValue={`${stats.today_total ?? 0} pointages`} />
                     <StatCard title="Absences" value={stats.month_absences ?? 0} icon={FileText} accent="amber" subValue={`${stats.month_absences ?? 0} ce mois`} />
@@ -428,7 +423,7 @@ const Dashboard = () => {
                         ))}
                     </div>
                     {stats.charts?.attendance && (
-                        <SimpleChart title="Tendance Présence (7 jours)" data={(stats.charts.attendance || []).map(d => ({ label: d.day, value: d.present ?? d.count ?? 0 }))} color="bg-indigo-500" />
+                        <SimpleChart title="Tendance Présence (7 jours)" data={(stats.charts.attendance || []).map(d => ({ label: d.day, value: d.present ?? d.count ?? 0 }))} color="bg-teal-500" />
                     )}
                     {stats.recent_teachers?.length > 0 && (
                         <div className="mt-6">
@@ -436,7 +431,7 @@ const Dashboard = () => {
                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                                 {stats.recent_teachers.slice(0, 6).map((t) => (
                                     <div key={`teacher-${t.id}`} className="flex items-center gap-3 bg-slate-50 hover:bg-slate-100 rounded-xl p-3 transition-all border border-transparent hover:border-slate-200">
-                                        <div className="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center font-black text-xs border border-indigo-200">
+                                        <div className="w-10 h-10 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center font-black text-xs border border-teal-200">
                                             {t.user?.name?.charAt(0) || '?'}
                                         </div>
                                         <div className="flex-1 min-w-0">
@@ -462,8 +457,8 @@ const Dashboard = () => {
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
                     <StatCard title="Enseignants" value={stats.total_teachers ?? 0} icon={Users} accent="emerald" subValue={`${stats.active_teachers ?? 0} actifs`} />
                     <StatCard title="En congé" value={stats.teachers_on_leave ?? 0} icon={Calendar} accent="blue" subValue="Absents" />
-                    <StatCard title="Présents" value={stats.today_present ?? 0} icon={CheckCircle} accent="indigo" subValue={`${stats.today_total ?? 0} pointages`} />
-                    <StatCard title="Taux présence" value={`${stats.month_attendance_rate ?? 0}%`} icon={Target} accent="purple" subValue="Ce mois" />
+                    <StatCard title="Présents" value={stats.today_present ?? 0} icon={CheckCircle} accent="teal" subValue={`${stats.today_total ?? 0} pointages`} />
+                    <StatCard title="Taux présence" value={`${stats.month_attendance_rate ?? 0}%`} icon={Target} accent="cyan" subValue="Ce mois" />
                 </div>
                 <SectionCard title="Suivi des Présences" subtitle="Absentéisme et données du jour">
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -528,14 +523,14 @@ const Dashboard = () => {
                 <WelcomeHero user={user} userRole={userRole} onRefresh={handleRefresh} loading={loading} />
                 <QuickActions role={userRole} />
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
-                    <StatCard title="Enseignants" value={stats.total_teachers ?? 0} icon={Users} accent="purple" subValue={`${stats.active_teachers ?? 0} actifs`} />
+                    <StatCard title="Enseignants" value={stats.total_teachers ?? 0} icon={Users} accent="cyan" subValue={`${stats.active_teachers ?? 0} actifs`} />
                     <StatCard title="Masse salariale" value={formatCurrency(stats.total_gross_salary ?? 0)} icon={Wallet} accent="emerald" />
                     <StatCard title="Honoraires" value={stats.payrolls_total ?? 0} icon={FileText} accent="blue" subValue="Ce mois" />
                     <StatCard title="Payés" value={stats.payrolls_paid ?? 0} icon={Shield} accent="amber" subValue="Effectués" />
                 </div>
                 <SectionCard title="Résumé Financier" subtitle="Masse salariale et paiements">
                     {stats.charts?.payroll_gross && (
-                        <SimpleChart title="Masse Salariale (6 derniers mois)" data={(stats.charts.payroll_gross || []).map(d => ({ label: d.label, value: d.value ?? 0 }))} color="bg-indigo-600" />
+                        <SimpleChart title="Masse Salariale (6 derniers mois)" data={(stats.charts.payroll_gross || []).map(d => ({ label: d.label, value: d.value ?? 0 }))} color="bg-teal-600" />
                     )}
                 </SectionCard>
             </div>
@@ -549,9 +544,9 @@ const Dashboard = () => {
                 <WelcomeHero user={user} userRole={userRole} onRefresh={handleRefresh} loading={loading} />
                 <QuickActions role={userRole} />
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
-                    <StatCard title="Matières" value={stats.total_subjects ?? 0} icon={GraduationCap} accent="purple" />
+                    <StatCard title="Matières" value={stats.total_subjects ?? 0} icon={GraduationCap} accent="cyan" />
                     <StatCard title="Salles" value={stats.total_classrooms ?? 0} icon={MapPin} accent="blue" />
-                    <StatCard title="Cours cette semaine" value={stats.schedules_this_week ?? 0} icon={Calendar} accent="indigo" />
+                    <StatCard title="Cours cette semaine" value={stats.schedules_this_week ?? 0} icon={Calendar} accent="teal" />
                     <StatCard title="Devoirs" value={stats.active_homeworks ?? 0} icon={BookOpen} accent="amber" />
                 </div>
                 <SectionCard title="Planning Académique" subtitle="Cours et ressources">
@@ -586,17 +581,17 @@ const Dashboard = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
                 <div className="relative overflow-hidden bg-white rounded-2xl p-5 border border-slate-100 shadow-sm hover:shadow-md transition-all group">
-                    <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-indigo-500 to-purple-600 rounded-full" />
+                    <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-teal-500 to-cyan-600 rounded-full" />
                     <div className="flex items-start justify-between mb-3">
                         <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Progression Contrat</p>
-                        <div className="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center">
-                            <Target size={20} className="text-indigo-600" />
+                        <div className="w-10 h-10 rounded-xl bg-teal-50 flex items-center justify-center">
+                            <Target size={20} className="text-teal-600" />
                         </div>
                     </div>
                     <p className="text-3xl font-black text-slate-800">{contractProgress.percentage}%</p>
                     <p className="text-xs text-slate-400 mt-1">{contractProgress.worked_hours}h / {contractProgress.total_hours}h</p>
                     <div className="mt-3 w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
-                        <div className="h-full bg-gradient-to-r from-indigo-500 to-purple-600 rounded-full transition-all duration-1000"
+                        <div className="h-full bg-gradient-to-r from-teal-500 to-cyan-600 rounded-full transition-all duration-1000"
                             style={{ width: `${contractProgress.percentage}%` }}></div>
                     </div>
                 </div>
@@ -614,11 +609,11 @@ const Dashboard = () => {
                 </div>
 
                 <div className="relative overflow-hidden bg-white rounded-2xl p-5 border border-slate-100 shadow-sm hover:shadow-md transition-all group">
-                    <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-blue-500 to-cyan-600 rounded-full" />
+                    <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-teal-500 to-cyan-600 rounded-full" />
                     <div className="flex items-start justify-between mb-3">
                         <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Prochain Cours</p>
-                        <div className="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center">
-                            <Clock size={20} className="text-blue-600" />
+                        <div className="w-10 h-10 rounded-xl bg-teal-50 flex items-center justify-center">
+                            <Clock size={20} className="text-teal-600" />
                         </div>
                     </div>
                     {nextCourse ? (
@@ -632,7 +627,7 @@ const Dashboard = () => {
                     )}
                 </div>
 
-                <StatCard title="Présences (Mois)" value={attMonth.present ?? 0} icon={CheckCircle} accent="purple" subValue={`${attRate}% taux`} />
+                <StatCard title="Présences (Mois)" value={attMonth.present ?? 0} icon={CheckCircle} accent="cyan" subValue={`${attRate}% taux`} />
             </div>
 
             <SectionCard title="Mes Cours & Honoraires" subtitle="Planning et rémunération">

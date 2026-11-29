@@ -26,7 +26,7 @@ const ForgotPassword = () => {
     return (
         <div className="min-h-screen flex items-center justify-center bg-slate-950 relative overflow-hidden font-['Outfit'] p-4">
             <div className="absolute inset-x-0 top-0 h-80 bg-gradient-to-b from-sky-500/20 to-transparent pointer-events-none" />
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(59,130,246,0.14),_transparent_18%)] pointer-events-none" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(45,212,191,0.14),_transparent_18%)] pointer-events-none" />
 
             <div className="w-full max-w-md relative z-10 animate-fade-in">
                 <div className="glass p-8 rounded-[2.5rem] shadow-[0_32px_80px_-32px_rgba(15,23,42,0.45)] border border-white/10 backdrop-blur-xl">
@@ -48,7 +48,7 @@ const ForgotPassword = () => {
                             </div>
                             <Link
                                 to="/login"
-                                className="inline-flex items-center gap-2 text-blue-400 hover:text-white text-sm font-semibold transition-colors"
+                                className="inline-flex items-center gap-2 text-teal-400 hover:text-white text-sm font-semibold transition-colors"
                             >
                                 <ArrowLeft size={16} />
                                 Retour à la connexion

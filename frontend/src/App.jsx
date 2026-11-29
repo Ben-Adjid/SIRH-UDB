@@ -8,6 +8,7 @@ import ErrorBoundary from './components/ErrorBoundary';
 import AccessDenied from './components/AccessDenied';
 import Layout from './components/Layout';
 
+const Home = lazy(() => import('./pages/Home'));
 const Login = lazy(() => import('./pages/Login'));
 const ForgotPassword = lazy(() => import('./pages/ForgotPassword'));
 const ResetPassword = lazy(() => import('./pages/ResetPassword'));
@@ -32,10 +33,15 @@ const Notifications = lazy(() => import('./pages/Notifications'));
 const Profile = lazy(() => import('./pages/Profile'));
 const Documents = lazy(() => import('./pages/Documents'));
 const AuditLogs = lazy(() => import('./pages/AuditLogs'));
+const UfrToday = lazy(() => import('./pages/UfrToday'));
+const Notes = lazy(() => import('./pages/Notes'));
+const Direction = lazy(() => import('./pages/Direction'));
+const StudentSpace = lazy(() => import('./pages/StudentSpace'));
+const Scolarite = lazy(() => import('./pages/Scolarite'));
 
 const PageLoader = () => (
     <div className="flex items-center justify-center h-64">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600" />
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-teal-600" />
     </div>
 );
 
@@ -43,6 +49,13 @@ const NavigateSetter = () => {
     const nav = useNavigate();
     useEffect(() => { setNavigate(nav); }, [nav]);
     return null;
+};
+
+const DashboardGate = () => {
+    const user = useAuthStore((state) => state.user);
+    if (hasAnyRole(user, ['student'])) return <Navigate to="/student" replace />;
+    if (hasAnyRole(user, ['executive']) && !hasAnyRole(user, ['admin'])) return <Navigate to="/direction" replace />;
+    return <Dashboard />;
 };
 
 const ProtectedRoute = ({ children, allowedRoles = [] }) => {
@@ -85,7 +98,7 @@ function AppContent() {
                 <Route path="/phone-verify" element={<ProtectedRoute><PhoneVerification /></ProtectedRoute>} />
                 <Route path="/access-denied" element={<AccessDenied />} />
                 <Route element={<Layout />}>
-                    <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+                    <Route path="/dashboard" element={<ProtectedRoute><DashboardGate /></ProtectedRoute>} />
                     <Route path="/teachers" element={<ProtectedRoute allowedRoles={['admin', 'hr_manager', 'academic_manager', 'accountant', 'teacher']}><Teachers /></ProtectedRoute>} />
                     <Route path="/ufrs" element={<ProtectedRoute allowedRoles={['admin', 'academic_manager']}><Ufrs /></ProtectedRoute>} />
                     <Route path="/subjects" element={<ProtectedRoute allowedRoles={['admin', 'academic_manager']}><Subjects /></ProtectedRoute>} />
@@ -95,6 +108,11 @@ function AppContent() {
                     <Route path="/schedules" element={<ProtectedRoute allowedRoles={['admin', 'academic_manager', 'teacher', 'hr_manager']}><Schedules /></ProtectedRoute>} />
                     <Route path="/homeworks" element={<ProtectedRoute allowedRoles={['admin', 'academic_manager', 'teacher', 'hr_manager']}><Homeworks /></ProtectedRoute>} />
                     <Route path="/attendance" element={<ProtectedRoute allowedRoles={['admin', 'hr_manager', 'teacher', 'accountant', 'academic_manager']}><Attendance /></ProtectedRoute>} />
+                    <Route path="/notes" element={<ProtectedRoute allowedRoles={['admin', 'academic_manager', 'teacher']}><Notes /></ProtectedRoute>} />
+                    <Route path="/direction" element={<ProtectedRoute allowedRoles={['admin', 'executive']}><Direction /></ProtectedRoute>} />
+                    <Route path="/student" element={<ProtectedRoute allowedRoles={['student']}><StudentSpace /></ProtectedRoute>} />
+                    <Route path="/scolarite" element={<ProtectedRoute allowedRoles={['admin', 'hr_manager', 'academic_manager', 'accountant']}><Scolarite /></ProtectedRoute>} />
+                    <Route path="/ufr-today" element={<ProtectedRoute allowedRoles={['admin', 'hr_manager', 'academic_manager']}><UfrToday /></ProtectedRoute>} />
                     <Route path="/leaves" element={<ProtectedRoute allowedRoles={['admin', 'hr_manager', 'academic_manager', 'accountant', 'teacher']}><Leaves /></ProtectedRoute>} />
                     <Route path="/payroll" element={<ProtectedRoute allowedRoles={['admin', 'accountant', 'teacher', 'hr_manager']}><Payroll /></ProtectedRoute>} />
                     <Route path="/documents" element={<ProtectedRoute allowedRoles={['admin', 'hr_manager', 'accountant', 'teacher']}><Documents /></ProtectedRoute>} />
@@ -102,7 +120,7 @@ function AppContent() {
                     <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
                     <Route path="*" element={<Navigate to="/dashboard" replace />} />
                 </Route>
-                <Route path="/" element={<Navigate to="/dashboard" />} />
+                <Route path="/" element={<Home />} />
                 <Route path="*" element={<Navigate to="/login" replace />} />
             </Routes>
             </Suspense>

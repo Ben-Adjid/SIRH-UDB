@@ -213,6 +213,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::middleware('role:admin|hr_manager|accountant|academic_manager')->group(function () {
         Route::get('/attendance/stats', [App\Http\Controllers\Api\AttendanceController::class, 'stats'])->middleware('throttle:30,1');
          Route::get('/attendance/export', [App\Http\Controllers\Api\AttendanceController::class, 'export'])->middleware('throttle:30,1');
+        Route::get('/attendance/ufr-today', [App\Http\Controllers\Api\AttendanceController::class, 'ufrToday'])->middleware('throttle:30,1');
         Route::get('/availabilities', [App\Http\Controllers\Api\AttendanceController::class, 'getAvailabilities'])->middleware('throttle:30,1');
     });
 
@@ -268,6 +269,28 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/payroll', [App\Http\Controllers\Api\PayrollController::class, 'index']);
         Route::get('/payroll/{payroll}', [App\Http\Controllers\Api\PayrollController::class, 'show']);
         Route::get('/payroll/{payroll}/pdf', [App\Http\Controllers\Api\PayrollController::class, 'downloadPDF']);
+    });
+
+    // ── NOTES PAR MATIÈRE & TABLEAU DE BORD DÉCISIONNEL ──
+    Route::get('/grades/subjects', [App\Http\Controllers\Api\CourseGradeController::class, 'subjects'])->middleware('role:admin|academic_manager|teacher')->middleware('throttle:60,1');
+    Route::middleware('role:admin|academic_manager|teacher')->group(function () {
+        Route::get('/grades', [App\Http\Controllers\Api\CourseGradeController::class, 'index'])->middleware('throttle:60,1');
+        Route::put('/grades', [App\Http\Controllers\Api\CourseGradeController::class, 'save'])->middleware('throttle:30,1');
+    });
+    Route::middleware('role:admin|academic_manager')->post('/grades/publish', [App\Http\Controllers\Api\CourseGradeController::class, 'publish'])->middleware('throttle:10,1');
+    Route::middleware('role:admin|executive')->get('/dashboards/executive', [App\Http\Controllers\Api\DirectionController::class, 'index'])->middleware('throttle:30,1');
+
+    // ── ÉTUDIANTS, SCOLARITÉ & RÉINSCRIPTIONS ──
+    Route::middleware('role:student')->group(function () {
+        Route::get('/student/me', [App\Http\Controllers\Api\StudentController::class, 'me'])->middleware('throttle:60,1');
+        Route::post('/student/reenrollments', [App\Http\Controllers\Api\ReenrollmentController::class, 'store'])->middleware('throttle:5,1');
+    });
+    Route::middleware('role:admin|hr_manager|academic_manager|accountant')->get('/students', [App\Http\Controllers\Api\StudentController::class, 'index'])->middleware('throttle:60,1');
+    Route::middleware('role:admin|hr_manager')->post('/students', [App\Http\Controllers\Api\StudentController::class, 'store'])->middleware('throttle:20,1');
+    Route::middleware('role:admin|hr_manager|accountant')->patch('/students/{student}/financial-status', [App\Http\Controllers\Api\StudentController::class, 'updateFinancialStatus'])->middleware('throttle:30,1');
+    Route::middleware('role:admin|hr_manager|academic_manager')->group(function () {
+        Route::get('/reenrollments', [App\Http\Controllers\Api\ReenrollmentController::class, 'index'])->middleware('throttle:60,1');
+        Route::patch('/reenrollments/{reenrollment}/review', [App\Http\Controllers\Api\ReenrollmentController::class, 'review'])->middleware('throttle:30,1');
     });
 
     // Disponibilités enseignants (now in the attendance group above)

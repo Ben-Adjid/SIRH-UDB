@@ -1,15 +1,17 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import api from '../services/api';
+import useAuthStore from '../store/authStore';
 import toast from '../utils/toast';
 import { Eye, EyeOff, CheckCircle, X } from 'lucide-react';
 
 export default function ActivationPage() {
     const [searchParams] = useSearchParams();
     const navigate = useNavigate();
+    const login = useAuthStore((state) => state.login);
     const token = searchParams.get('token');
-    const email = searchParams.get('email');
 
+    const [email, setEmail] = useState(searchParams.get('email') || '');
     const [password, setPassword] = useState('');
     const [passwordConfirm, setPasswordConfirm] = useState('');
     const [showPassword, setShowPassword] = useState(false);
@@ -54,7 +56,16 @@ export default function ActivationPage() {
             });
 
             toast.success(response.data.message);
-            setTimeout(() => navigate('/login?activated=true'), 2000);
+            const result = await login(email, password);
+            if (result?.success && result.requires_2fa) {
+                navigate('/2fa-verify');
+            } else if (result?.success && result.must_change_password) {
+                navigate('/force-password-change');
+            } else if (result?.success) {
+                navigate('/dashboard');
+            } else {
+                navigate('/login?activated=true');
+            }
         } catch (error) {
             toast.error(error.response?.data?.message || 'Erreur lors de l\'activation');
         } finally {
@@ -62,13 +73,13 @@ export default function ActivationPage() {
         }
     };
 
-    if (!token || !email) {
+    if (!token) {
         return (
             <div className="min-h-screen bg-gradient-to-br from-slate-900 to-slate-800 flex items-center justify-center p-4">
                 <div className="max-w-md w-full bg-white rounded-2xl shadow-xl p-8">
                     <h1 className="text-2xl font-bold text-red-600 mb-4">Lien invalide</h1>
                     <p className="text-slate-600 mb-6">Le lien d'activation n'est pas valide.</p>
-                    <a href="/login" className="inline-block px-6 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">
+                    <a href="/login" className="inline-block px-6 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700">
                         Retour à la connexion
                     </a>
                 </div>
@@ -85,6 +96,20 @@ export default function ActivationPage() {
                 <form onSubmit={handleActivation} className="space-y-6">
                     <div>
                         <label className="block text-sm font-semibold text-slate-700 mb-2">
+                            Adresse e-mail
+                        </label>
+                        <input
+                            type="email"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            placeholder="vous@exemple.com"
+                            className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                            disabled={loading}
+                        />
+                    </div>
+
+                    <div>
+                        <label className="block text-sm font-semibold text-slate-700 mb-2">
                             Nouveau mot de passe
                         </label>
                         <div className="relative">
@@ -93,7 +118,7 @@ export default function ActivationPage() {
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
                                 placeholder="••••••••••••"
-                                className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                                className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
                                 disabled={loading}
                             />
                             <button
@@ -116,7 +141,7 @@ export default function ActivationPage() {
                                 value={passwordConfirm}
                                 onChange={(e) => setPasswordConfirm(e.target.value)}
                                 placeholder="••••••••••••"
-                                className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                                className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
                                 disabled={loading}
                             />
                             <button
@@ -144,8 +169,8 @@ export default function ActivationPage() {
 
                     <button
                         type="submit"
-                        disabled={loading || !allRulesMet || !passwordConfirm}
-                        className="w-full py-2 px-4 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                        disabled={loading || !allRulesMet || !passwordConfirm || !email}
+                        className="w-full py-2 px-4 bg-teal-600 text-white font-semibold rounded-lg hover:bg-teal-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
                     >
                         {loading ? 'Activation en cours...' : 'Activer mon compte'}
                     </button>

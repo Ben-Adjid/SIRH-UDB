@@ -18,8 +18,15 @@ const STATUS_MAP = {
     present: { label: 'Present', dot: 'bg-emerald-500', badge: 'bg-emerald-50 text-emerald-600 border-emerald-100', cardBg: 'bg-gradient-to-br from-emerald-50 to-emerald-100' },
     late: { label: 'Retard', dot: 'bg-amber-500', badge: 'bg-amber-50 text-amber-600 border-amber-100', cardBg: 'bg-gradient-to-br from-amber-50 to-amber-100' },
     absent: { label: 'Absent', dot: 'bg-red-500', badge: 'bg-red-50 text-red-600 border-red-100', cardBg: 'bg-gradient-to-br from-red-50 to-red-100' },
-    half_day: { label: 'Demi-journee', dot: 'bg-blue-500', badge: 'bg-blue-50 text-blue-600 border-blue-100', cardBg: 'bg-gradient-to-br from-blue-50 to-blue-100' },
+    half_day: { label: 'Demi-journee', dot: 'bg-sky-500', badge: 'bg-sky-50 text-sky-600 border-sky-100', cardBg: 'bg-gradient-to-br from-sky-50 to-sky-100' },
     none: { label: 'Aucun pointage', dot: 'bg-gray-400', badge: 'bg-gray-50 text-gray-600 border-gray-100', cardBg: 'bg-white' },
+};
+
+// Convertit "HH:MM" ou "HH:MM:SS" (ou une date-heure) en minutes depuis minuit
+const timeToMinutes = (value) => {
+    const match = String(value ?? '').match(/(\d{1,2}):(\d{2})/);
+    if (!match) return null;
+    return Number(match[1]) * 60 + Number(match[2]);
 };
 
 const StatusBadge = memo(({ status }) => {
@@ -78,7 +85,7 @@ const CalendarHistory = memo(({ weekData, onPrevWeek, onNextWeek, weeksBack }) =
             case 'present': return 'bg-emerald-500 text-white';
             case 'late': return 'bg-amber-400 text-white';
             case 'absent': return 'bg-red-400 text-white';
-            case 'half_day': return 'bg-blue-400 text-white';
+            case 'half_day': return 'bg-teal-400 text-white';
             default: return 'bg-gray-100 text-gray-400';
         }
     };
@@ -93,7 +100,7 @@ const CalendarHistory = memo(({ weekData, onPrevWeek, onNextWeek, weeksBack }) =
                 {weekData?.days?.map((day, i) => (
                     <div key={i} className={`flex flex-col items-center gap-1.5 ${i >= 4 ? 'hidden sm:flex' : ''}`}>
                         <p className="text-[9px] font-black text-gray-400 uppercase">{day.day_short}</p>
-                        <div className={`w-10 h-10 rounded-2xl flex items-center justify-center text-xs font-black transition-all ${dayStatusColor(day.status)} ${day.is_today ? 'ring-2 ring-indigo-500 ring-offset-2' : ''}`}>{day.day_number}</div>
+                        <div className={`w-10 h-10 rounded-2xl flex items-center justify-center text-xs font-black transition-all ${dayStatusColor(day.status)} ${day.is_today ? 'ring-2 ring-teal-500 ring-offset-2' : ''}`}>{day.day_number}</div>
                         {day.check_in && <p className="text-[8px] font-mono text-gray-400">{day.check_in}</p>}
                     </div>
                 ))}
@@ -134,10 +141,8 @@ const Attendance = () => {
     const [selectedAttendance, setSelectedAttendance] = useState(null);
     const [activeSchedule, setActiveSchedule] = useState(null);
     const [currentSchedule, setCurrentSchedule] = useState(null);
-    const [attendanceMode, setAttendanceMode] = useState(null); // 'physical' ou 'online'
     const [teachers, setTeachers] = useState([]);
-    const [schedules, setSchedules] = useState([]);
-    const [userPinCode, setUserPinCode] = useState('••••••');
+    const [, setSchedules] = useState([]);
 
     const [absenceForm, setAbsenceForm] = useState({ attendance_date: new Date().toISOString().split('T')[0], status: 'absent', reason: '' });
     const [recordAbsenceForm, setRecordAbsenceForm] = useState({ teacher_id: '', attendance_date: new Date().toISOString().split('T')[0], status: 'absent', reason: '' });
@@ -436,7 +441,7 @@ const Attendance = () => {
                     {[...Array(4)].map((_, i) => <SkeletonCard key={i} />)}
                 </div>
                 <div className="flex justify-center py-20">
-                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600" />
+                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-teal-600" />
                 </div>
             </div>
         </div>
@@ -445,6 +450,19 @@ const Attendance = () => {
     if (viewMode === 'teacher' || (!isManagement && isTeacher)) {
         const hasAnyCourse = todaySchedules.length > 0;
 
+        // Fenêtre de pointage fournie par le serveur (check_in_from / check_in_until, "HH:MM")
+        const isCheckInAllowed = (() => {
+            if (!hasAnyCourse) return false;
+            const now = new Date();
+            const nowMinutes = now.getHours() * 60 + now.getMinutes();
+            return todaySchedules.some(schedule => {
+                const from = timeToMinutes(schedule.check_in_from);
+                const until = timeToMinutes(schedule.check_in_until);
+                if (from === null || until === null) return false;
+                return nowMinutes >= from && nowMinutes <= until;
+            });
+        })();
+
         return (
             <div className="max-w-4xl mx-auto space-y-6 sm:space-y-8 animate-fade-in pb-20 px-2 sm:px-0">
                 {hasDualRole && (
@@ -452,7 +470,7 @@ const Attendance = () => {
                         <button
                             type="button"
                             onClick={() => setViewMode('teacher')}
-                            className="px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider bg-white text-indigo-700 shadow-md shadow-slate-200"
+                            className="px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider bg-white text-teal-700 shadow-md shadow-slate-200"
                         >
                             👨‍🏫 Mon Pointage Enseignant
                         </button>
@@ -476,13 +494,13 @@ const Attendance = () => {
                 </header>
 
                 {!hasAnyCourse && (
-                    <div className="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-5 flex items-center gap-4">
-                        <div className="w-10 h-10 bg-indigo-100 rounded-xl flex items-center justify-center flex-shrink-0 text-indigo-600">
+                    <div className="bg-teal-50/70 border border-teal-200 rounded-2xl p-5 flex items-center gap-4">
+                        <div className="w-10 h-10 bg-teal-100 rounded-xl flex items-center justify-center flex-shrink-0 text-teal-600">
                             <BookOpen size={20} />
                         </div>
                         <div>
-                            <p className="text-sm font-bold text-indigo-900">Aucun cours planifié aujourd'hui</p>
-                            <p className="text-xs text-indigo-600">Vous pouvez enregistrer votre présence générale sur le campus avec le formulaire ci-dessous.</p>
+                            <p className="text-sm font-bold text-teal-900">Aucun cours planifié aujourd'hui</p>
+                            <p className="text-xs text-teal-600">Vous pouvez enregistrer votre présence générale sur le campus avec le formulaire ci-dessous.</p>
                         </div>
                     </div>
                 )}
@@ -515,6 +533,15 @@ const Attendance = () => {
                                         Entrée : {todayAttendance.check_in_time.length > 8 ? todayAttendance.check_in_time.substring(11, 16) : todayAttendance.check_in_time.substring(0, 5)} — Sortie : {todayAttendance.check_out_time.length > 8 ? todayAttendance.check_out_time.substring(11, 16) : todayAttendance.check_out_time.substring(0, 5)}
                                     </p>
                                 </div>
+                            ) : !isCheckInAllowed ? (
+                                <div className="p-4 bg-red-50 rounded-xl border border-red-200 text-center">
+                                    <p className="text-sm font-bold text-red-800 mb-2">❌ Pointage non disponible</p>
+                                    {!hasAnyCourse ? (
+                                        <p className="text-xs text-red-600">Vous n'avez pas cours aujourd'hui</p>
+                                    ) : (
+                                        <p className="text-xs text-red-600">Le pointage n'est possible que 15 minutes avant à 15 minutes après vos cours</p>
+                                    )}
+                                </div>
                             ) : (
                                 <form onSubmit={handleCheckIn} className="space-y-4">
                                     <div className="bg-white rounded-xl p-4 border-2 border-amber-200 text-center">
@@ -528,8 +555,9 @@ const Attendance = () => {
                                         onChange={(e) => setCode(e.target.value)}
                                         className="w-full px-4 py-3 rounded-lg border border-orange-300 focus:outline-none focus:ring-2 focus:ring-orange-500 text-lg font-mono tracking-widest text-center"
                                         autoFocus
+                                        disabled={!isCheckInAllowed}
                                     />
-                                    <button type="submit" className="w-full px-4 py-3 bg-orange-600 text-white text-sm font-bold rounded-lg hover:bg-orange-700 shadow-md transition-all active:scale-95">
+                                    <button type="submit" className="w-full px-4 py-3 bg-orange-600 text-white text-sm font-bold rounded-lg hover:bg-orange-700 shadow-md transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed" disabled={!isCheckInAllowed}>
                                         🏢 Pointer Présence (Arrivée)
                                     </button>
                                 </form>
@@ -541,7 +569,7 @@ const Attendance = () => {
                 {hasAnyCourse && (
                     <div className="bg-white rounded-[2.5rem] shadow-2xl shadow-gray-200/60 border border-gray-50 p-6 sm:p-8">
                         <div className="flex items-center justify-between mb-6">
-                            <h2 className="text-xl font-black text-gray-900 tracking-tighter flex items-center gap-2"><Calendar size={20} className="text-indigo-500" /> Mes cours du jour</h2>
+                            <h2 className="text-xl font-black text-gray-900 tracking-tighter flex items-center gap-2"><Calendar size={20} className="text-teal-500" /> Mes cours du jour</h2>
                             <LiveClock />
                         </div>
                         <div className="space-y-3">
@@ -550,29 +578,29 @@ const Attendance = () => {
                                 const isDone = s.check_out_time;
                                 const isCurrent = currentSchedule?.id === s.id;
                                 return (
-                                    <div key={s.id} className={`p-4 rounded-2xl border transition-all ${isCurrent ? 'border-indigo-300 bg-indigo-50/50 ring-2 ring-indigo-200' : isActive ? 'border-emerald-200 bg-emerald-50/40' : isDone ? 'border-gray-100 bg-gray-50/50' : 'border-gray-100 bg-white'}`}>
+                                    <div key={s.id} className={`p-4 rounded-2xl border transition-all ${isCurrent ? 'border-teal-300 bg-teal-50/50 ring-2 ring-teal-200' : isActive ? 'border-emerald-200 bg-emerald-50/40' : isDone ? 'border-gray-100 bg-gray-50/50' : 'border-gray-100 bg-white'}`}>
                                         <div className="flex items-start justify-between gap-3">
                                             <div className="flex-1 min-w-0">
                                                 <div className="flex items-center gap-2 flex-wrap">
-                                                    <BookOpen size={15} className="text-indigo-500" />
+                                                    <BookOpen size={15} className="text-teal-500" />
                                                     <p className="font-bold text-slate-900 text-sm">{s.subject_name || 'Matière'}</p>
-                                                    {s.teaching_type && <span className="text-[10px] font-black px-2 py-0.5 rounded bg-indigo-100 text-indigo-600 uppercase">{s.teaching_type}</span>}
+                                                    {s.teaching_type && <span className="text-[10px] font-black px-2 py-0.5 rounded bg-teal-100 text-teal-600 uppercase">{s.teaching_type}</span>}
                                                 </div>
                                                 <div className="flex items-center gap-3 mt-1.5 text-xs text-slate-500 flex-wrap">
                                                     <span className="flex items-center gap-1"><MapPin size={11} /> {s.classroom_name || '—'}</span>
-                                                    {s.level && <span className="font-bold text-indigo-600">Niveau {s.level}</span>}
-                                                    <span className="font-mono font-bold text-slate-700">{s.start_time?.substring(11, 16)} - {s.end_time?.substring(11, 16)}</span>
+                                                    {s.level && <span className="font-bold text-teal-600">Niveau {s.level}</span>}
+                                                    <span className="font-mono font-bold text-slate-700">{s.start_time?.substring(0, 5)} - {s.end_time?.substring(0, 5)}</span>
                                                 </div>
                                             </div>
                                             <div className="flex flex-col items-end gap-1.5 shrink-0">
                                                 {isDone ? (
                                                     <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-black uppercase bg-emerald-100 text-emerald-700"><CheckCircle size={12} /> Terminé</span>
                                                 ) : isActive ? (
-                                                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-black uppercase bg-blue-100 text-blue-700"><span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" /> En cours</span>
+                                                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-black uppercase bg-teal-100 text-teal-700"><span className="w-1.5 h-1.5 rounded-full bg-teal-500 animate-pulse" /> En cours</span>
                                                 ) : s.status === 'late' ? (
                                                     <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-black uppercase bg-amber-100 text-amber-700"><AlertCircle size={12} /> Retard</span>
                                                 ) : isCurrent ? (
-                                                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-black uppercase bg-indigo-100 text-indigo-700">À pointer</span>
+                                                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-black uppercase bg-teal-100 text-teal-700">À pointer</span>
                                                 ) : (
                                                     <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-black uppercase bg-gray-100 text-gray-500">En attente</span>
                                                 )}
@@ -597,7 +625,7 @@ const Attendance = () => {
                              {history.slice(0, 7).map((record, i) => (
                                  <div key={i} className="p-4 bg-gray-50/50 rounded-2xl border border-transparent hover:shadow-lg transition-all space-y-2">
                                      <div className="flex items-center justify-between gap-3">
-                                         <div className="flex items-center gap-3"><Calendar size={16} className="text-indigo-600" /><div><p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">{new Date(record.attendance_date).toLocaleDateString('fr-FR', { weekday: 'short' })}</p><p className="text-xs font-black text-gray-800">{new Date(record.attendance_date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}</p></div></div>
+                                         <div className="flex items-center gap-3"><Calendar size={16} className="text-teal-600" /><div><p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">{new Date(record.attendance_date).toLocaleDateString('fr-FR', { weekday: 'short' })}</p><p className="text-xs font-black text-gray-800">{new Date(record.attendance_date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}</p></div></div>
                                          <div className="flex items-center gap-3"><StatusBadge status={record.status} />{record.check_in_time && <span className="font-mono text-xs text-gray-500">{record.check_in_time.length > 8 ? record.check_in_time.substring(11, 16) : record.check_in_time.substring(0, 5)}</span>}</div>
                                      </div>
                                      {record.notes && <p className="text-xs text-slate-500"><span className="font-bold text-slate-600">Motif :</span> {record.notes}</p>}
@@ -646,7 +674,7 @@ const Attendance = () => {
                             <button
                                 type="button"
                                 onClick={() => setViewMode('management')}
-                                className="px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider bg-white text-indigo-700 shadow-md shadow-slate-200"
+                                className="px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider bg-white text-teal-700 shadow-md shadow-slate-200"
                             >
                                 📋 Registre des Présences (UFR)
                             </button>
@@ -655,7 +683,7 @@ const Attendance = () => {
                     <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                         <div>
                             <div className="flex items-center gap-3 mb-1">
-                                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-600 flex items-center justify-center shadow-lg shadow-indigo-500/25">
+                                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-500 to-teal-600 flex items-center justify-center shadow-lg shadow-teal-500/25">
                                     <Users size={20} className="text-white" />
                                 </div>
                                 <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Registre des Presences</h1>
@@ -664,27 +692,27 @@ const Attendance = () => {
                         </div>
                         <div className="flex items-center gap-3 flex-wrap">
                             <div className="bg-white rounded-2xl border border-slate-100 p-3 flex items-center gap-2">
-                                <Fingerprint size={16} className="text-indigo-400" />
+                                <Fingerprint size={16} className="text-teal-400" />
                                 <span className="text-[10px] font-bold text-slate-400 uppercase">PIN Individuel</span>
                             </div>
                             <div className="bg-white rounded-xl border border-slate-100 p-2.5 flex items-center gap-2">
-                                <Calendar size={16} className="text-indigo-600" />
+                                <Calendar size={16} className="text-teal-600" />
                                 <input type="date" className="border-none focus:ring-0 text-sm font-bold text-slate-700 bg-transparent p-0 w-32" value={filterDate} onChange={(e) => setFilterDate(e.target.value)} />
                             </div>
                              <button onClick={handleExport} disabled={exporting} className="flex items-center gap-2 px-4 py-2.5 bg-emerald-600 text-white rounded-xl font-semibold text-sm shadow-lg shadow-emerald-500/25 hover:bg-emerald-700 transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed">
                                  <Download size={16} /><span className="font-bold text-xs uppercase">{exporting ? 'Export...' : 'CSV'}</span>
                             </button>
-                            <button onClick={() => setAutoRefresh(!autoRefresh)} className={`p-2.5 rounded-xl transition-all ${autoRefresh ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-500'}`}>
+                            <button onClick={() => setAutoRefresh(!autoRefresh)} className={`p-2.5 rounded-xl transition-all ${autoRefresh ? 'bg-teal-600 text-white' : 'bg-gray-200 text-gray-500'}`}>
                                 <RefreshCw size={14} className={autoRefresh ? 'animate-spin' : ''} style={{ animationDuration: '3s' }} />
                             </button>
                         </div>
                     </div>
 
-                    <div className="bg-white rounded-2xl border border-indigo-100 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div className="bg-white rounded-2xl border border-teal-100 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                         <div>
                             <p className="text-xs font-black text-slate-400 uppercase tracking-wider">Mon pointage du jour</p>
                             {configuredPin && (
-                                <p className="text-3xl font-black font-mono text-indigo-700 mt-2 tracking-widest">{configuredPin}</p>
+                                <p className="text-3xl font-black font-mono text-teal-700 mt-2 tracking-widest">{configuredPin}</p>
                             )}
                             <p className="text-sm font-semibold text-slate-700 mt-3">{selfAttendance?.check_in_time ? `Entree a ${selfAttendance.check_in_time.length > 8 ? selfAttendance.check_in_time.substring(11, 16) : selfAttendance.check_in_time.substring(0, 5)}` : 'Aucun pointage personnel'}</p>
                             {selfAttendance?.check_out_time && <p className="text-xs text-slate-400 mt-1">Sortie a {selfAttendance.check_out_time.length > 8 ? selfAttendance.check_out_time.substring(11, 16) : selfAttendance.check_out_time.substring(0, 5)}</p>}
@@ -700,7 +728,7 @@ const Attendance = () => {
                         <div className="flex flex-wrap gap-3 items-center">
                             <div className="relative flex-1 min-w-[200px]">
                                 <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-300" size={16} />
-                                <input type="text" placeholder="Rechercher un enseignant..." className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-100 rounded-xl text-sm text-slate-700 placeholder:text-slate-300 focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/10 transition-all" value={searchName} onChange={e => setSearchName(e.target.value)} />
+                                <input type="text" placeholder="Rechercher un enseignant..." className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-100 rounded-xl text-sm text-slate-700 placeholder:text-slate-300 focus:outline-none focus:border-teal-400 focus:ring-2 focus:ring-teal-500/10 transition-all" value={searchName} onChange={e => setSearchName(e.target.value)} />
                             </div>
                             {!isAcademicManager && (
                                 <select className="px-4 py-2.5 bg-slate-50 border border-slate-100 rounded-xl text-sm font-medium text-slate-600 cursor-pointer focus:outline-none" value={filterDepartment} onChange={e => setFilterDepartment(e.target.value)}>
@@ -739,12 +767,12 @@ const Attendance = () => {
                                     const sm = STATUS_MAP[att.status] || STATUS_MAP.none;
                                 return (
                                     <div key={att.id}
-                                        className={`group relative bg-white rounded-2xl p-5 border ${isPersonal ? 'border-indigo-300 bg-indigo-50' : 'border-slate-100'} shadow-sm hover:shadow-lg hover:border-indigo-200 transition-all duration-300`}>
-                                        <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${att.status === 'present' ? 'from-emerald-400 to-teal-500' : att.status === 'late' ? 'from-amber-400 to-orange-500' : att.status === 'absent' ? 'from-red-400 to-rose-500' : 'from-indigo-400 to-purple-500'} opacity-100 rounded-t-2xl`} />
+                                        className={`group relative bg-white rounded-2xl p-5 border ${isPersonal ? 'border-teal-300 bg-teal-50' : 'border-slate-100'} shadow-sm hover:shadow-lg hover:border-teal-200 transition-all duration-300`}>
+                                        <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${att.status === 'present' ? 'from-emerald-400 to-teal-500' : att.status === 'late' ? 'from-amber-400 to-orange-500' : att.status === 'absent' ? 'from-red-400 to-rose-500' : 'from-teal-400 to-cyan-500'} opacity-100 rounded-t-2xl`} />
 
                                         <div className="flex items-start justify-between mb-4">
                                             <div className="flex items-center gap-3">
-                                                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white font-bold text-sm shadow-md">
+                                                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-teal-500 to-cyan-600 flex items-center justify-center text-white font-bold text-sm shadow-md">
                                                     {(att.teacher?.user?.name || att.user?.name || (isPersonal ? user?.name : '?') || '?').charAt(0).toUpperCase()}
                                                 </div>
                                                 <div className="min-w-0">
@@ -753,7 +781,7 @@ const Attendance = () => {
                                                 </div>
                                             </div>
                                             <div className="flex flex-wrap gap-2 items-center">
-                                                {isPersonal && <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-indigo-600 text-white border-0">👤 MON POINTAGE</span>}
+                                                {isPersonal && <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-teal-600 text-white border-0">👤 MON POINTAGE</span>}
                                                 <span className={`inline-flex items-center px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider border ${sm.badge}`}>
                                                     <span className={`w-1.5 h-1.5 rounded-full ${sm.dot} mr-1.5`}></span>
                                                     {sm.label}
@@ -789,8 +817,8 @@ const Attendance = () => {
                                              </div>
                                          )}
                                          {att.justification_notes && (
-                                             <div className="mb-3 rounded-xl bg-blue-50 border border-blue-100 p-3 text-xs text-blue-700">
-                                                 <p className="font-black uppercase tracking-wider text-[9px] text-blue-400 mb-1">Note de validation</p>
+                                             <div className="mb-3 rounded-xl bg-teal-50 border border-teal-100 p-3 text-xs text-teal-700">
+                                                 <p className="font-black uppercase tracking-wider text-[9px] text-teal-400 mb-1">Note de validation</p>
                                                  <p>{att.justification_notes}</p>
                                              </div>
                                          )}
@@ -815,7 +843,7 @@ const Attendance = () => {
                                          {(att.status === 'absent' || att.status === 'late' || att.status === 'half_day') && !att.justification_status && (isAdminOrHR || isAcademicManager) && (
                                              <div className="pt-3 border-t border-slate-100">
                                                  <button onClick={() => { setSelectedAttendance(att); setValidateForm({ justified: true, notes: '' }); setShowValidateAbsenceModal(true); }}
-                                                     className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-[11px] font-bold bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white transition-all duration-200">
+                                                     className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-[11px] font-bold bg-teal-50 text-teal-600 hover:bg-teal-600 hover:text-white transition-all duration-200">
                                                      <CheckCircle size={12} /> Traiter le signalement
                                                  </button>
                                             </div>

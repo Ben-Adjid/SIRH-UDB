@@ -9,9 +9,9 @@ import useAuthStore from '../store/authStore';
 import { hasAnyRole } from '../utils/roles';
 
 const COLORS = [
-    { bg: 'from-blue-500 to-blue-600', light: 'bg-blue-50', text: 'text-blue-600' },
+    { bg: 'from-teal-500 to-teal-600', light: 'bg-teal-50', text: 'text-teal-600' },
     { bg: 'from-emerald-500 to-emerald-600', light: 'bg-emerald-50', text: 'text-emerald-600' },
-    { bg: 'from-violet-500 to-violet-600', light: 'bg-violet-50', text: 'text-violet-600' },
+    { bg: 'from-cyan-500 to-cyan-600', light: 'bg-cyan-50', text: 'text-cyan-600' },
     { bg: 'from-amber-500 to-amber-600', light: 'bg-amber-50', text: 'text-amber-600' },
     { bg: 'from-rose-500 to-rose-600', light: 'bg-rose-50', text: 'text-rose-600' },
     { bg: 'from-cyan-500 to-cyan-600', light: 'bg-cyan-50', text: 'text-cyan-600' },
@@ -172,7 +172,7 @@ const Ufrs = () => {
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pt-2">
                     <div>
                         <div className="flex items-center gap-3 mb-1">
-                            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center shadow-lg shadow-violet-500/25">
+                            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-cyan-600 flex items-center justify-center shadow-lg shadow-cyan-500/25">
                                 <GraduationCap size={20} className="text-white" />
                             </div>
                             <h1 className="text-2xl font-bold text-slate-900 tracking-tight">UFR</h1>
@@ -181,7 +181,7 @@ const Ufrs = () => {
                     </div>
                     {canManage && (
                         <button onClick={openCreate}
-                            className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-violet-600 to-purple-700 text-white rounded-xl font-semibold text-sm shadow-lg shadow-violet-500/25 hover:shadow-violet-500/40 transition-all duration-300 active:scale-[0.97]">
+                            className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-cyan-600 to-cyan-700 text-white rounded-xl font-semibold text-sm shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 transition-all duration-300 active:scale-[0.97]">
                             <Plus size={18} strokeWidth={2.5} />
                             <span>Ajouter une UFR</span>
                         </button>
@@ -192,7 +192,7 @@ const Ufrs = () => {
                     <div className="relative flex-1">
                         <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-300" size={16} />
                         <input
-                            className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-100 rounded-xl text-sm text-slate-700 placeholder:text-slate-300 focus:outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-500/10 transition-all"
+                            className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-100 rounded-xl text-sm text-slate-700 placeholder:text-slate-300 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/10 transition-all"
                             placeholder="Rechercher une UFR..."
                             value={searchTerm}
                             onChange={e => setSearchTerm(e.target.value)}
@@ -202,7 +202,7 @@ const Ufrs = () => {
 
                 {loading ? (
                     <div className="flex justify-center py-20">
-                        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-violet-600" />
+                        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-cyan-600" />
                     </div>
                 ) : ufrs.length === 0 ? (
                     <div className="flex flex-col items-center justify-center py-24">
@@ -218,8 +218,8 @@ const Ufrs = () => {
                             const color = getColor(ufr.id);
                             return (
                                 <div key={ufr.id}
-                                    className="group relative bg-white rounded-2xl p-5 border border-slate-100 shadow-sm hover:shadow-lg hover:border-violet-200 transition-all duration-300">
-                                    <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-violet-400 to-purple-500 opacity-0 group-hover:opacity-100 transition-opacity rounded-t-2xl" />
+                                    className="group relative bg-white rounded-2xl p-5 border border-slate-100 shadow-sm hover:shadow-lg hover:border-cyan-200 transition-all duration-300">
+                                    <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-400 to-cyan-500 opacity-0 group-hover:opacity-100 transition-opacity rounded-t-2xl" />
 
                                     <div className="flex items-start justify-between mb-3">
                                         <div className="flex items-center gap-3">
@@ -227,13 +227,13 @@ const Ufrs = () => {
                                                 {ufr.code?.substring(0, 2)?.toUpperCase() || 'UF'}
                                             </div>
                                             <div className="min-w-0">
-                                                <h3 className="font-bold text-slate-900 text-sm truncate group-hover:text-violet-600 transition-colors">{ufr.name}</h3>
+                                                <h3 className="font-bold text-slate-900 text-sm truncate group-hover:text-cyan-600 transition-colors">{ufr.name}</h3>
                                                 <p className="text-[10px] font-mono font-semibold text-slate-400">{ufr.code}</p>
                                             </div>
                                         </div>
                                         {canManage && (
                                             <div className="flex items-center gap-1">
-                                                <button onClick={() => openEdit(ufr)} className="p-1.5 rounded-lg text-slate-300 hover:text-violet-500 hover:bg-violet-50 transition-all">
+                                                <button onClick={() => openEdit(ufr)} className="p-1.5 rounded-lg text-slate-300 hover:text-cyan-500 hover:bg-cyan-50 transition-all">
                                                     <Edit size={14} />
                                                 </button>
                                                 <button onClick={() => openDelete(ufr)} className="p-1.5 rounded-lg text-slate-300 hover:text-red-500 hover:bg-red-50 transition-all">
@@ -248,7 +248,7 @@ const Ufrs = () => {
                                     )}
 
                                     <div className="flex items-center gap-2 pt-3 border-t border-slate-100">
-                                        <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase bg-violet-50 text-violet-600">
+                                        <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase bg-cyan-50 text-cyan-600">
                                             <GraduationCap size={10} className="mr-1" />
                                             {ufr.teachers_count ?? 0} enseignant(s)
                                         </span>

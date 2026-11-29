@@ -60,7 +60,7 @@ const PhoneVerification = () => {
     return (
         <div className="max-w-md mx-auto space-y-6">
             <div className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center">
+                <div className="w-12 h-12 bg-gradient-to-br from-teal-500 to-teal-600 rounded-2xl flex items-center justify-center">
                     <Smartphone className="text-white" size={24} />
                 </div>
                 <div>
@@ -88,7 +88,7 @@ const PhoneVerification = () => {
                                     value={phone}
                                     onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 9))}
                                     placeholder="77 123 45 67"
-                                    className="flex-1 px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none text-sm"
+                                    className="flex-1 px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-none text-sm"
                                     required
                                     pattern="[0-9]{9}"
                                 />
@@ -99,7 +99,7 @@ const PhoneVerification = () => {
                         <button
                             type="submit"
                             disabled={loading}
-                            className="w-full py-3 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                            className="w-full py-3 bg-teal-600 text-white rounded-xl font-bold hover:bg-teal-700 transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
                         >
                             {loading ? (
                                 <Loader2 className="w-5 h-5 animate-spin" />
@@ -117,7 +117,7 @@ const PhoneVerification = () => {
             {step === 'code' && (
                 <div className="bg-white rounded-2xl border border-gray-100 p-8 space-y-6">
                     <div className="text-center">
-                        <Smartphone className="mx-auto text-blue-500 mb-3" size={40} />
+                        <Smartphone className="mx-auto text-teal-500 mb-3" size={40} />
                         <h3 className="font-bold text-gray-900">Code envoyé !</h3>
                         <p className="text-gray-500 text-sm mt-1">
                             Un code à 6 chiffres a été envoyé au <strong>{maskedPhone}</strong>
@@ -131,7 +131,7 @@ const PhoneVerification = () => {
                                 value={code}
                                 onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
                                 placeholder="000000"
-                                className="w-full text-center text-2xl font-mono tracking-[0.5em] py-3 px-4 bg-gray-50 border border-gray-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none"
+                                className="w-full text-center text-2xl font-mono tracking-[0.5em] py-3 px-4 bg-gray-50 border border-gray-200 rounded-xl focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-none"
                                 maxLength={6}
                                 required
                                 autoFocus
@@ -141,7 +141,7 @@ const PhoneVerification = () => {
                         <button
                             type="submit"
                             disabled={loading || code.length !== 6}
-                            className="w-full py-3 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                            className="w-full py-3 bg-teal-600 text-white rounded-xl font-bold hover:bg-teal-700 transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
                         >
                             {loading ? (
                                 <Loader2 className="w-5 h-5 animate-spin" />
@@ -165,7 +165,7 @@ const PhoneVerification = () => {
                             type="button"
                             onClick={sendCode}
                             disabled={cooldown > 0 || loading}
-                            className="w-full text-center text-sm text-blue-600 hover:text-blue-800 font-semibold disabled:text-gray-400 disabled:cursor-not-allowed"
+                            className="w-full text-center text-sm text-teal-600 hover:text-teal-800 font-semibold disabled:text-gray-400 disabled:cursor-not-allowed"
                         >
                             {cooldown > 0 ? `Renvoyer le code dans ${cooldown}s` : 'Renvoyer le code'}
                         </button>

@@ -122,12 +122,12 @@ const Profile = () => {
 
             <div className="glass p-8 rounded-[2rem] border border-white/60 shadow-2xl shadow-slate-200/30">
                 <div className="flex items-center space-x-6 mb-10 pb-8 border-b border-white/20">
-                    <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center font-black text-white text-3xl shadow-xl">
+                    <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-teal-500 to-teal-600 flex items-center justify-center font-black text-white text-3xl shadow-xl">
                         {user?.name?.charAt(0) || 'U'}
                     </div>
                     <div>
                         <h2 className="text-2xl font-black text-gray-900 tracking-tighter">{user?.name}</h2>
-                        <p className="text-sm font-bold text-blue-600 uppercase tracking-widest mt-1">{roleLabel}</p>
+                        <p className="text-sm font-bold text-teal-600 uppercase tracking-widest mt-1">{roleLabel}</p>
                         <p className="text-xs text-gray-400 mt-1">{user?.email}</p>
                     </div>
                 </div>
@@ -170,7 +170,7 @@ const Profile = () => {
                     </div>
 
                     <div className="flex items-center space-x-4 pt-4">
-                        <button type="submit" disabled={loading} className="bg-gray-900 text-white px-8 py-4 rounded-2xl flex items-center space-x-3 hover:bg-blue-600 transition-all active:scale-95 disabled:opacity-50">
+                        <button type="submit" disabled={loading} className="bg-gray-900 text-white px-8 py-4 rounded-2xl flex items-center space-x-3 hover:bg-teal-600 transition-all active:scale-95 disabled:opacity-50">
                             <Save size={18} />
                             <span className="font-black text-xs uppercase tracking-widest">{loading ? 'Enregistrement...' : 'Enregistrer'}</span>
                         </button>
@@ -223,17 +223,17 @@ const Profile = () => {
                 <div className="space-y-4">
                     {/* Code PIN de pointage */}
                     {(user?.teacher?.pin_code || currentAttendancePin) && (
-                        <div className="flex items-center justify-between p-4 bg-indigo-50 rounded-xl border border-indigo-100">
+                        <div className="flex items-center justify-between p-4 bg-teal-50 rounded-xl border border-teal-100">
                             <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 rounded-xl bg-indigo-100 flex items-center justify-center">
-                                    <Shield size={20} className="text-indigo-600" />
+                                <div className="w-10 h-10 rounded-xl bg-teal-100 flex items-center justify-center">
+                                    <Shield size={20} className="text-teal-600" />
                                 </div>
                                 <div>
                                     <p className="font-bold text-gray-900 text-sm">Code PIN de pointage</p>
                                     <p className="text-xs text-gray-500">Saisissez ce code pour pointer votre présence</p>
                                 </div>
                             </div>
-                            <span className="text-2xl font-black font-mono tracking-widest text-indigo-700">
+                            <span className="text-2xl font-black font-mono tracking-widest text-teal-700">
                                 {(() => {
                                     const p = user?.teacher?.pin_code || currentAttendancePin;
                                     return (typeof p === 'string' && (p.startsWith('$2y$') || p.startsWith('$2b$'))) ? '••••••' : p;
@@ -274,8 +274,8 @@ const Profile = () => {
                     {/* Email vérifié */}
                     <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
                         <div className="flex items-center gap-3">
-                            <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${user?.email_verified_at ? 'bg-blue-100' : 'bg-amber-100'}`}>
-                                <Mail size={20} className={user?.email_verified_at ? 'text-blue-600' : 'text-amber-600'} />
+                            <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${user?.email_verified_at ? 'bg-teal-100' : 'bg-amber-100'}`}>
+                                <Mail size={20} className={user?.email_verified_at ? 'text-teal-600' : 'text-amber-600'} />
                             </div>
                             <div>
                                 <p className="font-bold text-gray-900 text-sm">Email vérifié</p>
@@ -283,7 +283,7 @@ const Profile = () => {
                             </div>
                         </div>
                         {user?.email_verified_at ? (
-                            <span className="flex items-center gap-1 text-blue-600 text-xs font-bold">
+                            <span className="flex items-center gap-1 text-teal-600 text-xs font-bold">
                                 <CheckCircle size={14} /> Vérifié
                             </span>
                         ) : (
@@ -300,8 +300,8 @@ const Profile = () => {
                     {/* Téléphone vérifié */}
                     <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
                         <div className="flex items-center gap-3">
-                            <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${user?.phone_verified_at ? 'bg-indigo-100' : 'bg-gray-200'}`}>
-                                <Smartphone size={20} className={user?.phone_verified_at ? 'text-indigo-600' : 'text-gray-400'} />
+                            <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${user?.phone_verified_at ? 'bg-teal-100' : 'bg-gray-200'}`}>
+                                <Smartphone size={20} className={user?.phone_verified_at ? 'text-teal-600' : 'text-gray-400'} />
                             </div>
                             <div>
                                 <p className="font-bold text-gray-900 text-sm">Téléphone vérifié</p>
@@ -311,13 +311,13 @@ const Profile = () => {
                             </div>
                         </div>
                         {user?.phone_verified_at ? (
-                            <span className="flex items-center gap-1 text-indigo-600 text-xs font-bold">
+                            <span className="flex items-center gap-1 text-teal-600 text-xs font-bold">
                                 <CheckCircle size={14} /> Vérifié
                             </span>
                         ) : (
                             <Link
                                 to="/phone-verify"
-                                className="px-4 py-2 bg-indigo-600 text-white text-xs font-bold rounded-lg hover:bg-indigo-700 transition-colors"
+                                className="px-4 py-2 bg-teal-600 text-white text-xs font-bold rounded-lg hover:bg-teal-700 transition-colors"
                             >
                                 Vérifier
                             </Link>

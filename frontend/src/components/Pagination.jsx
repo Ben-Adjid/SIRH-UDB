@@ -21,8 +21,8 @@ const Pagination = ({ page, totalPages, onPageChange, totalItems, perPage }) => 
     }
 
     const btnBase = 'w-8 h-8 flex items-center justify-center rounded-lg text-xs font-bold transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed disabled:pointer-events-none';
-    const btnInactive = 'bg-white border border-slate-200 text-slate-500 hover:border-indigo-200 hover:text-indigo-600 hover:bg-indigo-50';
-    const btnActive = 'bg-gradient-to-br from-indigo-600 to-purple-600 text-white shadow-md shadow-indigo-200 border-transparent';
+    const btnInactive = 'bg-white border border-slate-200 text-slate-500 hover:border-teal-200 hover:text-teal-600 hover:bg-teal-50';
+    const btnActive = 'bg-gradient-to-br from-teal-600 to-cyan-600 text-white shadow-md shadow-teal-200 border-transparent';
 
     return (
         <div className="flex flex-wrap items-center justify-between gap-3 pt-6 mt-4 border-t border-slate-100">

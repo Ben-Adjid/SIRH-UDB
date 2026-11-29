@@ -14,12 +14,12 @@ const LEVELS = ['L1', 'L2', 'L3', 'M1', 'M2'];
 const TIME_SLOTS = ['08:00-10:00', '10:00-12:00', '12:00-14:00', '14:00-16:00', '16:00-18:00', '18:00-20:00'];
 
 const subjectColors = [
-    { bg: 'bg-indigo-50', border: 'border-indigo-200', text: 'text-indigo-800', badge: 'bg-indigo-100 text-indigo-700' },
+    { bg: 'bg-teal-50', border: 'border-teal-200', text: 'text-teal-800', badge: 'bg-teal-100 text-teal-700' },
     { bg: 'bg-emerald-50', border: 'border-emerald-200', text: 'text-emerald-800', badge: 'bg-emerald-100 text-emerald-700' },
     { bg: 'bg-amber-50', border: 'border-amber-200', text: 'text-amber-800', badge: 'bg-amber-100 text-amber-700' },
     { bg: 'bg-rose-50', border: 'border-rose-200', text: 'text-rose-800', badge: 'bg-rose-100 text-rose-700' },
     { bg: 'bg-cyan-50', border: 'border-cyan-200', text: 'text-cyan-800', badge: 'bg-cyan-100 text-cyan-700' },
-    { bg: 'bg-violet-50', border: 'border-violet-200', text: 'text-violet-800', badge: 'bg-violet-100 text-violet-700' },
+    { bg: 'bg-cyan-50', border: 'border-cyan-200', text: 'text-cyan-800', badge: 'bg-cyan-100 text-cyan-700' },
     { bg: 'bg-orange-50', border: 'border-orange-200', text: 'text-orange-800', badge: 'bg-orange-100 text-orange-700' },
     { bg: 'bg-teal-50', border: 'border-teal-200', text: 'text-teal-800', badge: 'bg-teal-100 text-teal-700' },
 ];
@@ -233,7 +233,7 @@ const Schedules = () => {
         return (
             <div key={level} className="mb-6">
                 <div className="flex items-center gap-3 mb-3 px-1">
-                    <span className="text-sm font-black text-slate-700 bg-indigo-50 text-indigo-700 px-3 py-1 rounded-xl">{level}</span>
+                    <span className="text-sm font-black text-slate-700 bg-teal-50 text-teal-700 px-3 py-1 rounded-xl">{level}</span>
                     <span className="text-[11px] font-semibold text-slate-400">{courses.length} cours</span>
                 </div>
                 <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
@@ -303,9 +303,9 @@ const Schedules = () => {
                 <>
                     <div className="flex items-center justify-between">
                         <h3 className="text-base font-black text-slate-800 flex items-center gap-2">
-                            <GraduationCap size={20} className="text-indigo-500" /> Mon Emploi du temps
+                            <GraduationCap size={20} className="text-teal-500" /> Mon Emploi du temps
                         </h3>
-                        <button onClick={fetchData} className="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-500 hover:text-indigo-600 transition-all">
+                        <button onClick={fetchData} className="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-500 hover:text-teal-600 transition-all">
                             <RefreshCw size={16} />
                         </button>
                     </div>
@@ -372,34 +372,34 @@ const Schedules = () => {
                 <>
                     <div className="flex flex-wrap items-center justify-between gap-3">
                         <h3 className="text-base font-black text-slate-800 flex items-center gap-2">
-                            <GraduationCap size={20} className="text-indigo-500" /> Emploi du temps
+                            <GraduationCap size={20} className="text-teal-500" /> Emploi du temps
                             {selectedUfr && <span className="text-sm font-semibold text-slate-400 ml-1">— {selectedUfr.name}</span>}
                         </h3>
                         <div className="flex items-center gap-2">
-                            <button onClick={fetchData} className="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-500 hover:text-indigo-600 transition-all"><RefreshCw size={16} /></button>
+                            <button onClick={fetchData} className="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-500 hover:text-teal-600 transition-all"><RefreshCw size={16} /></button>
                             {canManage && <>
-                                <button onClick={handleOpenAdd} className="px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700 flex items-center gap-2 shadow-sm"><Plus size={14} /> Cours</button>
+                                <button onClick={handleOpenAdd} className="px-4 py-2.5 rounded-xl bg-teal-600 text-white text-xs font-bold hover:bg-teal-700 flex items-center gap-2 shadow-sm"><Plus size={14} /> Cours</button>
                                 <button onClick={() => setShowExamModal(true)} className="px-4 py-2.5 rounded-xl bg-amber-500 text-white text-xs font-bold hover:bg-amber-600 flex items-center gap-2 shadow-sm"><BookOpen size={14} /> Examen</button>
                             </>}
                         </div>
                     </div>
                     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-3">
                         <div className="flex items-center gap-2 overflow-x-auto pb-1">
-                            <button onClick={() => goToUfr(selectedUfrIdx - 1)} disabled={selectedUfrIdx === 0} className="p-2 rounded-xl border border-slate-200 text-slate-400 hover:text-indigo-600 disabled:opacity-30 flex-shrink-0"><ChevronLeft size={14} /></button>
+                            <button onClick={() => goToUfr(selectedUfrIdx - 1)} disabled={selectedUfrIdx === 0} className="p-2 rounded-xl border border-slate-200 text-slate-400 hover:text-teal-600 disabled:opacity-30 flex-shrink-0"><ChevronLeft size={14} /></button>
                              {visibleUfrs.map((ufr, idx) => {
                                 const total = Object.values(ufrLevelSchedules[ufr.id] || {}).flat().length;
                                 const isActive = idx === selectedUfrIdx;
                                 return (
                                     <button key={ufr.id} onClick={() => setSelectedUfrIdx(idx)}
-                                        className={`flex-shrink-0 px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap ${isActive ? 'bg-indigo-600 text-white shadow-md' : total > 0 ? 'bg-slate-50 text-slate-600 border hover:border-indigo-200' : 'text-slate-300 border border-slate-100'}`}>
-                                        {ufr.name} <span className={`ml-1.5 text-[10px] ${isActive ? 'text-indigo-200' : 'text-slate-400'}`}>({total})</span>
+                                        className={`flex-shrink-0 px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap ${isActive ? 'bg-teal-600 text-white shadow-md' : total > 0 ? 'bg-slate-50 text-slate-600 border hover:border-teal-200' : 'text-slate-300 border border-slate-100'}`}>
+                                        {ufr.name} <span className={`ml-1.5 text-[10px] ${isActive ? 'text-teal-200' : 'text-slate-400'}`}>({total})</span>
                                     </button>
                                 );
                             })}
-                             <button onClick={() => goToUfr(selectedUfrIdx + 1)} disabled={selectedUfrIdx >= visibleUfrs.length - 1} className="p-2 rounded-xl border border-slate-200 text-slate-400 hover:text-indigo-600 disabled:opacity-30 flex-shrink-0"><ChevronRight size={14} /></button>
+                             <button onClick={() => goToUfr(selectedUfrIdx + 1)} disabled={selectedUfrIdx >= visibleUfrs.length - 1} className="p-2 rounded-xl border border-slate-200 text-slate-400 hover:text-teal-600 disabled:opacity-30 flex-shrink-0"><ChevronRight size={14} /></button>
                         </div>
                     </div>
-                    {exams.length > 0 && <div className="bg-white rounded-2xl border border-amber-200 shadow-sm p-4"><h3 className="text-sm font-black text-slate-800 mb-3 flex items-center gap-2"><BookOpen size={16} className="text-amber-500" /> Examens programmes</h3><div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">{exams.map(exam => <div key={exam.id} className="rounded-xl border border-amber-100 bg-amber-50/50 p-3"><div className="flex items-start justify-between gap-2"><p className="text-sm font-bold text-slate-800">{exam.subject?.name || 'Matiere'}</p>{canManage && <div className="flex gap-1"><button onClick={() => handleEditExam(exam)} className="p-1 text-slate-400 hover:text-indigo-600" title="Modifier"><Edit size={14} /></button><button onClick={() => handleDeleteExam(exam)} className="p-1 text-slate-400 hover:text-red-600" title="Supprimer"><Trash2 size={14} /></button></div>}</div><p className="text-xs text-slate-500 mt-1">{exam.exam_type || 'Examen'} · {exam.level} · {exam.day_of_week}</p><p className="text-xs text-slate-500">{exam.start_date} · {exam.start_time?.substring(11, 16)} - {exam.end_time?.substring(11, 16)} · {exam.classroom?.name || 'Salle non renseignee'}</p></div>)}</div></div>}
+                    {exams.length > 0 && <div className="bg-white rounded-2xl border border-amber-200 shadow-sm p-4"><h3 className="text-sm font-black text-slate-800 mb-3 flex items-center gap-2"><BookOpen size={16} className="text-amber-500" /> Examens programmes</h3><div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">{exams.map(exam => <div key={exam.id} className="rounded-xl border border-amber-100 bg-amber-50/50 p-3"><div className="flex items-start justify-between gap-2"><p className="text-sm font-bold text-slate-800">{exam.subject?.name || 'Matiere'}</p>{canManage && <div className="flex gap-1"><button onClick={() => handleEditExam(exam)} className="p-1 text-slate-400 hover:text-teal-600" title="Modifier"><Edit size={14} /></button><button onClick={() => handleDeleteExam(exam)} className="p-1 text-slate-400 hover:text-red-600" title="Supprimer"><Trash2 size={14} /></button></div>}</div><p className="text-xs text-slate-500 mt-1">{exam.exam_type || 'Examen'} · {exam.level} · {exam.day_of_week}</p><p className="text-xs text-slate-500">{exam.start_date} · {exam.start_time?.substring(11, 16)} - {exam.end_time?.substring(11, 16)} · {exam.classroom?.name || 'Salle non renseignee'}</p></div>)}</div></div>}
                     {selectedUfr ? (
                         <div className="space-y-1">
                             {(() => {

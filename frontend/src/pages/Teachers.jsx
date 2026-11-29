@@ -16,9 +16,9 @@ import { hasAnyRole } from '../utils/roles';
 import { SkeletonGrid } from '../components/Skeleton';
 
 const COLORS = [
-    { bg: 'from-blue-500 to-blue-600', light: 'bg-blue-50', text: 'text-blue-600', ring: 'ring-blue-100' },
+    { bg: 'from-teal-500 to-teal-600', light: 'bg-teal-50', text: 'text-teal-600', ring: 'ring-teal-100' },
     { bg: 'from-emerald-500 to-emerald-600', light: 'bg-emerald-50', text: 'text-emerald-600', ring: 'ring-emerald-100' },
-    { bg: 'from-violet-500 to-violet-600', light: 'bg-violet-50', text: 'text-violet-600', ring: 'ring-violet-100' },
+    { bg: 'from-cyan-500 to-cyan-600', light: 'bg-cyan-50', text: 'text-cyan-600', ring: 'ring-cyan-100' },
     { bg: 'from-amber-500 to-amber-600', light: 'bg-amber-50', text: 'text-amber-600', ring: 'ring-amber-100' },
     { bg: 'from-rose-500 to-rose-600', light: 'bg-rose-50', text: 'text-rose-600', ring: 'ring-rose-100' },
     { bg: 'from-cyan-500 to-cyan-600', light: 'bg-cyan-50', text: 'text-cyan-600', ring: 'ring-cyan-100' },
@@ -237,7 +237,7 @@ const Teachers = () => {
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pt-2">
                     <div>
                         <div className="flex items-center gap-3 mb-1">
-                            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/25">
+                            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-500 to-teal-600 flex items-center justify-center shadow-lg shadow-teal-500/25">
                                 <Users size={20} className="text-white" />
                             </div>
                             <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Enseignants</h1>
@@ -247,7 +247,7 @@ const Teachers = () => {
                     {canEdit && (
                     <button
                         onClick={handleOpenAddModal}
-                        className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl font-semibold text-sm shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 active:scale-[0.97]"
+                        className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-teal-600 to-teal-600 text-white rounded-xl font-semibold text-sm shadow-lg shadow-teal-500/25 hover:shadow-teal-500/40 hover:from-teal-700 hover:to-teal-700 transition-all duration-300 active:scale-[0.97]"
                     >
                         <Plus size={18} strokeWidth={2.5} />
                         <span>Nouvel Enseignant</span>
@@ -261,7 +261,7 @@ const Teachers = () => {
                         <input
                             type="text"
                             placeholder="Rechercher par nom, matricule, email..."
-                            className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-100 rounded-xl text-sm text-slate-700 placeholder:text-slate-300 focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-500/10 transition-all"
+                            className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-100 rounded-xl text-sm text-slate-700 placeholder:text-slate-300 focus:outline-none focus:border-teal-400 focus:ring-2 focus:ring-teal-500/10 transition-all"
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
                         />
@@ -274,7 +274,7 @@ const Teachers = () => {
 
                     <div className="flex gap-2">
                         <select
-                            className="bg-slate-50 border border-slate-100 rounded-xl px-3 py-2.5 pr-8 text-xs font-semibold text-slate-600 cursor-pointer focus:outline-none focus:border-blue-400 transition-all"
+                            className="bg-slate-50 border border-slate-100 rounded-xl px-3 py-2.5 pr-8 text-xs font-semibold text-slate-600 cursor-pointer focus:outline-none focus:border-teal-400 transition-all"
                             value={ufrFilter}
                             onChange={e => setUfrFilter(e.target.value)}
                         >
@@ -283,7 +283,7 @@ const Teachers = () => {
                         </select>
 
                         <select
-                            className="bg-slate-50 border border-slate-100 rounded-xl px-3 py-2.5 pr-8 text-xs font-semibold text-slate-600 cursor-pointer focus:outline-none focus:border-blue-400 transition-all"
+                            className="bg-slate-50 border border-slate-100 rounded-xl px-3 py-2.5 pr-8 text-xs font-semibold text-slate-600 cursor-pointer focus:outline-none focus:border-teal-400 transition-all"
                             value={statusFilter}
                             onChange={e => setStatusFilter(e.target.value)}
                         >
@@ -299,7 +299,7 @@ const Teachers = () => {
                     <div className="flex items-center gap-2 flex-wrap">
                         <span className="text-xs font-semibold text-slate-400">Filtres :</span>
                         {searchTerm && (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-blue-50 text-blue-600 rounded-lg text-xs font-semibold">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-teal-50 text-teal-600 rounded-lg text-xs font-semibold">
                                 &quot;{searchTerm}&quot;
                                 <button onClick={() => setSearchTerm('')}><X size={11} /></button>
                             </span>
@@ -341,7 +341,7 @@ const Teachers = () => {
                         {!searchTerm && !ufrFilter && !statusFilter && canEdit && (
                             <button
                                 onClick={handleOpenAddModal}
-                                className="mt-4 px-4 py-2 bg-blue-50 text-blue-600 rounded-xl text-sm font-semibold hover:bg-blue-100 transition-colors"
+                                className="mt-4 px-4 py-2 bg-teal-50 text-teal-600 rounded-xl text-sm font-semibold hover:bg-teal-100 transition-colors"
                             >
                                 <Plus size={14} className="inline mr-1" />
                                 Ajouter un enseignant
@@ -358,9 +358,9 @@ const Teachers = () => {
                             return (
                                 <div
                                     key={teacher.id}
-                                    className={`group relative bg-white rounded-2xl p-5 border border-slate-100 shadow-sm hover:shadow-lg hover:border-indigo-200 transition-all duration-300 overflow-hidden ${!isActive ? 'opacity-70' : ''}`}
+                                    className={`group relative bg-white rounded-2xl p-5 border border-slate-100 shadow-sm hover:shadow-lg hover:border-teal-200 transition-all duration-300 overflow-hidden ${!isActive ? 'opacity-70' : ''}`}
                                 >
-                                    <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-indigo-400 to-purple-500 opacity-0 group-hover:opacity-100 transition-opacity rounded-t-2xl" />
+                                    <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-teal-400 to-cyan-500 opacity-0 group-hover:opacity-100 transition-opacity rounded-t-2xl" />
 
                                     <div className="flex items-start justify-between mb-4">
                                         <div className="flex items-center gap-3">
@@ -368,7 +368,7 @@ const Teachers = () => {
                                                 {getInitials(teacher.user?.name)}
                                             </div>
                                             <div className="min-w-0">
-                                                <h3 className="font-bold text-slate-900 text-sm truncate group-hover:text-indigo-600 transition-colors">
+                                                <h3 className="font-bold text-slate-900 text-sm truncate group-hover:text-teal-600 transition-colors">
                                                     {teacher.user?.name || 'Inconnu'}
                                                 </h3>
                                                 <p className="text-[10px] font-mono font-semibold text-slate-400 tracking-wider">
@@ -380,7 +380,7 @@ const Teachers = () => {
                                         <div className="flex items-center gap-1">
                                             <button
                                                 onClick={() => setExpandedCard(isExpanded ? null : teacher.id)}
-                                                className="p-1.5 rounded-lg text-slate-300 hover:text-indigo-500 hover:bg-indigo-50 transition-all"
+                                                className="p-1.5 rounded-lg text-slate-300 hover:text-teal-500 hover:bg-teal-50 transition-all"
                                                 title="Details"
                                             >
                                                 {isExpanded ? <EyeOff size={14} /> : <Eye size={14} />}
@@ -410,7 +410,7 @@ const Teachers = () => {
                                     <div className="bg-slate-50 rounded-xl border border-slate-100 overflow-hidden transition-all duration-300" style={{ maxHeight: isExpanded ? '300px' : '0px', opacity: isExpanded ? 1 : 0 }}>
                                         <div className="p-3.5 space-y-2.5">
                                             <div className="flex items-center text-xs text-slate-500">
-                                                <Mail size={12} className="mr-2 text-blue-400 shrink-0" />
+                                                <Mail size={12} className="mr-2 text-teal-400 shrink-0" />
                                                 <span className="truncate">{teacher.user?.email || '-'}</span>
                                             </div>
                                             <div className="flex items-center text-xs text-slate-500">
@@ -429,7 +429,7 @@ const Teachers = () => {
                                             )}
                                             {teacher.hourly_rate && (
                                                 <div className="flex items-center text-xs text-slate-500">
-                                                    <Banknote size={12} className="mr-2 text-violet-400 shrink-0" />
+                                                    <Banknote size={12} className="mr-2 text-cyan-400 shrink-0" />
                                                     <span>{teacher.volume_hours || 0}h x {new Intl.NumberFormat('fr-FR').format(teacher.hourly_rate)} XOF/h</span>
                                                 </div>
                                             )}
@@ -564,8 +564,8 @@ const Teachers = () => {
                     {!isEditing && (
                         <div className="border-t border-gray-200 pt-5">
                             <p className="text-xs font-black uppercase tracking-widest text-gray-400 mb-4">Authentification</p>
-                            <div className="p-4 bg-blue-50 border border-blue-200 rounded-xl">
-                                <p className="text-blue-700 text-xs font-medium">
+                            <div className="p-4 bg-teal-50 border border-teal-200 rounded-xl">
+                                <p className="text-teal-700 text-xs font-medium">
                                     Un lien d'activation sera envoyé à l'adresse e-mail indiquée. L'utilisateur pourra activer son compte et définir son mot de passe sécurisé via ce lien (valable 48h).
                                 </p>
                             </div>

@@ -112,6 +112,14 @@ class UserController extends Controller
                 return response()->json(['success' => false, 'message' => 'Non autorisé'], 403);
             }
 
+            $trashed = User::onlyTrashed()->where('email', $request->input('email'))->first();
+            if ($trashed && !Teacher::withTrashed()->where('user_id', $trashed->id)->exists()
+                && !\App\Models\Attendance::where('user_id', $trashed->id)->exists()) {
+                $trashed->roles()->detach();
+                $trashed->tokens()->delete();
+                $trashed->forceDelete();
+            }
+
             $validated = $request->validate([
                 'name' => 'required|string|max:255',
                 'email' => 'required|string|email|max:255|unique:users,email',

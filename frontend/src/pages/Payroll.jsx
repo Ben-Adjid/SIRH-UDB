@@ -262,13 +262,13 @@ const Payroll = () => {
         }
     }, [selectedMonth]);
 
-    const AVATAR_GRADIENTS = ['from-indigo-500 to-violet-600', 'from-emerald-500 to-teal-600', 'from-blue-500 to-indigo-600', 'from-amber-500 to-orange-600'];
+    const AVATAR_GRADIENTS = ['from-teal-500 to-cyan-600', 'from-emerald-500 to-teal-600', 'from-teal-500 to-teal-600', 'from-amber-500 to-orange-600'];
 
     const formatFcfa = (value) => `${new Intl.NumberFormat('fr-FR').format(Number(value || 0))} XOF`;
 
     const STATUS_STYLES = {
         paid: { label: 'Payée', badge: 'bg-emerald-50 text-emerald-700 ring-emerald-200', dot: 'bg-emerald-500', bar: 'bg-emerald-500' },
-        validated: { label: 'Validée', badge: 'bg-blue-50 text-blue-700 ring-blue-200', dot: 'bg-blue-500', bar: 'bg-blue-500' },
+        validated: { label: 'Validée', badge: 'bg-teal-50 text-teal-700 ring-teal-200', dot: 'bg-teal-500', bar: 'bg-teal-500' },
         calculated: { label: 'Calculée', badge: 'bg-amber-50 text-amber-700 ring-amber-200', dot: 'bg-amber-500', bar: 'bg-amber-400' },
         draft: { label: 'Brouillon', badge: 'bg-slate-100 text-slate-600 ring-slate-200', dot: 'bg-slate-400', bar: 'bg-slate-300' },
     };
@@ -327,7 +327,7 @@ const Payroll = () => {
                         <div className="mt-3 flex items-center gap-2">
                             {isAccountant && p.status === 'calculated' && (
                                 <button onClick={() => setShowConfirm({ isOpen: true, action: 'validate', payroll: p })}
-                                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white transition-colors">
+                                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold bg-teal-50 text-teal-700 hover:bg-teal-600 hover:text-white transition-colors">
                                     <CheckCircle size={14} /> Valider
                                 </button>
                             )}
@@ -351,7 +351,7 @@ const Payroll = () => {
     const renderMonthHeader = ({ tone, caption, name, yearValue, s }) => {
         const toneClasses = tone === 'current'
             ? { dot: 'bg-emerald-500', text: 'text-emerald-700', ring: 'border-emerald-200' }
-            : { dot: 'bg-indigo-500', text: 'text-indigo-700', ring: 'border-indigo-200' };
+            : { dot: 'bg-teal-500', text: 'text-teal-700', ring: 'border-teal-200' };
         return (
             <div className={`bg-white rounded-2xl border ${toneClasses.ring} p-4 shadow-sm`}>
                 <div className="flex items-center justify-between gap-3">
@@ -370,7 +370,7 @@ const Payroll = () => {
                     {[
                         { label: 'Paies', value: s.total, cls: 'bg-slate-50 text-slate-700' },
                         { label: 'Calculées', value: s.calculated, cls: 'bg-amber-50 text-amber-700' },
-                        { label: 'Validées', value: s.validated, cls: 'bg-blue-50 text-blue-700' },
+                        { label: 'Validées', value: s.validated, cls: 'bg-teal-50 text-teal-700' },
                         { label: 'Payées', value: s.paid, cls: 'bg-emerald-50 text-emerald-700' },
                     ].map(item => (
                         <div key={item.label} className={`rounded-xl py-2 ${item.cls}`}>
@@ -421,7 +421,7 @@ const Payroll = () => {
                         )}
                         {isAccountant && (
                             <button onClick={handleExport}
-                                className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-indigo-600 to-blue-700 text-white rounded-xl font-semibold text-sm shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 transition-all duration-300 active:scale-[0.97]">
+                                className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-teal-600 to-teal-700 text-white rounded-xl font-semibold text-sm shadow-lg shadow-teal-500/25 hover:shadow-teal-500/40 transition-all duration-300 active:scale-[0.97]">
                                 <Download size={18} />
                                 <span>Exporter</span>
                             </button>
@@ -438,9 +438,9 @@ const Payroll = () => {
                             <span className="text-sm font-black text-emerald-700">{monthLabel} {year}</span>
                         </div>
                         <ChevronRight size={16} className="text-slate-300 rotate-180" />
-                        <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-indigo-50">
-                            <span className="text-xs font-semibold text-indigo-700">Mois précédent</span>
-                            <span className="text-sm font-black text-indigo-700">{previousMonthLabel} {previousMonth.year}</span>
+                        <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-teal-50">
+                            <span className="text-xs font-semibold text-teal-700">Mois précédent</span>
+                            <span className="text-sm font-black text-teal-700">{previousMonthLabel} {previousMonth.year}</span>
                         </div>
                     </div>
                     {isAccountant && (
@@ -493,7 +493,7 @@ const Payroll = () => {
 
                         {loadingPrevious ? (
                             <div className="flex justify-center py-12">
-                                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600" />
+                                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-teal-600" />
                             </div>
                         ) : previousPayrolls.length === 0 ? (
                             <div className="flex flex-col items-center justify-center py-12 px-6 text-center bg-white/70 rounded-2xl border border-dashed border-slate-200">
@@ -574,11 +574,11 @@ const Payroll = () => {
 
                                     {/* Données chargées */}
                                     {loadingAttendance && (
-                                        <div className="p-4 bg-blue-50 rounded-xl text-center">
+                                        <div className="p-4 bg-teal-50 rounded-xl text-center">
                                             <div className="inline-block mb-2">
-                                                <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-600"></div>
+                                                <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-teal-600"></div>
                                             </div>
-                                            <p className="text-sm text-blue-900">Chargement données...</p>
+                                            <p className="text-sm text-teal-900">Chargement données...</p>
                                         </div>
                                     )}
 

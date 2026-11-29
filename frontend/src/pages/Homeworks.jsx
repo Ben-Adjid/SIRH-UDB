@@ -301,7 +301,7 @@ const Homeworks = () => {
 
     const statusConfig = {
         approved: { bg: 'bg-emerald-50', text: 'text-emerald-700', border: 'border-emerald-200', label: 'Approuve', dot: 'bg-emerald-500' },
-        completed: { bg: 'bg-blue-50', text: 'text-blue-700', border: 'border-blue-200', label: 'Effectue', dot: 'bg-blue-500' },
+        completed: { bg: 'bg-teal-50', text: 'text-teal-700', border: 'border-teal-200', label: 'Effectue', dot: 'bg-teal-500' },
         cancelled: { bg: 'bg-red-50', text: 'text-red-700', border: 'border-red-200', label: 'Annule', dot: 'bg-red-500' },
         planned: { bg: 'bg-amber-50', text: 'text-amber-700', border: 'border-amber-200', label: 'Planifie', dot: 'bg-amber-500' },
     };
@@ -312,7 +312,7 @@ const Homeworks = () => {
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pt-2">
                     <div>
                         <div className="flex items-center gap-3 mb-1">
-                            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center shadow-lg shadow-purple-500/25">
+                            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-pink-600 flex items-center justify-center shadow-lg shadow-cyan-500/25">
                                 <FileText size={20} className="text-white" />
                             </div>
                             <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
@@ -325,7 +325,7 @@ const Homeworks = () => {
                     </div>
                     {canCreateHomework && (
                         <button onClick={handleOpenAdd}
-                            className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-purple-600 to-pink-700 text-white rounded-xl font-semibold text-sm shadow-lg shadow-purple-500/25 hover:shadow-purple-500/40 transition-all duration-300 active:scale-[0.97]">
+                            className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-cyan-600 to-pink-700 text-white rounded-xl font-semibold text-sm shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 transition-all duration-300 active:scale-[0.97]">
                             <Plus size={18} strokeWidth={2.5} />
                             <span>{isTeacher ? 'Creer un Devoir' : 'Gerer les Devoirs'}</span>
                         </button>
@@ -336,14 +336,14 @@ const Homeworks = () => {
                     <div className="relative flex-1">
                         <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-300" size={16} />
                         <input type="text" placeholder="Rechercher un devoir, un cours..."
-                            className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-100 rounded-xl text-sm text-slate-700 placeholder:text-slate-300 focus:outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-500/10 transition-all"
+                            className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-100 rounded-xl text-sm text-slate-700 placeholder:text-slate-300 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/10 transition-all"
                             value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
                     </div>
                 </div>
 
                 {loading ? (
                     <div className="flex justify-center py-20">
-                        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-600" />
+                        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-cyan-600" />
                     </div>
                 ) : homeworks.length === 0 ? (
                     <div className="flex flex-col items-center justify-center py-24">
@@ -360,11 +360,11 @@ const Homeworks = () => {
                             const sc = statusConfig[hw.status] || statusConfig.planned;
                             return (
                                 <div key={hw.id}
-                                    className="group relative bg-white rounded-2xl p-5 border border-slate-100 shadow-sm hover:shadow-lg hover:border-purple-200 transition-all duration-300 overflow-hidden">
+                                    className="group relative bg-white rounded-2xl p-5 border border-slate-100 shadow-sm hover:shadow-lg hover:border-cyan-200 transition-all duration-300 overflow-hidden">
                                     <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${hw.status === 'approved' ? 'from-emerald-400 to-teal-500' : 'from-amber-400 to-orange-500'} opacity-100 rounded-t-2xl`} />
 
                                     <div className="flex items-start justify-between mb-4">
-                                        <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-purple-50 to-pink-50 text-purple-600 flex items-center justify-center border border-purple-100 shadow-sm">
+                                        <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-50 to-pink-50 text-cyan-600 flex items-center justify-center border border-cyan-100 shadow-sm">
                                             <FileText size={20} />
                                         </div>
                                         <div className="flex gap-1">
@@ -376,7 +376,7 @@ const Homeworks = () => {
                                              )}
                                              {isAcademic && hw.status === 'approved' && isHomeworkDateReached(hw) && (
                                                  <button onClick={() => setActionConfirm({ isOpen: true, title: 'Confirmer la fin du devoir', message: 'Le devoir est-il bien terminé ?', onConfirm: () => handleComplete(hw.id) })}
-                                                     className="p-1.5 rounded-lg text-slate-300 hover:text-blue-500 hover:bg-blue-50 transition-all" title="Marquer comme effectué">
+                                                     className="p-1.5 rounded-lg text-slate-300 hover:text-teal-500 hover:bg-teal-50 transition-all" title="Marquer comme effectué">
                                                      <CheckCircle size={14}/>
                                                  </button>
                                              )}
@@ -392,7 +392,7 @@ const Homeworks = () => {
                                                  </>
                                              )}
                                              {canManageGrades(hw) && (
-                                             <button onClick={() => openGrades(hw)} className="p-1.5 rounded-lg text-slate-300 hover:text-blue-500 hover:bg-blue-50 transition-all" title="Gerer les notes"><ClipboardList size={14}/></button>
+                                             <button onClick={() => openGrades(hw)} className="p-1.5 rounded-lg text-slate-300 hover:text-teal-500 hover:bg-teal-50 transition-all" title="Gerer les notes"><ClipboardList size={14}/></button>
                                              )}
                                              {canEditHomework(hw) && (
                                              <>
@@ -408,10 +408,10 @@ const Homeworks = () => {
                                         </div>
                                     </div>
 
-                                    <h3 className="font-bold text-slate-900 text-sm group-hover:text-purple-600 transition-colors mb-2 uppercase line-clamp-1">{hw.title}</h3>
+                                    <h3 className="font-bold text-slate-900 text-sm group-hover:text-cyan-600 transition-colors mb-2 uppercase line-clamp-1">{hw.title}</h3>
 
                                     <div className="flex flex-wrap gap-1.5 mb-3">
-                                        <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider border bg-blue-50 text-blue-600 border-blue-200">
+                                        <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider border bg-teal-50 text-teal-600 border-teal-200">
                                             {hw.subject?.name || 'Matiere'}
                                         </span>
                                         {hw.status && (
@@ -427,13 +427,13 @@ const Homeworks = () => {
                                     <div className="pt-3 border-t border-slate-100 space-y-2">
                                         <div className="flex items-center justify-between text-[10px] font-bold text-slate-400">
                                             <div className="flex items-center gap-1">
-                                                <Calendar size={12} className="text-purple-400" />
+                                                <Calendar size={12} className="text-cyan-400" />
                                                 <span>{hw.scheduled_date ? new Date(hw.scheduled_date).toLocaleDateString() : 'Non definie'}</span>
                                             </div>
-                                            <span className="text-purple-600 font-black">/ {hw.max_score} PTS</span>
+                                            <span className="text-cyan-600 font-black">/ {hw.max_score} PTS</span>
                                         </div>
                                         <div className="flex items-center text-[10px] text-slate-400 font-bold bg-slate-50 p-2 rounded-xl">
-                                            <User size={12} className="mr-2 text-blue-500" />
+                                            <User size={12} className="mr-2 text-teal-500" />
                                             <span className="truncate">{hw.teacher?.user?.name || 'Enseignant'}</span>
                                         </div>
                                     </div>

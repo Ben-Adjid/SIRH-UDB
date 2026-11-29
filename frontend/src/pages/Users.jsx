@@ -157,7 +157,7 @@ const UsersPage = () => {
     };
 
     const AVATAR_GRADIENTS = [
-        'from-gray-800 to-gray-900', 'from-blue-500 to-indigo-600', 'from-purple-500 to-pink-600',
+        'from-gray-800 to-gray-900', 'from-teal-500 to-teal-600', 'from-cyan-500 to-pink-600',
         'from-emerald-500 to-teal-600', 'from-amber-500 to-orange-600'
     ];
 
@@ -189,7 +189,7 @@ const UsersPage = () => {
                         <input
                             type="text"
                             placeholder="Rechercher un utilisateur..."
-                            className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-100 rounded-xl text-sm text-slate-700 placeholder:text-slate-300 focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/10 transition-all"
+                            className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-100 rounded-xl text-sm text-slate-700 placeholder:text-slate-300 focus:outline-none focus:border-teal-400 focus:ring-2 focus:ring-teal-500/10 transition-all"
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
                         />
@@ -198,7 +198,7 @@ const UsersPage = () => {
 
                 {loading ? (
                     <div className="flex justify-center py-20">
-                        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600" />
+                        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-teal-600" />
                     </div>
                 ) : users.length === 0 ? (
                     <div className="flex flex-col items-center justify-center py-24">
@@ -220,8 +220,8 @@ const UsersPage = () => {
                             const roleLabel = getRoleLabel(role);
                             const roleBadgeBg = {
                                 admin: 'bg-gray-100 text-gray-700 border-gray-200',
-                                hr_manager: 'bg-blue-50 text-blue-700 border-blue-200',
-                                academic_manager: 'bg-purple-50 text-purple-700 border-purple-200',
+                                hr_manager: 'bg-teal-50 text-teal-700 border-teal-200',
+                                academic_manager: 'bg-cyan-50 text-cyan-700 border-cyan-200',
                                 accountant: 'bg-emerald-50 text-emerald-700 border-emerald-200',
                                 teacher: 'bg-amber-50 text-amber-700 border-amber-200'
                             }[role] || 'bg-gray-50 text-gray-600 border-gray-200';
@@ -229,8 +229,8 @@ const UsersPage = () => {
 
                             return (
                                 <div key={u.id} onClick={null}
-                                    className="group relative bg-white rounded-2xl p-5 border border-slate-100 shadow-sm hover:shadow-lg hover:border-indigo-200 transition-all duration-300">
-                                    <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-indigo-400 to-purple-500 opacity-0 group-hover:opacity-100 transition-opacity rounded-t-2xl" />
+                                    className="group relative bg-white rounded-2xl p-5 border border-slate-100 shadow-sm hover:shadow-lg hover:border-teal-200 transition-all duration-300">
+                                    <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-teal-400 to-cyan-500 opacity-0 group-hover:opacity-100 transition-opacity rounded-t-2xl" />
 
                                     <div className="flex items-start justify-between mb-4">
                                         <div className="flex items-center gap-3">
@@ -238,7 +238,7 @@ const UsersPage = () => {
                                                 {u.name?.charAt(0)?.toUpperCase() || '?'}
                                             </div>
                                             <div className="min-w-0">
-                                                <h3 className="font-bold text-slate-900 text-sm truncate group-hover:text-indigo-600 transition-colors">{u.name}</h3>
+                                                <h3 className="font-bold text-slate-900 text-sm truncate group-hover:text-teal-600 transition-colors">{u.name}</h3>
                                                 <p className="text-[10px] text-slate-400 truncate">{u.email}</p>
                                             </div>
                                         </div>
@@ -248,8 +248,8 @@ const UsersPage = () => {
                                         <span className={`inline-flex items-center px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider border ${roleBadgeBg}`}>
                                             <span className={`w-1.5 h-1.5 rounded-full mr-1.5 ${
                                                 role === 'admin' ? 'bg-gray-500' :
-                                                role === 'hr_manager' ? 'bg-blue-500' :
-                                                role === 'academic_manager' ? 'bg-purple-500' :
+                                                role === 'hr_manager' ? 'bg-teal-500' :
+                                                role === 'academic_manager' ? 'bg-cyan-500' :
                                                 role === 'accountant' ? 'bg-emerald-500' : 'bg-amber-500'
                                             }`}></span>
                                             {roleLabel}
@@ -357,9 +357,9 @@ const UsersPage = () => {
                                 const checked = createForm.roles.includes(r.value);
                                 return (
                                     <label key={r.value}
-                                        className={`flex items-start gap-2 rounded-lg border p-2.5 cursor-pointer transition-all select-none text-xs ${checked ? 'border-indigo-300 bg-indigo-50' : 'border-gray-200 bg-white hover:border-gray-300'}`}>
+                                        className={`flex items-start gap-2 rounded-lg border p-2.5 cursor-pointer transition-all select-none text-xs ${checked ? 'border-teal-300 bg-teal-50' : 'border-gray-200 bg-white hover:border-gray-300'}`}>
                                         <input type="checkbox" checked={checked} onChange={() => toggleRole(r.value)}
-                                            className="mt-0.5 w-3 h-3 rounded accent-indigo-600 flex-shrink-0" />
+                                            className="mt-0.5 w-3 h-3 rounded accent-teal-600 flex-shrink-0" />
                                         <div className="flex-1 min-w-0">
                                             <p className="font-bold text-slate-800 truncate">{r.label}</p>
                                         </div>
@@ -382,8 +382,8 @@ const UsersPage = () => {
                             </div>
                         </div>
                     )}
-                    <div className="p-4 bg-blue-50 border border-blue-200 rounded-xl">
-                        <p className="text-blue-700 text-xs font-medium">
+                    <div className="p-4 bg-teal-50 border border-teal-200 rounded-xl">
+                        <p className="text-teal-700 text-xs font-medium">
                             Un lien d'activation sera envoyé à l'adresse e-mail indiquée. L'utilisateur pourra activer son compte et définir son mot de passe sécurisé via ce lien (valable 48h).
                         </p>
                     </div>

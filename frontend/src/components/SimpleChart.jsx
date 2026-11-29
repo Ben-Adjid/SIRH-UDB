@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 
-const SimpleChart = ({ data, color = 'bg-blue-500', title }) => {
+const SimpleChart = ({ data, color = 'bg-teal-500', title }) => {
     const hasData = data && data.length > 0;
     const maxVal = hasData ? Math.max(...data.map(d => d.value ?? 0)) : 0;
     const [animated, setAnimated] = useState(false);
@@ -20,12 +20,12 @@ const SimpleChart = ({ data, color = 'bg-blue-500', title }) => {
     }, []);
 
     const getGradient = () => {
-        if (color.includes('indigo')) return ['#6366f1', '#4338ca'];
+        if (color.includes('teal')) return ['#14b8a6', '#0f766e'];
         if (color.includes('emerald')) return ['#10b981', '#047857'];
         if (color.includes('amber')) return ['#f59e0b', '#b45309'];
         if (color.includes('red')) return ['#ef4444', '#b91c1c'];
-        if (color.includes('purple')) return ['#a855f7', '#7e22ce'];
-        return ['#3b82f6', '#1d4ed8'];
+        if (color.includes('cyan')) return ['#06b6d4', '#0e7490'];
+        return ['#14b8a6', '#0f766e'];
     };
 
     const grad = getGradient();

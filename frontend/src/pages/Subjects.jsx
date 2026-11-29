@@ -10,8 +10,8 @@ import { hasAnyRole } from '../utils/roles';
 
 const LEVEL_COLORS = {
     L1: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-    L2: 'bg-blue-50 text-blue-700 border-blue-200',
-    L3: 'bg-purple-50 text-purple-700 border-purple-200',
+    L2: 'bg-teal-50 text-teal-700 border-teal-200',
+    L3: 'bg-cyan-50 text-cyan-700 border-cyan-200',
     M1: 'bg-amber-50 text-amber-700 border-amber-200',
     M2: 'bg-rose-50 text-rose-700 border-rose-200',
 };
@@ -137,7 +137,7 @@ const Subjects = () => {
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pt-2">
                     <div>
                         <div className="flex items-center gap-3 mb-1">
-                            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/25">
+                            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-500 to-cyan-600 flex items-center justify-center shadow-lg shadow-teal-500/25">
                                 <BookOpen size={20} className="text-white" />
                             </div>
                             <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Matieres</h1>
@@ -146,7 +146,7 @@ const Subjects = () => {
                     </div>
                     {canManage && (
                         <button onClick={handleOpenAdd}
-                            className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-indigo-600 to-purple-700 text-white rounded-xl font-semibold text-sm shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 transition-all duration-300 active:scale-[0.97]">
+                            className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-teal-600 to-cyan-700 text-white rounded-xl font-semibold text-sm shadow-lg shadow-teal-500/25 hover:shadow-teal-500/40 transition-all duration-300 active:scale-[0.97]">
                             <Plus size={18} strokeWidth={2.5} />
                             <span>Ajouter Module</span>
                         </button>
@@ -157,14 +157,14 @@ const Subjects = () => {
                     <div className="relative flex-1">
                         <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-300" size={16} />
                         <input type="text" placeholder="Rechercher une unite d'enseignement..."
-                            className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-100 rounded-xl text-sm text-slate-700 placeholder:text-slate-300 focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/10 transition-all"
+                            className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-100 rounded-xl text-sm text-slate-700 placeholder:text-slate-300 focus:outline-none focus:border-teal-400 focus:ring-2 focus:ring-teal-500/10 transition-all"
                             value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
                     </div>
                 </div>
 
                 {loading ? (
                     <div className="flex justify-center py-20">
-                        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600" />
+                        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-teal-600" />
                     </div>
                 ) : subjects.length === 0 ? (
                     <div className="flex flex-col items-center justify-center py-24">
@@ -181,18 +181,18 @@ const Subjects = () => {
                             const levelClass = LEVEL_COLORS[levelKey] || 'bg-gray-50 text-gray-600 border-gray-200';
                             return (
                                 <div key={s.id}
-                                    className="group relative bg-white rounded-2xl p-5 border border-slate-100 shadow-sm hover:shadow-lg hover:border-indigo-200 transition-all duration-300">
-                                    <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-indigo-400 to-purple-500 opacity-0 group-hover:opacity-100 transition-opacity rounded-t-2xl" />
+                                    className="group relative bg-white rounded-2xl p-5 border border-slate-100 shadow-sm hover:shadow-lg hover:border-teal-200 transition-all duration-300">
+                                    <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-teal-400 to-cyan-500 opacity-0 group-hover:opacity-100 transition-opacity rounded-t-2xl" />
 
                                     <div className="flex items-start justify-between mb-4">
-                                        <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-50 to-purple-50 text-indigo-600 flex items-center justify-center border border-indigo-100 shadow-sm">
+                                        <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-teal-50 to-cyan-50 text-teal-600 flex items-center justify-center border border-teal-100 shadow-sm">
                                             <GraduationCap size={20} />
                                         </div>
                                         <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                                             {canManage && (
                                             <>
                                             <button onClick={() => handleOpenEdit(s)}
-                                                className="p-1.5 rounded-lg text-slate-300 hover:text-indigo-500 hover:bg-indigo-50 transition-all">
+                                                className="p-1.5 rounded-lg text-slate-300 hover:text-teal-500 hover:bg-teal-50 transition-all">
                                                 <Edit size={14} />
                                             </button>
                                             <button onClick={() => handleOpenDeleteConfirm(s)}
@@ -204,7 +204,7 @@ const Subjects = () => {
                                         </div>
                                     </div>
 
-                                    <h3 className="font-bold text-slate-900 text-sm group-hover:text-indigo-600 transition-colors mb-3 line-clamp-2">{s.name}</h3>
+                                    <h3 className="font-bold text-slate-900 text-sm group-hover:text-teal-600 transition-colors mb-3 line-clamp-2">{s.name}</h3>
 
                                     <div className="flex flex-wrap gap-1.5 mb-3">
                                         <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider border bg-gray-50 text-gray-600 border-gray-200">
