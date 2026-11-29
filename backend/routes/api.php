@@ -271,6 +271,18 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/payroll/{payroll}/pdf', [App\Http\Controllers\Api\PayrollController::class, 'downloadPDF']);
     });
 
+    // ── EXAMENS : PLAN DE SALLE, SURVEILLANTS, CONVOCATIONS ──
+    // « mine » est déclaré avant la route avec paramètre {exam} pour ne pas être capturé par elle
+    Route::get('/exam-planning/mine', [App\Http\Controllers\Api\ExamPlanningController::class, 'mine'])->middleware('throttle:60,1');
+    Route::middleware('role:student')->get('/student/convocations', [App\Http\Controllers\Api\ExamPlanningController::class, 'convocations'])->middleware('throttle:60,1');
+    Route::middleware('role:admin|academic_manager|hr_manager')->group(function () {
+        Route::get('/exam-planning', [App\Http\Controllers\Api\ExamPlanningController::class, 'index'])->middleware('throttle:60,1');
+        Route::get('/exam-planning/candidates', [App\Http\Controllers\Api\ExamPlanningController::class, 'candidates'])->middleware('throttle:30,1');
+        Route::get('/exam-planning/{exam}', [App\Http\Controllers\Api\ExamPlanningController::class, 'plan'])->middleware('throttle:60,1');
+        Route::post('/exam-planning/{exam}/seats', [App\Http\Controllers\Api\ExamPlanningController::class, 'generateSeats'])->middleware('throttle:10,1');
+        Route::put('/exam-planning/{exam}/invigilators', [App\Http\Controllers\Api\ExamPlanningController::class, 'setInvigilators'])->middleware('throttle:30,1');
+    });
+
     // ── NOTES PAR MATIÈRE & TABLEAU DE BORD DÉCISIONNEL ──
     Route::get('/grades/subjects', [App\Http\Controllers\Api\CourseGradeController::class, 'subjects'])->middleware('role:admin|academic_manager|teacher')->middleware('throttle:60,1');
     Route::middleware('role:admin|academic_manager|teacher')->group(function () {

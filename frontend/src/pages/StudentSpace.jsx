@@ -11,6 +11,38 @@ const REENROLL_STATUS = {
     rejected: { label: 'Refusée', badge: 'bg-red-50 text-red-700 border-red-200' },
 };
 
+const Convocations = () => {
+    const [state, setState] = useState(null);
+
+    useEffect(() => {
+        api.get('/student/convocations')
+            .then((res) => setState(res.data))
+            .catch(() => setState({ in_good_standing: false, reasons: ['Impossible de charger les convocations'], data: [] }));
+    }, []);
+
+    if (!state) return null;
+
+    return (
+        <div className="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm">
+            <h2 className="text-lg font-black text-slate-800">Mes convocations d'examen</h2>
+            {!state.in_good_standing ? (
+                <p className="mt-2 text-sm text-red-700">Convocations indisponibles tant que votre dossier n'est pas en règle.</p>
+            ) : state.data.length === 0 ? (
+                <p className="mt-2 text-sm text-slate-400">Aucune convocation pour le moment.</p>
+            ) : (
+                <ul className="mt-3 divide-y divide-slate-100">
+                    {state.data.map((c) => (
+                        <li key={`${c.date}-${c.subject}`} className="py-3 flex flex-wrap justify-between gap-2 text-sm">
+                            <span className="font-semibold text-slate-800">{c.subject} · {c.exam_type}</span>
+                            <span className="text-slate-600">{c.date} · {c.start_time}–{c.end_time} · {c.room} · place {c.seat}</span>
+                        </li>
+                    ))}
+                </ul>
+            )}
+        </div>
+    );
+};
+
 const StudentSpace = () => {
     const [data, setData] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -120,6 +152,8 @@ const StudentSpace = () => {
                     <p className="mt-2 text-sm text-slate-500">Les réinscriptions ne sont pas ouvertes pour le moment.</p>
                 )}
             </div>
+
+            <Convocations />
 
             {/* Notes publiées */}
             <div className="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm">

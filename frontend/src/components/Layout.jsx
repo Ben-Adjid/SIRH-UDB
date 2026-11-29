@@ -19,6 +19,7 @@ const ROUTE_META = {
     '/schedules':  { title: 'Planning UFR',          sub: 'Emplois du temps' },
     '/homeworks':  { title: 'Cours & Devoirs',       sub: 'Ressources pédagogiques' },
     '/attendance': { title: 'Pointage',              sub: 'Suivi des présences' },
+    '/examens':    { title: 'Examens',               sub: 'Plan de salle et surveillance' },
     '/notes':      { title: 'Notes des matières',    sub: 'Saisie et publication' },
     '/direction':  { title: 'Direction',             sub: 'Tableau de bord décisionnel' },
     '/student':    { title: 'Mon espace',            sub: 'Dossier et réinscription' },

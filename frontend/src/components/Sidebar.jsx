@@ -33,6 +33,7 @@ const Sidebar = ({ sidebarOpen, onToggle }) => {
         {
             label: 'Scolarité',
             items: [
+                { icon: <BookOpen size={18} />, label: 'Examens & surveillance', path: '/examens', roles: ['admin', 'academic_manager', 'hr_manager', 'teacher'] },
                 { icon: <BookOpen size={18} />, label: 'Notes des matières', path: '/notes', roles: ['admin', 'academic_manager', 'teacher'] },
                 { icon: <GraduationCap size={18} />, label: 'Scolarité & Réinscriptions', path: '/scolarite', roles: ['admin', 'hr_manager', 'academic_manager', 'accountant'] },
             ]

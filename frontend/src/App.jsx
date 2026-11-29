@@ -36,6 +36,7 @@ const AuditLogs = lazy(() => import('./pages/AuditLogs'));
 const UfrToday = lazy(() => import('./pages/UfrToday'));
 const Notes = lazy(() => import('./pages/Notes'));
 const Direction = lazy(() => import('./pages/Direction'));
+const Examens = lazy(() => import('./pages/Examens'));
 const StudentSpace = lazy(() => import('./pages/StudentSpace'));
 const Scolarite = lazy(() => import('./pages/Scolarite'));
 
@@ -109,6 +110,7 @@ function AppContent() {
                     <Route path="/homeworks" element={<ProtectedRoute allowedRoles={['admin', 'academic_manager', 'teacher', 'hr_manager']}><Homeworks /></ProtectedRoute>} />
                     <Route path="/attendance" element={<ProtectedRoute allowedRoles={['admin', 'hr_manager', 'teacher', 'accountant', 'academic_manager']}><Attendance /></ProtectedRoute>} />
                     <Route path="/notes" element={<ProtectedRoute allowedRoles={['admin', 'academic_manager', 'teacher']}><Notes /></ProtectedRoute>} />
+                    <Route path="/examens" element={<ProtectedRoute><Examens /></ProtectedRoute>} />
                     <Route path="/direction" element={<ProtectedRoute allowedRoles={['admin', 'executive']}><Direction /></ProtectedRoute>} />
                     <Route path="/student" element={<ProtectedRoute allowedRoles={['student']}><StudentSpace /></ProtectedRoute>} />
                     <Route path="/scolarite" element={<ProtectedRoute allowedRoles={['admin', 'hr_manager', 'academic_manager', 'accountant']}><Scolarite /></ProtectedRoute>} />
