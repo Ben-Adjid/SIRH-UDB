@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import api from '../services/api';
 import toast from '../utils/toast';
-import { openPrintWindow } from '../utils/print';
+import { openPrintWindow, printConvention } from '../utils/print';
 import { escapeHtml } from '../utils/escape';
 import { CheckCircle2, AlertTriangle, GraduationCap, Send } from 'lucide-react';
 
@@ -132,6 +132,51 @@ const Timetable = () => {
                     ))}
                 </div>
             )}
+        </div>
+    );
+};
+
+const Agreements = () => {
+    const [items, setItems] = useState(null);
+
+    const load = useCallback(async () => {
+        try {
+            const res = await api.get('/student/agreements');
+            setItems(res.data.data);
+        } catch {
+            setItems([]);
+        }
+    }, []);
+
+    // Chargement initial : les données arrivent après un await
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    useEffect(() => { load(); }, [load]);
+
+    const print = async (id) => {
+        try {
+            const res = await api.get(`/internships/agreements/${id}/document`);
+            if (!printConvention(res.data)) toast.error('Autorisez les fenêtres pop-up pour imprimer');
+        } catch (err) {
+            toast.error(err.response?.data?.message || 'Convention indisponible');
+        }
+    };
+
+    if (!items || items.length === 0) return null;
+
+    return (
+        <div className="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm">
+            <h2 className="text-lg font-black text-slate-800">Mes conventions de stage</h2>
+            <ul className="mt-3 divide-y divide-slate-100">
+                {items.map((a) => (
+                    <li key={a.id} className="py-3 flex flex-wrap items-center justify-between gap-2 text-sm">
+                        <span>
+                            <span className="font-semibold text-slate-800">{a.offer}</span>
+                            <span className="block text-xs text-slate-400">{a.company} · {a.reference} · {a.status === 'signed' ? 'signée' : 'en attente de signature'}</span>
+                        </span>
+                        <button type="button" onClick={() => print(a.id)} className="px-3 py-1.5 rounded-lg border border-teal-200 text-teal-700 text-xs font-bold">Imprimer la convention</button>
+                    </li>
+                ))}
+            </ul>
         </div>
     );
 };
@@ -376,6 +421,8 @@ const StudentSpace = () => {
             <Convocations />
 
             <Internships />
+
+            <Agreements />
 
             {/* Notes publiées */}
             <div className="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm">

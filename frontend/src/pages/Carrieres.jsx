@@ -11,7 +11,7 @@ const CONTRACTS = {
     vacation: 'Vacation',
 };
 
-const EMPTY = { full_name: '', email: '', phone: '', cv_link: '', motivation: '', consent: false };
+const EMPTY = { full_name: '', email: '', phone: '', cv_link: '', cv: null, motivation: '', consent: false };
 
 // Page publique : offres ouvertes et candidature en ligne (sans connexion)
 const Carrieres = () => {
@@ -32,7 +32,18 @@ const Carrieres = () => {
         e.preventDefault();
         setSending(true);
         try {
-            const res = await api.post(`/public/job-offers/${selected.id}/applications`, form);
+            // Envoi multipart : le CV est un fichier (PDF ou Word, 5 Mo maximum)
+            const data = new FormData();
+            Object.entries(form).forEach(([key, value]) => {
+                if (key === 'cv') {
+                    if (value) data.append('cv', value);
+                } else if (value !== '' && value !== null && value !== false) {
+                    data.append(key, value === true ? '1' : value);
+                }
+            });
+            const res = await api.post(`/public/job-offers/${selected.id}/applications`, data, {
+                headers: { 'Content-Type': 'multipart/form-data' },
+            });
             setReference(res.data.reference);
         } catch (err) {
             const errors = err.response?.data?.errors;
@@ -93,6 +104,10 @@ const Carrieres = () => {
                             <input required type="email" placeholder="E-mail" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className={inputClass} />
                             <input placeholder="Téléphone" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className={inputClass} />
                             <input type="url" placeholder="Lien vers votre CV (optionnel)" value={form.cv_link} onChange={(e) => setForm({ ...form, cv_link: e.target.value })} className={inputClass} />
+                            <label className="block">
+                                <span className="block text-xs text-slate-500 mb-1">Ou joindre votre CV (PDF ou Word, 5 Mo max.)</span>
+                                <input type="file" accept=".pdf,.doc,.docx" onChange={(e) => setForm({ ...form, cv: e.target.files[0] || null })} className="w-full text-sm" />
+                            </label>
                         </div>
                         <textarea rows={4} placeholder="Lettre de motivation (optionnelle)" value={form.motivation} onChange={(e) => setForm({ ...form, motivation: e.target.value })} className={inputClass} />
                         <label className="flex items-start gap-3 text-sm text-slate-600">

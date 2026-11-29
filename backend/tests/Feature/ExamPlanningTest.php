@@ -68,7 +68,7 @@ class ExamPlanningTest extends TestCase
             'day_of_week' => $this->dayName(Carbon::today()->addDays(7)),
             'start_time' => '09:00:00',
             'end_time' => '11:00:00',
-            'status' => 'active',
+            'status' => 'scheduled',
             'is_archived' => false,
         ]);
 
@@ -171,7 +171,7 @@ class ExamPlanningTest extends TestCase
             'day_of_week' => $this->exam->day_of_week,
             'start_time' => '10:00:00',
             'end_time' => '12:00:00',
-            'status' => 'active',
+            'status' => 'scheduled',
             'is_archived' => false,
         ]);
 

@@ -54,7 +54,7 @@ class StudentAbsenceTest extends TestCase
             'day_of_week' => $this->dayName(Carbon::yesterday()),
             'start_time' => '08:00:00',
             'end_time' => '10:00:00',
-            'status' => 'active',
+            'status' => 'scheduled',
             'is_archived' => false,
         ]);
 

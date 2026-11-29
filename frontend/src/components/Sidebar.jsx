@@ -98,6 +98,8 @@ const Sidebar = ({ sidebarOpen, onToggle }) => {
 
     const canSeeItem = (item) => {
         if (!item.roles) return true;
+        // La console plateforme n'est visible que du super-administrateur, même pour un administrateur
+        if (item.roles.includes('super_admin')) return userRoles.includes('super_admin');
         if (isAdmin) return true;
         return item.roles.some(requiredRole => userRoles.includes(requiredRole));
     };

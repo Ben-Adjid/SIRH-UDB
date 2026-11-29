@@ -65,7 +65,7 @@ class CheckInWindowTest extends TestCase
             'day_of_week' => $this->todayName(),
             'start_time' => $start,
             'end_time' => $end,
-            'status' => 'active',
+            'status' => 'scheduled',
             'type' => 'course',
             'is_archived' => false,
         ]);

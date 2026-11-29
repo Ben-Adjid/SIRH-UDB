@@ -64,7 +64,7 @@ class UfrTodayTest extends TestCase
             'day_of_week' => ['', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'][Carbon::now()->dayOfWeekIso],
             'start_time' => $start,
             'end_time' => $end,
-            'status' => 'active',
+            'status' => 'scheduled',
             'type' => 'course',
             'is_archived' => false,
         ]);
@@ -114,7 +114,7 @@ class UfrTodayTest extends TestCase
             'day_of_week' => ['', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'][Carbon::now()->dayOfWeekIso],
             'start_time' => '15:00:00',
             'end_time' => '16:00:00',
-            'status' => 'active',
+            'status' => 'scheduled',
             'type' => 'course',
             'is_archived' => false,
         ]);

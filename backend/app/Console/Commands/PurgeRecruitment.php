@@ -19,9 +19,18 @@ class PurgeRecruitment extends Command
     {
         $cutoff = now()->subMonths((int) $this->option('months'));
 
-        $deleted = JobApplication::where('status', 'rejected')
+        // Les fichiers CV sont supprimés avec les candidatures
+        $deleted = 0;
+        JobApplication::where('status', 'rejected')
             ->where('decided_at', '<', $cutoff)
-            ->delete();
+            ->get()
+            ->each(function (JobApplication $application) use (&$deleted) {
+                if ($application->cv_path) {
+                    \Illuminate\Support\Facades\Storage::disk('local')->delete($application->cv_path);
+                }
+                $application->delete();
+                $deleted++;
+            });
 
         $this->info("{$deleted} candidature(s) refusée(s) supprimée(s).");
         return self::SUCCESS;

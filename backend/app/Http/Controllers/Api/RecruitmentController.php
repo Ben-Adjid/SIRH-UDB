@@ -62,6 +62,7 @@ class RecruitmentController extends Controller
             'email' => 'required|email|max:255',
             'phone' => 'nullable|string|max:30',
             'cv_link' => 'nullable|url|max:500',
+            'cv' => 'nullable|file|mimes:pdf,doc,docx|max:5120',
             'motivation' => 'nullable|string|max:3000',
             'consent' => 'accepted',
         ]);
@@ -81,6 +82,7 @@ class RecruitmentController extends Controller
             'email' => $validated['email'],
             'phone' => $validated['phone'] ?? null,
             'cv_link' => $validated['cv_link'] ?? null,
+            'cv_path' => $request->file('cv') ? \Illuminate\Support\Facades\Storage::disk('local')->putFile('cv', $request->file('cv')) : null,
             'motivation' => $validated['motivation'] ?? null,
             'status' => 'received',
             'consent_at' => now(),
@@ -176,6 +178,18 @@ class RecruitmentController extends Controller
         return response()->json(['message' => 'Grille d\'évaluation enregistrée']);
     }
 
+    /** Téléchargement du CV (RH et administration uniquement, stockage privé). */
+    public function downloadCv(JobApplication $application)
+    {
+        if (!$application->cv_path || !\Illuminate\Support\Facades\Storage::disk('local')->exists($application->cv_path)) {
+            return response()->json(['message' => 'Aucun CV téléversé pour cette candidature.'], 404);
+        }
+
+        $extension = pathinfo($application->cv_path, PATHINFO_EXTENSION);
+        $name = 'CV-' . $application->reference . '.' . $extension;
+
+        return \Illuminate\Support\Facades\Storage::disk('local')->download($application->cv_path, $name);
+    }
     /** Candidatures d'une offre, avec la note pondérée sur 100. */
     public function applications(JobOffer $offer): JsonResponse
     {
@@ -195,6 +209,7 @@ class RecruitmentController extends Controller
                 'email' => $a->email,
                 'phone' => $a->phone,
                 'cv_link' => $a->cv_link,
+                'has_cv' => (bool) $a->cv_path,
                 'motivation' => $a->motivation,
                 'status' => $a->status,
                 'score' => $this->weightedScore($a, $criteria),

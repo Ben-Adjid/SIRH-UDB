@@ -11,7 +11,7 @@ class JobApplication extends Model
     public const STATUSES = ['received', 'shortlisted', 'interview', 'rejected', 'hired'];
 
     protected $fillable = [
-        'reference', 'job_offer_id', 'full_name', 'email', 'phone', 'cv_link', 'motivation',
+        'reference', 'job_offer_id', 'full_name', 'email', 'phone', 'cv_link', 'cv_path', 'motivation',
         'status', 'consent_at', 'hired_user_id', 'decided_at',
     ];
 

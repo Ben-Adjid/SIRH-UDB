@@ -54,7 +54,7 @@ class SurveillanceTest extends TestCase
             'day_of_week' => 'Lundi',
             'start_time' => '09:30:00',
             'end_time' => '11:00:00',
-            'status' => 'active',
+            'status' => 'scheduled',
             'is_archived' => false,
         ]);
 

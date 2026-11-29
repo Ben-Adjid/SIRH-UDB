@@ -52,7 +52,7 @@ class StudentDocumentsTest extends TestCase
                 'teacher_id' => $teacher->id, 'subject_id' => $subject->id, 'classroom_id' => Classroom::firstOrFail()->id,
                 'academic_year_id' => $this->yearId, 'level' => $level, 'semester' => 'S1', 'type' => 'course',
                 'start_date' => Carbon::today()->subMonth()->toDateString(), 'end_date' => Carbon::today()->addMonth()->toDateString(),
-                'day_of_week' => $day, 'start_time' => $start, 'end_time' => '11:00:00', 'status' => 'active', 'is_archived' => false,
+                'day_of_week' => $day, 'start_time' => $start, 'end_time' => '11:00:00', 'status' => 'scheduled', 'is_archived' => false,
             ]);
         }
     }

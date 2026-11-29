@@ -295,6 +295,8 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/applications/{application}/agreement', [App\Http\Controllers\Api\InternshipController::class, 'requestAgreement'])->middleware('throttle:30,1');
     });
     Route::middleware('role:admin|academic_manager')->patch('/internships/agreements/{agreement}/sign', [App\Http\Controllers\Api\InternshipController::class, 'signAgreement'])->middleware('throttle:30,1');
+    Route::get('/internships/agreements/{agreement}/document', [App\Http\Controllers\Api\InternshipAgreementDocument::class, 'show'])->middleware('throttle:30,1');
+    Route::middleware('role:student')->get('/student/agreements', [App\Http\Controllers\Api\InternshipAgreementDocument::class, 'studentAgreements'])->middleware('throttle:60,1');
 
     // ── RECRUTEMENT (admin, RH) ──
     Route::middleware('role:admin|hr_manager')->prefix('recruitment')->group(function () {
@@ -304,6 +306,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::put('/offers/{offer}/criteria', [App\Http\Controllers\Api\RecruitmentController::class, 'setCriteria'])->middleware('throttle:30,1');
         Route::get('/offers/{offer}/applications', [App\Http\Controllers\Api\RecruitmentController::class, 'applications'])->middleware('throttle:60,1');
         Route::put('/applications/{application}/scores', [App\Http\Controllers\Api\RecruitmentController::class, 'scoreApplication'])->middleware('throttle:60,1');
+        Route::get('/applications/{application}/cv', [App\Http\Controllers\Api\RecruitmentController::class, 'downloadCv'])->middleware('throttle:30,1');
         Route::patch('/applications/{application}/status', [App\Http\Controllers\Api\RecruitmentController::class, 'setStatus'])->middleware('throttle:60,1');
         Route::post('/applications/{application}/hire', [App\Http\Controllers\Api\RecruitmentController::class, 'hire'])->middleware('throttle:10,1');
     });

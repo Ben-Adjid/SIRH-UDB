@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import api from '../services/api';
 import toast from '../utils/toast';
+import { printConvention } from '../utils/print';
 import { Building2, Plus } from 'lucide-react';
 
 const LEVELS = ['', 'L1', 'L2', 'L3', 'M1', 'M2'];
@@ -174,6 +175,15 @@ const InternshipApplications = ({ offerId }) => {
         }
     };
 
+    const printAgreement = async (agreementId) => {
+        try {
+            const res = await api.get(`/internships/agreements/${agreementId}/document`);
+            if (!printConvention(res.data)) toast.error('Autorisez les fenêtres pop-up pour imprimer');
+        } catch (err) {
+            toast.error(err.response?.data?.message || 'Convention indisponible');
+        }
+    };
+
     const sign = async (agreementId) => {
         try {
             await api.patch(`/internships/agreements/${agreementId}/sign`);
@@ -207,6 +217,7 @@ const InternshipApplications = ({ offerId }) => {
                                     )}
                                     {a.status === 'accepted' && !a.agreement && <button type="button" onClick={() => requestAgreement(a.id)} className="px-2 py-1 rounded-lg border border-teal-200 text-teal-700 text-xs font-bold">Demander la convention</button>}
                                     {a.agreement?.status === 'requested' && <button type="button" onClick={() => sign(a.agreement.id)} className="px-2 py-1 rounded-lg bg-teal-600 text-white text-xs font-bold">Signer la convention</button>}
+                                    {a.agreement && <button type="button" onClick={() => printAgreement(a.agreement.id)} className="px-2 py-1 rounded-lg border border-slate-200 text-slate-600 text-xs font-bold">Imprimer</button>}
                                 </td>
                             </tr>
                         ))}

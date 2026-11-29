@@ -33,6 +33,7 @@ const ROUTE_META = {
     '/leaves':     { title: 'Congés & Absences',     sub: 'Demandes & suivi' },
     '/payroll':    { title: 'Honoraires',            sub: "États d'honoraire" },
     '/users':      { title: 'Comptes & Rôles',       sub: 'Gestion des accès' },
+    '/audit-logs': { title: 'Journal d\'audit',      sub: 'Traçabilité des actions' },
     '/documents':  { title: 'Documents',             sub: 'Pièces & justificatifs' },
     '/notifications': { title: 'Notifications',      sub: "Centre d'alertes" },
     '/profile':       { title: 'Mon Profil',         sub: 'Informations personnelles' },

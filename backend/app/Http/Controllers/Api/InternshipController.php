@@ -133,6 +133,7 @@ class InternshipController extends Controller
             'motivation' => $a->motivation,
             'status' => $a->status,
             'agreement' => $a->agreement ? [
+                'id' => $a->agreement->id,
                 'reference' => $a->agreement->reference,
                 'status' => $a->agreement->status,
             ] : null,

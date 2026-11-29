@@ -155,6 +155,23 @@ const OfferDetail = ({ offerId, ufrs }) => {
         }
     };
 
+    // Le CV est protégé par authentification : on le télécharge avec le jeton, puis on l'ouvre
+    const downloadCv = async (application) => {
+        try {
+            const res = await api.get(`/recruitment/applications/${application.id}/cv`, { responseType: 'blob' });
+            const url = URL.createObjectURL(res.data);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `CV-${application.reference}`;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 10000);
+        } catch (err) {
+            toast.error(err.response?.data?.message || 'Téléchargement impossible');
+        }
+    };
+
     const setStatus = async (applicationId, status) => {
         try {
             await api.patch(`/recruitment/applications/${applicationId}/status`, { status });
@@ -218,7 +235,8 @@ const OfferDetail = ({ offerId, ufrs }) => {
                                 <td className="px-4 py-3">
                                     <p className="font-semibold text-slate-800">{a.full_name}</p>
                                     <p className="text-xs text-slate-400">{a.reference} · {a.email}</p>
-                                    {a.cv_link && <a href={a.cv_link} target="_blank" rel="noreferrer" className="text-xs text-teal-600 underline">CV</a>}
+                                    {a.cv_link && <a href={a.cv_link} target="_blank" rel="noreferrer" className="block text-xs text-teal-600 underline">Lien CV</a>}
+                                    {a.has_cv && <button type="button" onClick={() => downloadCv(a)} className="block text-xs text-teal-600 underline">Télécharger le CV</button>}
                                     {a.motivation && <p className="mt-1 text-xs text-slate-500 max-w-xs">{a.motivation}</p>}
                                 </td>
                                 <td className="px-4 py-3 font-black text-slate-800">{a.score ?? '—'}</td>
