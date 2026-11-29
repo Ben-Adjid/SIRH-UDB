@@ -266,6 +266,24 @@ class AttendanceController extends Controller {
         }
     }
 
+    /**
+     * Compare un PIN saisi à la valeur stockée. Le PIN peut être stocké en clair (anciens enregistrements)
+     * ou haché (bcrypt). Un hachage n'est vérifié que s'il en est un : sinon Hash::check lèverait une erreur.
+     */
+    private function pinMatches(string $input, ?string $stored): bool
+    {
+        if ($stored === null || $stored === '') {
+            return false;
+        }
+        if (hash_equals((string) $stored, $input)) {
+            return true;
+        }
+        if (str_starts_with((string) $stored, '$2y$') || str_starts_with((string) $stored, '$2b$')) {
+            return Hash::check($input, $stored);
+        }
+        return false;
+    }
+
     public function checkIn(Request $request): JsonResponse {
         try {
             $user = auth()->user();
@@ -303,12 +321,12 @@ class AttendanceController extends Controller {
         if ($tempPin && $pinInput === (string) $tempPin) {
             $pinValid = true;
         } elseif ($teacher->pin_code) {
-            if ($pinInput === (string) $teacher->pin_code || Hash::check($pinInput, $teacher->pin_code)) {
+            if ($this->pinMatches($pinInput, $teacher->pin_code)) {
                 $pinValid = true;
             }
         }
         if (!$pinValid && $user->attendance_pin) {
-            if ($pinInput === (string) $user->attendance_pin || Hash::check($pinInput, $user->attendance_pin)) {
+            if ($this->pinMatches($pinInput, $user->attendance_pin)) {
                 $pinValid = true;
             }
         }
