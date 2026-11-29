@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import api from '../services/api';
 import toast from '../utils/toast';
+import { openPrintWindow } from '../utils/print';
+import { escapeHtml } from '../utils/escape';
 import { CheckCircle2, AlertTriangle, GraduationCap, Send } from 'lucide-react';
 
 const LEVELS = ['L1', 'L2', 'L3', 'M1', 'M2'];
@@ -9,6 +11,51 @@ const REENROLL_STATUS = {
     submitted: { label: 'En attente', badge: 'bg-amber-50 text-amber-700 border-amber-200' },
     approved: { label: 'Validée', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
     rejected: { label: 'Refusée', badge: 'bg-red-50 text-red-700 border-red-200' },
+};
+
+const Timetable = () => {
+    const [state, setState] = useState(null);
+
+    const load = useCallback(async () => {
+        try {
+            const res = await api.get('/student/timetable');
+            setState(res.data);
+        } catch {
+            setState({ days: [], data: [], academic_year: null });
+        }
+    }, []);
+
+    // Chargement initial : les données arrivent après un await
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    useEffect(() => { load(); }, [load]);
+
+    if (!state) return null;
+
+    return (
+        <div className="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm">
+            <h2 className="text-lg font-black text-slate-800">Emploi du temps {state.academic_year && <span className="text-sm font-semibold text-slate-400">· {state.academic_year}</span>}</h2>
+            {state.data.length === 0 ? (
+                <p className="mt-2 text-sm text-slate-400">Aucun cours publié pour votre niveau.</p>
+            ) : (
+                <div className="mt-4 grid gap-4 md:grid-cols-2">
+                    {state.days.filter((d) => state.data.some((c) => c.day === d)).map((day) => (
+                        <div key={day}>
+                            <p className="text-xs font-bold uppercase tracking-wider text-teal-700">{day}</p>
+                            <ul className="mt-2 space-y-2">
+                                {state.data.filter((c) => c.day === day).map((c, i) => (
+                                    <li key={`${day}-${i}`} className="rounded-xl border border-slate-100 px-3 py-2 text-sm">
+                                        <span className="font-mono text-xs text-slate-500">{c.start_time}–{c.end_time}</span>
+                                        <p className="font-semibold text-slate-800">{c.subject}</p>
+                                        <p className="text-xs text-slate-500">{c.teacher || '—'} · {c.room || '—'}</p>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))}
+                </div>
+            )}
+        </div>
+    );
 };
 
 const Internships = () => {
@@ -135,6 +182,36 @@ const StudentSpace = () => {
         }
     };
 
+    const printCertificate = async () => {
+        try {
+            const res = await api.get('/student/documents/enrollment-certificate');
+            const c = res.data;
+            const ok = openPrintWindow('Attestation de scolarité', `
+                <h1>Attestation de scolarité</h1>
+                <p>Le responsable de la scolarité atteste que <strong>${escapeHtml(c.student.name)}</strong>,
+                matricule <strong>${escapeHtml(c.student.matricule)}</strong>, est régulièrement inscrit(e)
+                en <strong>${escapeHtml(c.student.level)}</strong>${c.student.ufr ? ` à l'${escapeHtml(c.student.ufr)}` : ''}
+                pour l'année universitaire <strong>${escapeHtml(c.academic_year)}</strong>.</p>
+                <p class="muted">Délivrée le ${escapeHtml(c.issued_at)}.</p>`);
+            if (!ok) toast.error('Autorisez les fenêtres pop-up pour imprimer');
+        } catch (err) {
+            toast.error(err.response?.data?.message || 'Attestation indisponible');
+        }
+    };
+
+    const printTranscript = () => {
+        const grades = data.grades;
+        const rows = ['S1', 'S2'].flatMap((sem) => (grades.semesters[sem]?.subjects || []).map((s) => `
+            <tr><td>${escapeHtml(sem)}</td><td>${escapeHtml(s.subject)}</td><td>${escapeHtml(s.credits)}</td><td>${escapeHtml(s.score)} / 20</td></tr>`));
+        const ok = openPrintWindow('Relevé de notes', `
+            <h1>Relevé de notes · ${escapeHtml(grades.academic_year || '')}</h1>
+            <p><strong>${escapeHtml(data.student.name)}</strong> · matricule ${escapeHtml(data.student.matricule)} · ${escapeHtml(data.student.level)}</p>
+            <table><thead><tr><th>Semestre</th><th>Matière</th><th>Crédits</th><th>Note</th></tr></thead><tbody>${rows.join('')}</tbody></table>
+            <p><strong>Moyenne générale : ${escapeHtml(grades.overall ?? '—')} / 20</strong></p>
+            <p class="muted">Seules les notes publiées par la scolarité figurent sur ce relevé.</p>`);
+        if (!ok) toast.error('Autorisez les fenêtres pop-up pour imprimer');
+    };
+
     if (loading) return <p className="p-8 text-center text-sm text-slate-400">Chargement…</p>;
     if (error) return <p className="p-8 text-center text-sm text-red-600">{error}</p>;
 
@@ -208,6 +285,13 @@ const StudentSpace = () => {
                     <p className="mt-2 text-sm text-slate-500">Les réinscriptions ne sont pas ouvertes pour le moment.</p>
                 )}
             </div>
+
+            <div className="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm flex flex-wrap gap-3">
+                <button type="button" onClick={printCertificate} className="px-4 py-2 rounded-xl border border-teal-200 text-teal-700 text-sm font-bold hover:bg-teal-50">Attestation de scolarité</button>
+                <button type="button" onClick={printTranscript} disabled={data.grades?.overall == null} className="px-4 py-2 rounded-xl border border-teal-200 text-teal-700 text-sm font-bold hover:bg-teal-50 disabled:opacity-50">Relevé de notes</button>
+            </div>
+
+            <Timetable />
 
             <Convocations />
 

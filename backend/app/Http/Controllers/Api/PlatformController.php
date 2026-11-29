@@ -139,6 +139,40 @@ class PlatformController extends Controller
         return response()->json(['message' => $activating ? 'Compte réactivé' : 'Compte désactivé', 'status' => $user->status]);
     }
 
+    /** Fenêtres de pointage : minutes avant le cours et tolérance de retard. */
+    public function attendanceWindow(): JsonResponse
+    {
+        return response()->json([
+            'check_in_early_minutes' => (int) AppSetting::get('attendance.check_in_early_minutes', '15'),
+            'late_threshold_minutes' => (int) AppSetting::get('attendance.late_threshold_minutes', '15'),
+        ]);
+    }
+
+    public function updateAttendanceWindow(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'check_in_early_minutes' => 'required|integer|min:0|max:120',
+            'late_threshold_minutes' => 'required|integer|min:0|max:120',
+        ]);
+
+        $before = ['check_in_early_minutes' => AppSetting::get('attendance.check_in_early_minutes', '15'), 'late_threshold_minutes' => AppSetting::get('attendance.late_threshold_minutes', '15')];
+        AppSetting::put('attendance.check_in_early_minutes', (string) $validated['check_in_early_minutes']);
+        AppSetting::put('attendance.late_threshold_minutes', (string) $validated['late_threshold_minutes']);
+
+        AuditLog::create([
+            'user_id' => $request->user()->id,
+            'action' => 'update',
+            'model' => 'attendance_window',
+            'model_id' => null,
+            'old_values' => $before,
+            'new_values' => $validated,
+            'ip_address' => $request->ip(),
+            'user_agent' => substr((string) $request->userAgent(), 0, 255),
+        ]);
+
+        return response()->json(['message' => 'Fenêtres de pointage mises à jour', 'window' => $validated]);
+    }
+
     /** Indicateurs globaux de l'instance. */
     public function overview(): JsonResponse
     {

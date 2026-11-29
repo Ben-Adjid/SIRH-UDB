@@ -308,6 +308,12 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/applications/{application}/hire', [App\Http\Controllers\Api\RecruitmentController::class, 'hire'])->middleware('throttle:10,1');
     });
 
+    // ── FENÊTRES DE POINTAGE (paramétrables par le super-admin) ──
+    Route::middleware('role:super_admin')->group(function () {
+        Route::get('/platform/attendance-window', [App\Http\Controllers\Api\PlatformController::class, 'attendanceWindow'])->middleware('throttle:30,1');
+        Route::put('/platform/attendance-window', [App\Http\Controllers\Api\PlatformController::class, 'updateAttendanceWindow'])->middleware('throttle:10,1');
+    });
+
     // ── CONFORMITÉ ET PILOTAGE ──
     Route::get('/me/personal-data', [App\Http\Controllers\Api\ComplianceController::class, 'personalData'])->middleware('throttle:10,1');
     Route::middleware('role:admin|executive')->get('/compliance/absenteeism-alerts', [App\Http\Controllers\Api\ComplianceController::class, 'absenteeismAlerts'])->middleware('throttle:30,1');
@@ -353,6 +359,8 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // ── ÉTUDIANTS, SCOLARITÉ & RÉINSCRIPTIONS ──
     Route::middleware('role:student')->group(function () {
+        Route::get('/student/timetable', [App\Http\Controllers\Api\StudentController::class, 'timetable'])->middleware('throttle:60,1');
+        Route::get('/student/documents/enrollment-certificate', [App\Http\Controllers\Api\StudentController::class, 'enrollmentCertificate'])->middleware('throttle:20,1');
         Route::get('/student/me', [App\Http\Controllers\Api\StudentController::class, 'me'])->middleware('throttle:60,1');
         Route::post('/student/reenrollments', [App\Http\Controllers\Api\ReenrollmentController::class, 'store'])->middleware('throttle:5,1');
     });

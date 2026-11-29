@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\AppSetting;
 use App\Models\Attendance;
 use App\Models\Teacher;
 use App\Models\AuditLog;
@@ -21,6 +22,17 @@ class AttendanceController extends Controller {
 
     const LATE_THRESHOLD_MINUTES = 15;
     const CHECK_IN_EARLY_MINUTES = 15;
+
+    // Valeurs par défaut ; la console plateforme peut les modifier (clés app_settings)
+    private function checkInEarlyMinutes(): int
+    {
+        return (int) AppSetting::get('attendance.check_in_early_minutes', (string) self::CHECK_IN_EARLY_MINUTES);
+    }
+
+    private function lateThresholdMinutes(): int
+    {
+        return (int) AppSetting::get('attendance.late_threshold_minutes', (string) self::LATE_THRESHOLD_MINUTES);
+    }
 
     private function getOrCreateTeacher(User $user): ?Teacher
     {
@@ -325,8 +337,8 @@ class AttendanceController extends Controller {
             foreach ($schedulesToday as $sch) {
                 $start = Carbon::createFromTimeString($sch->start_time);
                 $end = Carbon::createFromTimeString($sch->end_time);
-                $allowedStart = $start->copy()->subMinutes(self::CHECK_IN_EARLY_MINUTES);
-                $allowedEnd = $end->copy()->addMinutes(self::LATE_THRESHOLD_MINUTES);
+                $allowedStart = $start->copy()->subMinutes($this->checkInEarlyMinutes());
+                $allowedEnd = $end->copy()->addMinutes($this->lateThresholdMinutes());
                 $timeWindows[] = $allowedStart->format('H:i') . ' - ' . $allowedEnd->format('H:i');
             }
             $validTimes = implode(', ', $timeWindows);
@@ -339,7 +351,7 @@ class AttendanceController extends Controller {
         }
 
         $scheduleStart = Carbon::parse($schedule->start_time);
-        $windowStart = $scheduleStart->copy()->subMinutes(self::CHECK_IN_EARLY_MINUTES);
+        $windowStart = $scheduleStart->copy()->subMinutes($this->checkInEarlyMinutes());
 
         if ($now->lt($windowStart)) {
             $exists = Attendance::where('user_id', $user->id)
@@ -388,7 +400,7 @@ class AttendanceController extends Controller {
             $notes = null;
 
             $scheduleStart = Carbon::parse($schedule->start_time);
-            $lateThreshold = $scheduleStart->copy()->addMinutes(self::LATE_THRESHOLD_MINUTES);
+            $lateThreshold = $scheduleStart->copy()->addMinutes($this->lateThresholdMinutes());
             if ($now->gt($lateThreshold)) {
                 $status = 'late';
                 $notes = 'Retard auto — cours prévu à ' . $schedule->start_time . ', arrivée à ' . $now->format('H:i');
@@ -933,8 +945,8 @@ class AttendanceController extends Controller {
                         'start_time' => $schedule->start_time,
                         'end_time' => $schedule->end_time,
                         // Fenêtre de pointage calculée côté serveur (source unique de vérité)
-                        'check_in_from' => Carbon::createFromTimeString($schedule->start_time)->subMinutes(self::CHECK_IN_EARLY_MINUTES)->format('H:i'),
-                        'check_in_until' => Carbon::createFromTimeString($schedule->end_time)->addMinutes(self::LATE_THRESHOLD_MINUTES)->format('H:i'),
+                        'check_in_from' => Carbon::createFromTimeString($schedule->start_time)->subMinutes($this->checkInEarlyMinutes())->format('H:i'),
+                        'check_in_until' => Carbon::createFromTimeString($schedule->end_time)->addMinutes($this->lateThresholdMinutes())->format('H:i'),
                         'check_in_time' => $att?->check_in_time,
                         'check_out_time' => $att?->check_out_time,
                         'status' => $att?->status ?? null,
@@ -1402,7 +1414,7 @@ class AttendanceController extends Controller {
         $courses = $schedules->map(function (Schedule $schedule) use ($attendances, $now, $today) {
             $att = $attendances->get($schedule->id);
             $end = Carbon::parse($today->toDateString() . ' ' . $schedule->end_time);
-            $lateLimit = Carbon::parse($today->toDateString() . ' ' . $schedule->start_time)->addMinutes(self::LATE_THRESHOLD_MINUTES);
+            $lateLimit = Carbon::parse($today->toDateString() . ' ' . $schedule->start_time)->addMinutes($this->lateThresholdMinutes());
 
             if ($att?->check_in_time) {
                 $status = $att->status === 'late' ? 'late' : 'present';
@@ -1465,8 +1477,8 @@ class AttendanceController extends Controller {
         foreach ($schedules as $schedule) {
             $start = Carbon::createFromTimeString($schedule->start_time);
             $end = Carbon::createFromTimeString($schedule->end_time);
-            $allowedStart = $start->copy()->subMinutes(self::CHECK_IN_EARLY_MINUTES);
-            $allowedEnd = $end->copy()->addMinutes(self::LATE_THRESHOLD_MINUTES);
+            $allowedStart = $start->copy()->subMinutes($this->checkInEarlyMinutes());
+            $allowedEnd = $end->copy()->addMinutes($this->lateThresholdMinutes());
             if ($now->gte($allowedStart) && $now->lte($allowedEnd)) {
                 return $schedule;
             }

@@ -12,11 +12,13 @@ const Platform = () => {
     const [admins, setAdmins] = useState([]);
     const [newAdmin, setNewAdmin] = useState(EMPTY_ADMIN);
     const [saving, setSaving] = useState(false);
+    const [windowForm, setWindowForm] = useState({ check_in_early_minutes: 15, late_threshold_minutes: 15 });
 
     const load = useCallback(async () => {
         try {
-            const [ov, ad] = await Promise.all([api.get('/platform/overview'), api.get('/platform/admins')]);
+            const [ov, ad, win] = await Promise.all([api.get('/platform/overview'), api.get('/platform/admins'), api.get('/platform/attendance-window')]);
             setOverview(ov.data);
+            setWindowForm({ check_in_early_minutes: win.data.check_in_early_minutes, late_threshold_minutes: win.data.late_threshold_minutes });
             setForm({ ...EMPTY_ESTABLISHMENT, ...ov.data.establishment });
             setAdmins(ad.data.data);
         } catch (err) {
@@ -29,6 +31,19 @@ const Platform = () => {
     const firstError = (err, fallback) => {
         const errors = err.response?.data?.errors;
         return errors ? Object.values(errors)[0][0] : (err.response?.data?.message || fallback);
+    };
+
+    const saveWindow = async (e) => {
+        e.preventDefault();
+        setSaving(true);
+        try {
+            await api.put('/platform/attendance-window', windowForm);
+            toast.success('Fenêtres de pointage mises à jour');
+        } catch (err) {
+            toast.error(firstError(err, 'Enregistrement impossible'));
+        } finally {
+            setSaving(false);
+        }
     };
 
     const saveEstablishment = async (e) => {
@@ -90,7 +105,25 @@ const Platform = () => {
                 </div>
             )}
 
-            <form onSubmit={saveEstablishment} className="bg-white rounded-2xl border border-slate-100 shadow-sm p-6 space-y-4">
+            <form onSubmit={saveWindow} className="bg-white rounded-2xl border border-slate-100 shadow-sm p-6 space-y-4">
+                <h2 className="font-black text-slate-800">Fenêtres de pointage</h2>
+                <p className="text-xs text-slate-500">Un enseignant peut pointer à partir de X minutes avant son cours et jusqu'à la fin de celui-ci plus Y minutes. Au-delà de Y, le pointage est refusé.</p>
+                <div className="grid sm:grid-cols-2 gap-3">
+                    <label className="block text-sm">
+                        <span className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Minutes avant le cours (X)</span>
+                        <input type="number" min="0" max="120" value={windowForm.check_in_early_minutes} onChange={(e) => setWindowForm({ ...windowForm, check_in_early_minutes: Number(e.target.value) })} className={inputClass} />
+                    </label>
+                    <label className="block text-sm">
+                        <span className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Tolérance après la fin (Y)</span>
+                        <input type="number" min="0" max="120" value={windowForm.late_threshold_minutes} onChange={(e) => setWindowForm({ ...windowForm, late_threshold_minutes: Number(e.target.value) })} className={inputClass} />
+                    </label>
+                </div>
+                <button type="submit" disabled={saving} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-teal-600 text-white font-bold hover:bg-teal-700 disabled:opacity-60">
+                    <Save size={16} /> Enregistrer les fenêtres
+                </button>
+            </form>
+
+            <form onSubmit={saveEstablishment}className="bg-white rounded-2xl border border-slate-100 shadow-sm p-6 space-y-4">
                 <h2 className="flex items-center gap-2 font-black text-slate-800"><Building2 size={18} className="text-teal-600" /> Identité de l'établissement</h2>
                 <p className="text-xs text-slate-500">Ce nom s'affiche sur l'accueil, la connexion et les documents.</p>
                 <div className="grid sm:grid-cols-2 gap-3">

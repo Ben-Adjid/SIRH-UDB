@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\AcademicYear;
 use App\Models\CourseGrade;
+use App\Models\Schedule;
 use App\Models\Student;
 use App\Services\UserCreationService;
 use Illuminate\Http\JsonResponse;
@@ -168,6 +169,72 @@ class StudentController extends Controller
             $credits += $weight;
         }
         return $credits > 0 ? round($weighted / $credits, 2) : null;
+    }
+
+    /** Emploi du temps hebdomadaire : cours du niveau et de l'UFR de l'étudiant, année active. */
+    public function timetable(): JsonResponse
+    {
+        $student = Student::where('user_id', auth()->id())->first();
+        if (!$student) {
+            return response()->json(['message' => 'Aucune fiche étudiant liée à ce compte.'], 404);
+        }
+
+        $year = AcademicYear::where('is_active', true)->first();
+        $days = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
+
+        $courses = Schedule::with(['subject', 'teacher.user', 'classroom'])
+            ->where('type', 'course')
+            ->where('is_archived', false)
+            ->where('level', $student->level)
+            ->when($year, fn($q) => $q->where('academic_year_id', $year->id))
+            ->whereHas('subject', fn($q) => $q->where('ufr_id', $student->ufr_id))
+            ->get()
+            ->map(fn($s) => [
+                'day' => $s->day_of_week,
+                'start_time' => substr((string) $s->start_time, 0, 5),
+                'end_time' => substr((string) $s->end_time, 0, 5),
+                'subject' => $s->subject?->name,
+                'teacher' => $s->teacher?->user?->name,
+                'room' => $s->classroom?->name,
+            ])
+            ->sortBy([['day', 'asc'], ['start_time', 'asc']])
+            ->values();
+
+        return response()->json([
+            'academic_year' => $year?->name,
+            'days' => $days,
+            'data' => $courses,
+        ]);
+    }
+
+    /** Attestation de scolarité : disponible une fois la réinscription validée pour l'année active. */
+    public function enrollmentCertificate(): JsonResponse
+    {
+        $student = Student::with(['user', 'ufr'])->where('user_id', auth()->id())->first();
+        if (!$student) {
+            return response()->json(['message' => 'Aucune fiche étudiant liée à ce compte.'], 404);
+        }
+
+        $year = AcademicYear::where('is_active', true)->first();
+        $enrolled = $year && $student->reenrollments()
+            ->where('academic_year_id', $year->id)
+            ->where('status', 'approved')
+            ->exists();
+
+        if (!$enrolled) {
+            return response()->json(['message' => 'Attestation indisponible : réinscription non validée pour l\'année en cours.'], 422);
+        }
+
+        return response()->json([
+            'student' => [
+                'name' => $student->user?->name,
+                'matricule' => $student->matricule,
+                'level' => $student->level,
+                'ufr' => $student->ufr?->name,
+            ],
+            'academic_year' => $year->name,
+            'issued_at' => now()->toDateString(),
+        ]);
     }
 
     /** Mise à jour de la situation financière (saisie manuelle, sans paiement en ligne). */
