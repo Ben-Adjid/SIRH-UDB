@@ -63,5 +63,7 @@ return [
         'decision' => 'la décision',
         'note' => 'la note',
         'description_incident' => 'la description',
+        'file' => 'le fichier',
+        'type' => 'le type',
     ],
 ];

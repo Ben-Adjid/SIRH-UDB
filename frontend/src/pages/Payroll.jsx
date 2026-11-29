@@ -218,6 +218,17 @@ const Payroll = () => {
         }
     }, [refreshAll]);
 
+    // Brouillon : la paie doit être calculée avant d'être validée
+    const handleCalculateDraft = useCallback(async (p) => {
+        try {
+            await api.post('/payroll/calculate', { teacher_id: p.teacher_id, month: p.month, year: p.year });
+            toast.success('Paie calculée');
+            await refreshAll();
+        } catch (error) {
+            toast.error(error?.response?.data?.message || 'Calcul impossible');
+        }
+    }, [refreshAll]);
+
     const handleMarkAsPaid = useCallback(async (id) => {
         try {
             await api.post(`/payroll/${id}/mark-as-paid`);
@@ -325,6 +336,12 @@ const Payroll = () => {
 
                     {(isAccountant || isTeacher) && (
                         <div className="mt-3 flex items-center gap-2">
+                            {isAccountant && p.status === 'draft' && (
+                                <button onClick={() => handleCalculateDraft(p)}
+                                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold bg-amber-50 text-amber-700 hover:bg-amber-600 hover:text-white transition-colors">
+                                    Calculer
+                                </button>
+                            )}
                             {isAccountant && p.status === 'calculated' && (
                                 <button onClick={() => setShowConfirm({ isOpen: true, action: 'validate', payroll: p })}
                                     className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold bg-teal-50 text-teal-700 hover:bg-teal-600 hover:text-white transition-colors">
