@@ -15,7 +15,6 @@ import toast from '../utils/toast';
 import SimpleChart from '../components/SimpleChart';
 import { getPrimaryRole, ROLE_LABELS } from '../utils/roles';
 import { MONTH_NAMES } from '../utils/constants';
-import { escapeHtml } from '../utils/escape';
 import useAnimatedNumber from '../hooks/useAnimatedNumber';
 import { SkeletonCard, SkeletonChart } from '../components/Skeleton';
 
@@ -336,34 +335,6 @@ const Dashboard = () => {
             <div className={`h-full rounded-full ${color} transition-all duration-700`} style={{ width: max > 0 ? `${Math.min((val / max) * 100, 100)}%` : '0%' }}></div>
         </div>
     );
-
-    const handleDownloadPayslip = async () => {
-        try {
-            if (!stats?.last_payslip?.id) return;
-            const response = await api.get(`/payroll/${stats.last_payslip.id}`);
-            const data = response.data;
-            const monthNames = MONTH_NAMES;
-            const esc = escapeHtml;
-            const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Honoraire ${esc(monthNames[data.month])}/${esc(String(data.year))}</title>
-            <style>@media print{body{margin:0;}@page{size:A4;margin:15mm;}}body{font-family:system-ui,sans-serif;padding:40px;max-width:700px;margin:0 auto;}
-            .h{border-bottom:3px solid #0d9488;padding-bottom:16px;margin-bottom:20px;}.h h1{font-size:20px;color:#0d9488;}
-            table{width:100%;border-collapse:collapse;margin:12px 0;}th{background:#f1f5f9;padding:8px;text-align:left;font-size:12px;}
-            td{padding:8px;border-bottom:1px solid #e2e8f0;font-size:13px;}.r{text-align:right;}.net{font-size:18px;font-weight:800;color:#0d9488;text-align:right;margin-top:16px;}
-            .btn{margin-top:24px;text-align:center;}button{padding:10px 24px;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;}
-            @media print{.btn{display:none;}}</style></head><body>
-            <div class="h"><h1>Université Dakar Bourguiba</h1><p style="color:#64748b;font-size:12px;">État d'Honoraire - ${esc(monthNames[data.month])}/${esc(String(data.year))}</p></div>
-            <p><strong>Enseignant:</strong> ${esc(data.teacher?.user?.name || 'N/A')} | <strong>Matricule:</strong> ${esc(data.teacher?.employee_id || 'N/A')}</p>
-            <table><thead><tr><th>Description</th><th class="r">Montant</th></tr></thead><tbody>
-            ${(data.details||[]).map(d=>'<tr><td>'+esc(d.description)+'</td><td class="r" style="color:'+(d.type==='earning'?'#16a34a':'#dc2626')+'">'+(d.type==='deduction'?'-':'')+esc(Number(d.amount).toLocaleString('fr-FR',{minimumFractionDigits:2}))+' F</td></tr>').join('')}
-            </tbody></table>
-            <div style="display:flex;justify-content:space-between;font-size:13px;margin-top:12px;"><span>Brut: ${esc(Number(data.gross_salary || 0).toLocaleString('fr-FR',{minimumFractionDigits:2}))} F</span><span>Retenues: ${esc(Number(data.deductions || 0).toLocaleString('fr-FR',{minimumFractionDigits:2}))} F</span></div>
-            <div class="net">Net à payer: ${esc(Number(data.net_salary || 0).toLocaleString('fr-FR',{minimumFractionDigits:2}))} F</div>
-            <div class="btn"><button onclick="window.print()">Imprimer / PDF</button> <button onclick="window.close()">Fermer</button></div>
-            </body></html>`;
-            const w = window.open('', '_blank');
-            if (w) { w.document.write(html); w.document.close(); toast.success('Honoraire ouvert'); }
-        } catch { toast.error("Erreur de téléchargement de l'honoraire"); }
-    };
 
     // Afficher le chargement
     if (loading) return (

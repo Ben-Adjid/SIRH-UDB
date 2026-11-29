@@ -1,24 +1,6 @@
 import { create } from 'zustand';
 import api from '../services/api';
 
-function parseTokenPayload(token) {
-    try {
-        const base64 = token.split('.')[1];
-        if (!base64) return null;
-        const payload = JSON.parse(atob(base64));
-        return payload;
-    } catch {
-        return null;
-    }
-}
-
-function isTokenValid(token) {
-    if (!token) return false;
-    const payload = parseTokenPayload(token);
-    if (!payload || !payload.exp) return false;
-    return payload.exp * 1000 > Date.now();
-}
-
 function loadStoredAuth() {
     try {
         const token = localStorage.getItem('token');

@@ -1,0 +1,15 @@
+{
+  "name": "SIRH - Ressources humaines de l'établissement",
+  "short_name": "SIRH",
+  "description": "Pointage, emplois du temps, notes, examens et espace étudiant",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f0fdfa",
+  "theme_color": "#0d9488",
+  "icons": [
+    { "src": "/logo.jpg", "sizes": "512x512", "type": "image/jpeg", "purpose": "any" }
+  ]
+}

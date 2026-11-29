@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import useAuthStore from '../store/authStore';
+import useEstablishment from '../hooks/useEstablishment';
 import toast from '../utils/toast';
 import { Lock, Mail, ArrowRight, ArrowLeft, Eye, EyeOff, ShieldCheck, Clock, Calendar } from 'lucide-react';
 
@@ -13,6 +14,7 @@ const HIGHLIGHTS = [
 ];
 
 const Login = () => {
+    const establishment = useEstablishment();
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
@@ -63,9 +65,9 @@ const Login = () => {
                         <div className="w-16 h-16 rounded-2xl overflow-hidden bg-white shadow-lg mb-6">
                             <img src="/logo.jpg" alt="Logo UDB" className="w-full h-full object-cover" />
                         </div>
-                        <h2 className="text-3xl font-black leading-tight">Bienvenue sur le SIRH de l'UDB</h2>
+                        <h2 className="text-3xl font-black leading-tight">Bienvenue sur le SIRH de {establishment.short_name}</h2>
                         <p className="mt-3 text-teal-50/90 text-sm leading-relaxed">
-                            Le système d'information des ressources humaines de l'Université Dakar Bourguiba.
+                            Le système d'information des ressources humaines de {establishment.name}.
                         </p>
                     </div>
                     <ul className="space-y-4">
@@ -84,7 +86,7 @@ const Login = () => {
                 <div className="p-8 sm:p-10 flex flex-col justify-center">
                     <div className="md:hidden flex items-center gap-3 mb-6">
                         <img src="/logo.jpg" alt="Logo UDB" className="w-12 h-12 rounded-xl object-cover" />
-                        <span className="text-lg font-black text-slate-800">SIRH UDB</span>
+                        <span className="text-lg font-black text-slate-800">SIRH {establishment.short_name}</span>
                     </div>
 
                     <h1 className="text-2xl sm:text-3xl font-black text-slate-800">Connexion</h1>
@@ -160,7 +162,7 @@ const Login = () => {
                     </Link>
 
                     <p className="mt-8 text-xs text-slate-400">
-                        &copy; {new Date().getFullYear()} Université Dakar Bourguiba
+                        &copy; {new Date().getFullYear()} {establishment.name}
                     </p>
                 </div>
             </div>

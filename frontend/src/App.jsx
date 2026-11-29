@@ -37,6 +37,11 @@ const UfrToday = lazy(() => import('./pages/UfrToday'));
 const Notes = lazy(() => import('./pages/Notes'));
 const Direction = lazy(() => import('./pages/Direction'));
 const Examens = lazy(() => import('./pages/Examens'));
+const Platform = lazy(() => import('./pages/Platform'));
+const Recrutement = lazy(() => import('./pages/Recrutement'));
+const Carrieres = lazy(() => import('./pages/Carrieres'));
+const Stages = lazy(() => import('./pages/Stages'));
+const Surveillance = lazy(() => import('./pages/Surveillance'));
 const StudentSpace = lazy(() => import('./pages/StudentSpace'));
 const Scolarite = lazy(() => import('./pages/Scolarite'));
 
@@ -54,6 +59,7 @@ const NavigateSetter = () => {
 
 const DashboardGate = () => {
     const user = useAuthStore((state) => state.user);
+    if (hasAnyRole(user, ['super_admin'])) return <Navigate to="/plateforme" replace />;
     if (hasAnyRole(user, ['student'])) return <Navigate to="/student" replace />;
     if (hasAnyRole(user, ['executive']) && !hasAnyRole(user, ['admin'])) return <Navigate to="/direction" replace />;
     return <Dashboard />;
@@ -88,6 +94,7 @@ function AppContent() {
             <ErrorBoundary>
             <Suspense fallback={<PageLoader />}>
             <Routes>
+                <Route path="/carrieres" element={<Carrieres />} />
                 <Route path="/login" element={<GuestRoute><Login /></GuestRoute>} />
                 <Route path="/forgot-password" element={<GuestRoute><ForgotPassword /></GuestRoute>} />
                 <Route path="/reset-password" element={<ResetPassword />} />
@@ -110,6 +117,10 @@ function AppContent() {
                     <Route path="/homeworks" element={<ProtectedRoute allowedRoles={['admin', 'academic_manager', 'teacher', 'hr_manager']}><Homeworks /></ProtectedRoute>} />
                     <Route path="/attendance" element={<ProtectedRoute allowedRoles={['admin', 'hr_manager', 'teacher', 'accountant', 'academic_manager']}><Attendance /></ProtectedRoute>} />
                     <Route path="/notes" element={<ProtectedRoute allowedRoles={['admin', 'academic_manager', 'teacher']}><Notes /></ProtectedRoute>} />
+                    <Route path="/plateforme" element={<ProtectedRoute allowedRoles={['super_admin']}><Platform /></ProtectedRoute>} />
+                    <Route path="/recrutement" element={<ProtectedRoute allowedRoles={['admin', 'hr_manager']}><Recrutement /></ProtectedRoute>} />
+                    <Route path="/stages" element={<ProtectedRoute allowedRoles={['admin', 'hr_manager', 'academic_manager']}><Stages /></ProtectedRoute>} />
+                    <Route path="/surveillance" element={<ProtectedRoute><Surveillance /></ProtectedRoute>} />
                     <Route path="/examens" element={<ProtectedRoute><Examens /></ProtectedRoute>} />
                     <Route path="/direction" element={<ProtectedRoute allowedRoles={['admin', 'executive']}><Direction /></ProtectedRoute>} />
                     <Route path="/student" element={<ProtectedRoute allowedRoles={['student']}><StudentSpace /></ProtectedRoute>} />

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import useAuthStore from '../store/authStore';
+import useEstablishment from '../hooks/useEstablishment';
 import { ArrowRight, Clock, Calendar, Users, Wallet, BookOpen, ShieldCheck } from 'lucide-react';
 
 const MODULES = [
@@ -12,6 +13,7 @@ const MODULES = [
 ];
 
 const Home = () => {
+    const establishment = useEstablishment();
     const { isAuthenticated, user } = useAuthStore();
     const firstName = user?.name?.split(' ')[0];
 
@@ -22,7 +24,7 @@ const Home = () => {
                 <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
                     <Link to="/" className="flex items-center gap-3">
                         <img src="/logo.jpg" alt="Logo UDB" className="w-10 h-10 rounded-xl object-cover" />
-                        <span className="font-black tracking-tight">SIRH <span className="text-teal-600">UDB</span></span>
+                        <span className="font-black tracking-tight">SIRH <span className="text-teal-600">{establishment.short_name}</span></span>
                     </Link>
                     {isAuthenticated ? (
                         <Link to="/dashboard" className="px-4 py-2 rounded-xl bg-teal-600 text-white text-sm font-bold hover:bg-teal-700 transition-colors">
@@ -40,7 +42,7 @@ const Home = () => {
             <section className="max-w-6xl mx-auto px-6 pt-16 pb-20 grid lg:grid-cols-2 gap-12 items-center">
                 <div>
                     <p className="inline-block px-3 py-1 rounded-full bg-teal-100 text-teal-700 text-xs font-bold uppercase tracking-widest">
-                        Université Dakar Bourguiba
+                        {establishment.name}
                     </p>
                     <h1 className="mt-5 text-4xl sm:text-5xl font-black leading-tight">
                         {isAuthenticated && firstName ? `Bonjour ${firstName},` : 'Gérez les ressources humaines'}
@@ -96,7 +98,7 @@ const Home = () => {
             </section>
 
             <footer className="border-t border-slate-100 py-8 text-center text-xs text-slate-400">
-                &copy; {new Date().getFullYear()} Université Dakar Bourguiba · SIRH
+                &copy; {new Date().getFullYear()} {establishment.name} · SIRH · <Link to="/carrieres" className="font-bold text-teal-600 hover:underline">Carrières et candidatures</Link>
             </footer>
         </div>
     );

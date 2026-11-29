@@ -19,6 +19,10 @@ const ROUTE_META = {
     '/schedules':  { title: 'Planning UFR',          sub: 'Emplois du temps' },
     '/homeworks':  { title: 'Cours & Devoirs',       sub: 'Ressources pédagogiques' },
     '/attendance': { title: 'Pointage',              sub: 'Suivi des présences' },
+    '/plateforme': { title: 'Console plateforme',    sub: 'Établissement et administrateurs' },
+    '/recrutement': { title: 'Recrutement',           sub: 'Offres, candidatures et embauches' },
+    '/stages':     { title: 'Stages & partenaires',  sub: 'Entreprises, offres et conventions' },
+    '/surveillance': { title: 'Surveillance',        sub: 'Pointage sur site et incidents' },
     '/examens':    { title: 'Examens',               sub: 'Plan de salle et surveillance' },
     '/notes':      { title: 'Notes des matières',    sub: 'Saisie et publication' },
     '/direction':  { title: 'Direction',             sub: 'Tableau de bord décisionnel' },
@@ -64,16 +68,14 @@ const Layout = () => {
         }
     }, [user, setUser]);
 
+    // Réinitialise les menus quand la page change (ajustement pendant le rendu, sans effet)
     const [lastPath, setLastPath] = useState(location.pathname);
-
-    useEffect(() => {
-        if (lastPath !== location.pathname) {
-            setLastPath(location.pathname);
-            setShowMenu(false);
-            setSidebarOpen(false);
-            setSearchQuery('');
-        }
-    }, [location.pathname, lastPath]);
+    if (lastPath !== location.pathname) {
+        setLastPath(location.pathname);
+        setShowMenu(false);
+        setSidebarOpen(false);
+        setSearchQuery('');
+    }
 
     const meta = (() => {
         const base = ROUTE_META[location.pathname] || { title: 'Portail', sub: 'Espace opérationnel' };

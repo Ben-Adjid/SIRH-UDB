@@ -11,6 +11,62 @@ const REENROLL_STATUS = {
     rejected: { label: 'Refusée', badge: 'bg-red-50 text-red-700 border-red-200' },
 };
 
+const Internships = () => {
+    const [state, setState] = useState(null);
+
+    const load = useCallback(async () => {
+        try {
+            const res = await api.get('/student/internships');
+            setState(res.data);
+        } catch {
+            setState({ in_good_standing: false, data: [] });
+        }
+    }, []);
+
+    // Chargement initial : les données arrivent après un await
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    useEffect(() => { load(); }, [load]);
+
+    const apply = async (offer) => {
+        try {
+            const res = await api.post(`/student/internships/${offer.id}/apply`, {});
+            toast.success(res.data.message);
+            load();
+        } catch (err) {
+            toast.error(err.response?.data?.message || 'Candidature impossible');
+        }
+    };
+
+    if (!state) return null;
+
+    return (
+        <div className="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm">
+            <h2 className="text-lg font-black text-slate-800">Stages</h2>
+            {state.data.length === 0 ? (
+                <p className="mt-2 text-sm text-slate-400">Aucune offre de stage pour votre niveau.</p>
+            ) : (
+                <ul className="mt-3 divide-y divide-slate-100">
+                    {state.data.map((o) => (
+                        <li key={o.id} className="py-3 flex flex-wrap items-center justify-between gap-2 text-sm">
+                            <span>
+                                <span className="font-semibold text-slate-800">{o.title}</span>
+                                <span className="block text-xs text-slate-400">{o.company} · {o.duration_weeks} semaine(s){o.deadline ? ` · avant le ${o.deadline}` : ''}</span>
+                            </span>
+                            {o.my_status ? (
+                                <span className="text-xs font-bold text-slate-600">Candidature : {o.my_status === 'submitted' ? 'envoyée' : o.my_status === 'accepted' ? 'acceptée' : 'refusée'}</span>
+                            ) : (
+                                <button type="button" disabled={!state.in_good_standing} onClick={() => apply(o)} className="px-3 py-1.5 rounded-lg bg-teal-600 text-white text-xs font-bold disabled:bg-slate-200 disabled:text-slate-500">
+                                    {state.in_good_standing ? 'Candidater' : 'Dossier non en règle'}
+                                </button>
+                            )}
+                        </li>
+                    ))}
+                </ul>
+            )}
+        </div>
+    );
+};
+
 const Convocations = () => {
     const [state, setState] = useState(null);
 
@@ -154,6 +210,8 @@ const StudentSpace = () => {
             </div>
 
             <Convocations />
+
+            <Internships />
 
             {/* Notes publiées */}
             <div className="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm">

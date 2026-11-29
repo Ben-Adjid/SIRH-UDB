@@ -8,6 +8,13 @@ use App\Http\Controllers\Api\AuthController;
 // Health check - Simple status without sensitive info
 Route::get('/health', fn() => response()->json(['status' => 'ok']))->middleware('throttle:60,1');
 
+// Identité de l'établissement (publique : affichée avant connexion)
+Route::get('/public/establishment', [App\Http\Controllers\Api\PlatformController::class, 'publicEstablishment'])->middleware('throttle:60,1');
+
+// Recrutement public : offres ouvertes et candidature en ligne (sans connexion)
+Route::get('/public/job-offers', [App\Http\Controllers\Api\RecruitmentController::class, 'publicOffers'])->middleware('throttle:60,1');
+Route::post('/public/job-offers/{offer}/applications', [App\Http\Controllers\Api\RecruitmentController::class, 'apply'])->middleware('throttle:5,1');
+
 // Diagnostic routes (admin only)
 Route::middleware('auth:sanctum', 'role:admin')->group(function () {
     Route::get('/diagnostic/database-counts', function () {
@@ -270,6 +277,58 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/payroll/{payroll}', [App\Http\Controllers\Api\PayrollController::class, 'show']);
         Route::get('/payroll/{payroll}/pdf', [App\Http\Controllers\Api\PayrollController::class, 'downloadPDF']);
     });
+
+    // ── PARTENAIRES, STAGES ET CONVENTIONS ──
+    Route::middleware('role:student')->group(function () {
+        Route::get('/student/internships', [App\Http\Controllers\Api\InternshipController::class, 'studentOffers'])->middleware('throttle:60,1');
+        Route::post('/student/internships/{offer}/apply', [App\Http\Controllers\Api\InternshipController::class, 'studentApply'])->middleware('throttle:10,1');
+    });
+    Route::middleware('role:admin|hr_manager|academic_manager')->prefix('internships')->group(function () {
+        Route::get('/companies', [App\Http\Controllers\Api\InternshipController::class, 'companies'])->middleware('throttle:60,1');
+        Route::post('/companies', [App\Http\Controllers\Api\InternshipController::class, 'storeCompany'])->middleware('throttle:30,1');
+        Route::put('/companies/{company}', [App\Http\Controllers\Api\InternshipController::class, 'updateCompany'])->middleware('throttle:30,1');
+        Route::get('/offers', [App\Http\Controllers\Api\InternshipController::class, 'offers'])->middleware('throttle:60,1');
+        Route::post('/offers', [App\Http\Controllers\Api\InternshipController::class, 'storeOffer'])->middleware('throttle:30,1');
+        Route::put('/offers/{offer}', [App\Http\Controllers\Api\InternshipController::class, 'updateOffer'])->middleware('throttle:30,1');
+        Route::get('/offers/{offer}/applications', [App\Http\Controllers\Api\InternshipController::class, 'offerApplications'])->middleware('throttle:60,1');
+        Route::patch('/applications/{application}/decision', [App\Http\Controllers\Api\InternshipController::class, 'decide'])->middleware('throttle:60,1');
+        Route::post('/applications/{application}/agreement', [App\Http\Controllers\Api\InternshipController::class, 'requestAgreement'])->middleware('throttle:30,1');
+    });
+    Route::middleware('role:admin|academic_manager')->patch('/internships/agreements/{agreement}/sign', [App\Http\Controllers\Api\InternshipController::class, 'signAgreement'])->middleware('throttle:30,1');
+
+    // ── RECRUTEMENT (admin, RH) ──
+    Route::middleware('role:admin|hr_manager')->prefix('recruitment')->group(function () {
+        Route::get('/offers', [App\Http\Controllers\Api\RecruitmentController::class, 'offers'])->middleware('throttle:60,1');
+        Route::post('/offers', [App\Http\Controllers\Api\RecruitmentController::class, 'storeOffer'])->middleware('throttle:30,1');
+        Route::put('/offers/{offer}', [App\Http\Controllers\Api\RecruitmentController::class, 'updateOffer'])->middleware('throttle:30,1');
+        Route::put('/offers/{offer}/criteria', [App\Http\Controllers\Api\RecruitmentController::class, 'setCriteria'])->middleware('throttle:30,1');
+        Route::get('/offers/{offer}/applications', [App\Http\Controllers\Api\RecruitmentController::class, 'applications'])->middleware('throttle:60,1');
+        Route::put('/applications/{application}/scores', [App\Http\Controllers\Api\RecruitmentController::class, 'scoreApplication'])->middleware('throttle:60,1');
+        Route::patch('/applications/{application}/status', [App\Http\Controllers\Api\RecruitmentController::class, 'setStatus'])->middleware('throttle:60,1');
+        Route::post('/applications/{application}/hire', [App\Http\Controllers\Api\RecruitmentController::class, 'hire'])->middleware('throttle:10,1');
+    });
+
+    // ── CONFORMITÉ ET PILOTAGE ──
+    Route::get('/me/personal-data', [App\Http\Controllers\Api\ComplianceController::class, 'personalData'])->middleware('throttle:10,1');
+    Route::middleware('role:admin|executive')->get('/compliance/absenteeism-alerts', [App\Http\Controllers\Api\ComplianceController::class, 'absenteeismAlerts'])->middleware('throttle:30,1');
+    Route::middleware('role:admin')->get('/compliance/audit-export', [App\Http\Controllers\Api\ComplianceController::class, 'auditExport'])->middleware('throttle:5,1');
+
+    // ── PLATEFORME (super-administrateur) ──
+    Route::middleware('role:super_admin')->prefix('platform')->group(function () {
+        Route::get('/overview', [App\Http\Controllers\Api\PlatformController::class, 'overview'])->middleware('throttle:30,1');
+        Route::get('/establishment', [App\Http\Controllers\Api\PlatformController::class, 'show'])->middleware('throttle:30,1');
+        Route::put('/establishment', [App\Http\Controllers\Api\PlatformController::class, 'update'])->middleware('throttle:10,1');
+        Route::get('/admins', [App\Http\Controllers\Api\PlatformController::class, 'admins'])->middleware('throttle:30,1');
+        Route::post('/admins', [App\Http\Controllers\Api\PlatformController::class, 'createAdmin'])->middleware('throttle:10,1');
+        Route::patch('/admins/{user}/toggle', [App\Http\Controllers\Api\PlatformController::class, 'toggleAdmin'])->middleware('throttle:20,1');
+    });
+
+    // ── SURVEILLANCE SUR SITE (surveillants, enseignants désignés, admin, chef d'UFR) ──
+    Route::get('/surveillance/mine', [App\Http\Controllers\Api\SurveillanceController::class, 'mine'])->middleware('throttle:60,1');
+    Route::get('/surveillance/exams/{exam}/seats', [App\Http\Controllers\Api\SurveillanceController::class, 'seats'])->middleware('throttle:60,1');
+    Route::post('/surveillance/exams/{exam}/check-in', [App\Http\Controllers\Api\SurveillanceController::class, 'checkIn'])->middleware('throttle:10,1');
+    Route::get('/surveillance/exams/{exam}/incidents', [App\Http\Controllers\Api\SurveillanceController::class, 'incidents'])->middleware('throttle:60,1');
+    Route::post('/surveillance/exams/{exam}/incidents', [App\Http\Controllers\Api\SurveillanceController::class, 'reportIncident'])->middleware('throttle:20,1');
 
     // ── EXAMENS : PLAN DE SALLE, SURVEILLANTS, CONVOCATIONS ──
     // « mine » est déclaré avant la route avec paramètre {exam} pour ne pas être capturé par elle

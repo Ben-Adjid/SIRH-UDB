@@ -209,7 +209,8 @@ const Attendance = () => {
         try {
             const res = await api.get('/attendance', { params: { self: 1 } });
             setSelfAttendance(res.data?.today || null);
-        } catch (err) {
+        } catch {
+            // Les autres sections restent utilisables si le solde ne charge pas
         }
     }, []);
 
